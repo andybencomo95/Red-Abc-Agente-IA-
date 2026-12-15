@@ -1,0 +1,3 @@
+consultas retenidas: 3128 (nunca vistas por la cabeza)
+congelado: {'top1': 53.8, 'top3': 72.5, 'png_top1': 50.1, 'campo_top1': 59.7, 'consultas': 3128}
+cabeza arcface: {'top1': 54.6, 'top3': 73.3, 'png_top1': 50.6, 'campo_top1': 61.0, 'consultas': 3128}

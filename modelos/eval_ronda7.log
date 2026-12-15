@@ -1,0 +1,3 @@
+RONDA 7 benchmark fijo exacto (11376 consultas): top1=35.5% top3=51.7% top5=59.3%
+referencia r2 indice original: top1=35.2% top3=51.4%
+FOTO DE CAMPO ext2 (8961 consultas): top1=40.9% top3=56.1%

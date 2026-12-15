@@ -1,0 +1,14 @@
+archivos en tiles/: 36744 | refs del cache bio: 22125
+matriz canonica: (36744, 768)
+duplicados ext3 eliminados: 8846
+archivos ext3 duplicados borrados de tiles/: 8846
+indice limpio: 27898 referencias | 4145 taxones
+  GUIA FIJA (limpia): top1=49.3% top3=66.9% top5=73.9%
+  CAMPO ext2: top1=56.8% top3=80.2% top5=87.0%
+  CAMPO ext3 (limpias): top1=59.5% top3=81.3% top5=88.2%
+tasa declarada: top1=53.3% top5=79.8% (17s)
+RONDA 8 FIX (sin duplicados): indice 27898 refs / 4145 taxones
+guia fija: {'consultas': 11376, 'top1': 49.3, 'top3': 66.9, 'top5': 73.9}
+campo ext2: {'consultas': 8961, 'top1': 56.8, 'top3': 80.2, 'top5': 87.0}
+campo ext3: {'consultas': 5773, 'top1': 59.5, 'top3': 81.3, 'top5': 88.2}
+tasa declarada: 53.3%

@@ -1,0 +1,13 @@
+clases: 4145 | entrenamiento: 18997 | retenidas: 3128
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/entrenar_cabeza.py:102: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  perdidas.append(float(perd))
+epoca 10: perdida=2.593 acc_entreno=0.531 (22s)
+epoca 20: perdida=1.945 acc_entreno=0.649 (53s)
+epoca 30: perdida=1.674 acc_entreno=0.707 (81s)
+epoca 40: perdida=1.495 acc_entreno=0.748 (110s)
+epoca 50: perdida=1.408 acc_entreno=0.770 (140s)
+epoca 60: perdida=1.328 acc_entreno=0.792 (169s)
+CONGELADO k-NN (retenidas): top1=53.8% top3=72.5% | png 50.1% (1912) | campo 59.7% (1216)
+CON CABEZA ArcFace (retenidas): top1=54.6% top3=73.3% | png 50.6% (1912) | campo 61.0% (1216)
+cabeza guardada: modelos/cabeza_arcface.pt

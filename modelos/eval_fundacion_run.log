@@ -1,0 +1,44 @@
+referencias: 22125 | taxones: 4145
+=== facebook/dinov2-small ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 16395.20it/s]
+  [32/22125] 12.8 img/s
+  [1632/22125] 12.7 img/s
+  [3232/22125] 12.4 img/s
+  [4832/22125] 12.2 img/s
+  [6432/22125] 12.1 img/s
+  [8032/22125] 12.1 img/s
+  [9632/22125] 12.0 img/s
+  [11232/22125] 12.0 img/s
+  [12832/22125] 12.0 img/s
+  [14432/22125] 12.0 img/s
+  [16032/22125] 12.0 img/s
+  [17632/22125] 11.9 img/s
+  [19232/22125] 11.9 img/s
+  [20832/22125] 11.9 img/s
+  embeds guardados: tiles_embeds_dinov2_small.npy (1871s)
+  BENCHMARK GUIA (11.376): top1=24.6% top3=37.2% top5=43.3%
+  FOTO DE CAMPO (ext2): top1=39.9% top3=54.7% top5=60.0%
+=== facebook/dinov2-base ===
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 17247.46it/s]
+  [32/22125] 5.8 img/s
+  [1632/22125] 4.1 img/s
+  [3232/22125] 4.1 img/s
+  [4832/22125] 4.1 img/s
+  [6432/22125] 4.1 img/s
+  [8032/22125] 4.1 img/s
+  [9632/22125] 4.1 img/s
+  [11232/22125] 4.1 img/s
+  [12832/22125] 4.1 img/s
+  [14432/22125] 4.1 img/s
+  [16032/22125] 4.1 img/s
+  [17632/22125] 4.1 img/s
+  [19232/22125] 4.1 img/s
+  [20832/22125] 4.1 img/s
+  embeds guardados: tiles_embeds_dinov2_base.npy (5491s)
+  BENCHMARK GUIA (11.376): top1=23.7% top3=36.0% top5=42.4%
+  FOTO DE CAMPO (ext2): top1=39.2% top3=53.5% top5=58.7%
+REFERENCIA r2+indice r7: guia top1=35.5% top3=51.7% | campo top1=40.9% top3=56.1%
+facebook/dinov2-small | guia: top1=24.6% top3=37.2% | campo: top1=39.9% top3=54.7%
+facebook/dinov2-base | guia: top1=23.7% top3=36.0% | campo: top1=39.2% top3=53.5%
+

@@ -1,0 +1,4 @@
+A) R6 solo tiles originales (11376 consultas): top-1 32.4% | top-3 48.4%
+   referencia R2 mismo benchmark: top-1 35.2% | top-3 51.4%
+B) R2 + indice ampliado con ext_ filtradas (consultas: solo tiles originales) (11376 consultas): top-1 35.2% | top-3 51.3%
+   referencia R2 indice original: top-1 35.2% | top-3 51.4%

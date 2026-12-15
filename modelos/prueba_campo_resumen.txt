@@ -1,0 +1,1 @@
+[FINAL] probadas=9619 | top1=62.7% | top3=71.1% | latencia=2.5s | parecidas=58 (top1 67.2%, confusion dirigida 0.0%)

@@ -1,0 +1,488 @@
+# Nota — ruta por foto (S3c): medición honesta y decisión pendiente
+
+## Lo que se hizo
+
+Prototipo local (`agente/vision.py`): descriptores de color y textura (recorte central, retícula
+8×8, histograma de tono, histograma de gradientes) sobre las 219 fotos etiquetadas de la
+foto-guía, con similitud coseno. Sin red, sin modelos externos: todo PIL + numpy.
+
+## Lo que midió (leave-one-out sobre las 219 fotos)
+
+| Versión del descriptor | top-1 | top-5 |
+| --- | --- | --- |
+| Color básico (retícula 6×6) | 5,5% | 12,8% |
+| + recorte central y textura | 6,4% | 17,4% |
+
+Calibración del umbral (precisión sobre las fotos cuya mejor coincidencia lo supera):
+
+| Umbral | Cobertura | Precisión |
+| --- | --- | --- |
+| 0,90 | 198/219 | 7% |
+| 0,95 | 92/219 | 10% |
+| 0,97 | 23/219 | 17% |
+| 0,98 | 6/219 | 67% |
+
+## Conclusión
+
+Con descriptores clásicos la ruta por foto **no alcanza precisión útil**: a umbral razonable la
+precisión ronda el 10%, muy por debajo del 61% a nivel especie que mide el mejor producto
+comercial (Royal Entomological Society, 2026). Por eso el agente **abstiene** cuando recibe una
+foto: lo dice, pide describir color/tamaño/región/planta y ofrece la clave guiada. No se finge
+reconocimiento (S6).
+
+## Decisión pendiente (del usuario)
+
+1. **Modelo de visión local** (p. ej. CLIP/ONNX instalado en `.venv`): coherente con S6 (nada
+   externo) y con los 219 tiles etiquetados para validar. Costo: instalación pesada.
+2. **API de visión externa**: contradice S6 tal como está escrito; requeriría una revisión
+   explícita de la spec por el usuario.
+3. **Posponer la foto** y profundizar la clave guiada por descripción (ya funciona y está
+   verificada con 15/15 del banco).
+
+Recomendación del implementador: opción 1 si el proyecto sigue la regla de fuente única; la 3
+como paso intermedio mientras se decide.
+---
+
+## Segunda fase: modelo CLIP local (decisión del usuario: modelo local)
+
+Se instaló `.venv` (Python 3.12) con `onnxruntime` y el codificador de visión CLIP
+cuantizado (`Xenova/clip-vit-base-patch32`, 89 MB) en `modelos/clip_vision_quant.onnx`.
+La ruta (`agente/vision.py`) compara el embedding de la foto consultada contra los embeddings
+de las 219 fotos etiquetadas (cacheados en `modelos/tiles_embeds.npy`).
+
+Medición leave-one-out sobre las 219 fotos:
+
+| Métrica | Descriptores clásicos | CLIP local |
+| --- | --- | --- |
+| top-1 | 6,4% | **30,1%** |
+| top-5 | 17,4% | **55,3%** |
+
+Calibrado el umbral: la similitud NO discrimina (precisión 30% arbitrariamente entre 0,70 y
+0,85), así que el agente **no** usa umbral para afirmar: devuelve hasta 3 candidatos, declara
+la tasa de acierto (3 de 10 a la primera) y pide confirmación por planta hospedera, región o
+la clave guiada. Verificado con una foto real: devuelve el taxón correcto primero.
+
+Pendiente del modelo: con una sola foto por especie el techo es bajo; el ciclo 2 debe sumar
+fotos por especie (la guía tiene 3.899 taxones indexados) y combinar foto + descriptores.
+
+---
+
+## Ciclo 2: más fotos y foto + pista
+
+Se amplió el índice de 219 a **663 fotos etiquetadas (205 taxones)** con las páginas de los
+géneros del banco (Morpho, Caligo, Siproeta, Colobura, Hamadryas, Mechanitis, Danaus,
+Heliconius). Medido leave-one-out: **top-1 17,8%, top-5 38,6%**.
+
+Dato honesto: ampliar la referencia **bajó** el top-1 (de 30,1%) porque ahora las especies
+parecidas también están representadas y compiten. Es la realidad de 3.000+ especies parecidas, y
+confirma el diseño de candidatos + clave en vez de verdad única.
+
+Nueva capacidad: `responder_foto(pista=...)` cruza los candidatos de la foto con las reglas de
+descriptores (planta hospedera, altitud). Cuando coinciden, la respuesta lo dice y sube la
+confianza; si no, mantiene el encuadre honesto. La tasa de acierto ya no está escrita a mano: se
+mide (`-m agente.vision`) y se guarda en `modelos/metrica.json`, y el mensaje la declara
+("acierta 2 de cada 10 veces a la primera").
+
+Pruebas puntuales: 3 fotos al azar devolvieron el taxón correcto primero; combinación
+verificada con Caligo atreus + Heliconia y Colobura dirce + Cecropia.
+
+---
+
+## Ciclo 6: evaluación honesta (y una trampa evitada)
+
+Se intentó medir la ruta combinada de extremo a extremo consultando fotos del propio índice:
+la foto consultada **estaba incluida** en el índice, así que su vecino más cercano era ella
+misma (similitud 1,0) y la medición era inválida (dio 101/101, imposible).
+
+**Número honesto que se declara al usuario**: el *leave-one-out* de `agente/vision.py`
+(excluye la foto consultada del índice): **top-1 17,8%, top-5 38,6%** sobre 663 fotos / 205
+taxones. Ese escenario sí representa el uso real: el usuario trae una foto nueva y el índice
+tiene las fotos de la guía.
+
+Pendiente para medir el cruce de señales con rigor: un conjunto de validación con fotos
+*disjuntas* por especie (dorsal/ventral de la misma página sirven: una entra al índice y la otra
+se consulta). Queda anotado como tarea de datos, no como resultado.
+
+
+## Arranque en frío (cycle 6b): la similitud NO detecta "no la conozco"
+
+Medición nueva (`evaluar_frio()`): para 101 especies con al menos 3 fotos, se consulta una foto
+suya contra el índice **sin ninguna foto de su especie** (escenario real: el usuario trae una
+especie que el índice no cubre). Resultado: **202/202 consultas con similitud por encima del
+umbral 0,82**, con mediana de similitud incorrecta 0,943 — prácticamente igual a la de los
+aciertos (0,947).
+
+Consecuencia de diseño (ya implementada): el agente **nunca** afirma la especie por similitud;
+ofrece hasta 3 candidatos y pide confirmación. La mitigación real es la cobertura del índice:
+extraer más páginas de la guía (3.899 taxones disponibles) reduce la frecuencia del arranque en
+frío. Queda como siguiente ciclo de datos.
+
+
+## Ampliación de cobertura (cycle 7)
+
+Índice llevado de 663 fotos / 205 taxones a **1.647 fotos / 463 taxones** (85 páginas nuevas).
+Leave-one-out: top-1 18,3%, top-5 37,6% — la precisión por especie **no mejora** con más fotos
+(como se predijo: el techo está en la semejanza entre especies). Arranque en frío: 262 especies
+consultadas, 524/524 con similitud sobre el umbral (0,941 de mediana incorrecta). Es decir: la
+cobertura baja la *frecuencia* del arranque en frío (463 de 3.642 especies = 12,7% del catálogo),
+pero no lo detecta. El diseño (nunca afirmar, candidatos + confirmación) sigue siendo la única
+protección, y la ampliación es la mitigación estadística.
+
+
+## Prueba de campo (del usuario) y correcciones
+
+El usuario probó el agente en el clon y reportó tres cosas:
+
+1. **"hola" caía en fuera-de-tema** — defecto de conversación. Corregido: ahora saludos,
+   agradecimientos y despedidas se detectan antes de cualquier filtro (con manejo de signos:
+   "Hola!", "buenas tardes"). Durante la corrección se encontró un bug propio: se pasaba
+   `re.IGNORECASE` como argumento posicional de `Pattern.match()`, que es la *posición* de
+   inicio — corría el matching dos caracteros más adelante y por eso "hola" no matcheaba.
+2. **La foto de *Phoebis philea* devolvía especies de otras familias** — la especie no estaba en
+   el índice de fotos. Acción: se extrajeron 26 páginas de Pieridae y el índice pasó a
+   **1.956 fotos / 572 taxones**; ahora *Phoebis philea* es el primer candidato de su propia foto.
+3. **Pedido de producto**: que el agente esté en toda la web con un ícono de robot flotante, no en
+   una página aparte. Implementado: `web/flotante.js` (botón flotante + panel con texto, foto y
+   pista) inyectado en las 9 páginas de contenido del espejo; el servidor los sirve junto a la
+   API en el mismo origen (`--root`).
+
+Tasa declarada al usuario: 2 de cada 10 a la primera (medición leave-one-out).
+
+
+## Validación disjoint (ciclo 7b): la métrica de despliegue confirmada
+
+Escenario real medido (`evaluar_despliegue()`): cada foto se consulta contra el índice **sin esa
+foto exacta pero con sus hermanas de especie** (el usuario trae una foto nueva de una especie que
+sí está en el índice). Resultado sobre 1.842 consultas / 458 especies con ≥2 fotos:
+
+| Métrica | Valor |
+| --- | --- |
+| top-1 | 17,8% |
+| top-3 | 30,6% |
+| top-5 | 37,4% |
+| similitud del correcto (mediana) | 0,946 |
+| similitud del incorrecto (mediana) | 0,941 |
+
+**Conclusión**: idéntico al leave-one-out — las fotos hermanas **no** ayudan. Un CLIP genérico no
+separa mariposas colombianas al nivel de especie (las similitudes dentro y entre especies son
+indistinguibles). El diseño (candidatos + tasa declarada + confirmación por planta/región/clave)
+sigue siendo el comportamiento correcto, y la vía para subir el número es un modelo entrenado en
+este dominio (fine-tuning con las fotos etiquetadas), no más fotos genéricas.
+
+---
+
+## Sonda lineal probada y descartada (ciclo 7c)
+
+Se probó un clasificador lineal (ridge regression sobre los embeddings CLIP, cerrado y
+determinista) entrenado solo con nuestras fotos etiquetadas, con validación 5-fold:
+
+| Clasificador | top-1 | top-3 |
+| --- | --- | --- |
+| k-NN coseno (actual) | 17,8% | ~31% |
+| ridge λ=0,1 | 18,6% | 32,7% |
+| ridge λ=1,0 | 14,9% | 27,7% |
+| nearest-class-mean | (bug de índices, no comparable) | — |
+
+Con ~3,4 fotos por clase y 572 clases, el sondeo lineal **no supera** al k-NN. Conclusión: el
+techo está en el codificador genérico (CLIP base), no en el clasificador. La única palanca real
+para subir el 17-19% es el **fine-tuning del codificador** con las fotos etiquetadas (decisión
+pendiente del usuario; cómputo mayor). La ruta por foto se queda con k-NN + candidatos +
+confirmación, que es honesta y ya implementada.
+
+
+## Ciclo 8: FINE-TUNING — la apuesta salió (34% top-1 en despliegue)
+
+Entrenamiento (`scripts/entrenar_foto.py`, PyTorch CPU): solo los bloques 10-11 del codificador +
+post_layernorm + cabeza nueva de 572 clases; 1.727 fotos train / 229 test estratificadas,
+augmentación (recorte aleatorio, espejo), 12 épocas a ~120 s = 25 min; mejor época guardada por
+top-1 de hold-out (época 12: 43,2% top-1 / 64,2% top-3 sobre el hold-out).
+
+Exportado a ONNX (`modelos/fine_tuned.onnx`, 333 MB, mismo contrato pixel_values → image_embeds)
+y medido con onnxruntime sobre TODAS las fotos etiquetadas:
+
+| Métrica de despliegue | CLIP base | CLIP fine-tuned |
+| --- | --- | --- |
+| top-1 | 17,8% | **34,0%** |
+| top-3 | 30,6% | **52,8%** |
+| top-5 | 37,4% | **62,1%** |
+
+vision.py carga `fine_tuned.onnx` cuando existe (fallback al cuantizado base) y el índice fue
+reconstruido (embeddings 768-d). La tasa declarada al usuario ahora sale de `metrica.json`
+(0,32 → "acierta 3 de cada 10 veces a la primera"). El encuadre de honestidad no cambia: son
+candidatos, no verdad única.
+
+
+## Ronda 2 del fine-tuning: cobertura masiva (ciclo 8b)
+
+Índice ampliado a **12.228 fotos / 3.761 taxones** (todas las páginas de los taxones con registro
+en el checklist: 61,7% del catálogo). Reentrenado con el mismo régimen (8 épocas, ~2 h CPU).
+
+| Generación | Clases | Hold-out top-1 | Despliegue top-1 | top-3 | top-5 |
+| --- | --- | --- | --- | --- | --- |
+| CLIP base (k-NN) | 572 | — | 17,8% | 30,6% | 37,4% |
+| Fine-tuned r1 | 572 | 43,2% | 34,0% | 52,8% | 62,1% |
+| **Fine-tuned r2** | **3.761** | **41,4%** | **35,2%** | **51,4%** | **58,9%** |
+
+La exactitud por consulta se mantiene (~35%) **multiplicando por 6,5 las clases identificables**:
+el arranque en frío baja de 84% a ~15% de especies sin referencia. Hold-out no comparable entre
+rondas (distinto número de clases); el despliegue sí: 35,2% sobre 11.376 consultas.
+
+Servidor v9 en producción con la ronda 2. Verificado en vivo: 4 fotos al azar → 4/4 aciertos
+top-1 (Milanion leucaspis, Pyrisitia leuce athalia, Lamprospilus draudti, Eunica carias carias).
+Tasa declarada actualizada desde metrica.json: "acierta 3 de cada 10 veces a la primera".
+
+## Ronda 3 del fine-tuning: mejor hold-out, PEOR despliegue — se mantiene la ronda 2
+
+Régimen mejorado (14 épocas en vez de 8, decay coseno del LR, label smoothing 0,1; mismos
+bloques 10-11 y semilla 7 → mismo split): entrenamiento ~3,1 h. Hold-out mejoró:
+
+| Generación | Hold-out top-1 | Despliegue top-1 | top-3 | top-5 |
+| --- | --- | --- | --- | --- |
+| Fine-tuned r2 (en producción) | 41,4% | **35,2%** | **51,4%** | **58,9%** |
+| Fine-tuned r3 | **42,4%** | 34,1% | 49,8% | 57,1% |
+
+El despliegue de r3 es ~2,4 desvíos estándar por debajo de r2 sobre 11.376 consultas (no es
+ruido). Lectura: la cabeza clasificadora mejoró, pero los EMBEDDINGS que usa el k-NN coseno
+quedaron un pelo peores (hipótesis: el LR coseno que muere en 0 colapsa variedad direccional en
+las últimas épocas). Decisión aplicada según regla acordada: NO desplegar r3; restaurar r2
+(verificado por md5). Artefactos: r3 archivado en modelos/fine_tuned_r3.{pt,onnx} y
+fine_tuning_resultado_r3.json; r2 respaldado en modelos/fine_tuned_r2.{pt,onnx}.
+
+Consecuencia de diseño: con las 12.228 fotos de la guía ya exprimidas (r2/r3 divergen menos de
+1,5 pt en cualquier dirección), la palanca que queda no es el régimen de entrenamiento sino los
+DATOS: ronda 4 con fotos externas (iNaturalist/fuentes abiertas con licencia CC, mapeadas al
+checklist) — aprobado por el usuario para ENTRENAMIENTO (las respuestas siguen citando sólo
+agente-datos). Quedan además dos medidos baratos pendientes: cruce foto+pistas con validación
+disjunta y re-medición del arranque en frío con embeddings fine-tuned.
+
+## Ronda 4: +1.532 fotos externas (iNaturalist) — y ronda 5: más datos HICIERON PEOR el modelo
+
+Ingesta (scripts/ingestar_fotos_externas.py, reanudable, con manifiesto de licencias):
+1.052 especies sin cobertura intentadas, 385 con fotos, 1.532 fotos CC (1.249 cc-by-nc,
+262 cc-by, 10 cc0, 11 cc-by-sa; sin ND). 668 especies (andinas/raras) no tienen foto pública
+research-grade en Colombia: para ellas el arranque en frío sigue siendo esperable. Trampa
+corregida: las especies movidas de género ya estaban cubiertas por tiles bajo el género
+anterior (columna genero_anterior del checklist). Índice: 3.761 -> 4.145 clases,
+12.228 -> 13.760 fotos (fotos ext_ copiadas a tiles/; entrenar/exportar aceptan jpg).
+
+Ronda 5 (misma receta de r2, 8 épocas, sobre los datos ampliados, ~2,1 h): hold-out 38,7%
+(no comparable: 4.145 clases). El despliegue lo decide:
+
+| Evaluación | Ronda 2 | Ronda 5 |
+| --- | --- | --- |
+| Despliegue total (r5: 12.823 consultas, incluye ext_) | 35,2% top-1 | 34,6% top-1 |
+| **Sólo tiles originales (11.376 consultas, mismo benchmark)** | **35,2%** | **31,8%** |
+
+La caída de r5 en el benchmark original (−3,4 pt, ~7 s.d.) es concluyente: mezclar el dominio
+"foto de guía" con el dominio "foto de campo de teléfono" en un solo fine-tune DAÑA el modelo
+sobre las consultas del índice principal. Regla aplicada: NO se despliega r5; r2 restaurada
+(verificada por md5) y archivada como fine_tuned_r5.{pt,onnx}. Los datos externos quedan en
+tiles/ (útiles para el futuro) y en externas/ con su manifiesto.
+
+Opciones reales para la ronda 6 (decisión pendiente del usuario):
+1. Índices separados por dominio: r2 para consultas tipo guía + un índice propio para fotos
+   de campo (las ext_), con enrutamiento o promedio de candidatos.
+2. Filtrar ext_ con más rigor antes de reintentar (una sola mariposa, dorsal, buena calidad).
+3. En lugar de fotos externas: augmentación fuerte de los tiles propios (recortes, brillo,
+   fondo) para simular fotos de campo sin cambiar la distribución de clases.
+4. Los dos medidos baratos pendientes (cruce foto+pistas, arranque en frío con r2).
+
+## Ronda 6: el filtro ayudó pero reentrenar sigue dañando — GANA el índice ampliado con r2
+
+El usuario eligió "filtrar ext_ y reintentar". Filtro con embeddings de r2 (autoconsistencia
+por especie: descarte si sim-al-centroide < mediana−0,15 o < 0,55; tope 3/especie;
+validado visualmente: descartadas = fotos irreconocibles, guardadas límite = identificables).
+936/1.532 guardadas (manifiesto en externas/filtro_externas.csv). Ronda 6 = receta r2 sobre
+13.164 fotos / 4.145 clases (~1,9 h):
+
+| Evaluación | Ronda 2 | Ronda 5 (ext_ sin filtrar) | Ronda 6 (ext_ filtradas) | **R2 + índice ampliado** |
+| --- | --- | --- | --- | --- |
+| Benchmark fijo (11.376 consultas, sólo tiles) | **35,2%** | 31,8% | 32,4% | **35,2%** |
+| top-3 mismo benchmark | **51,4%** | 48,0% | 48,4% | 51,3% |
+
+Conclusión doble y clara: (1) reentrenar con ext_ daña el modelo EVEN filtradas (−2,8 pt);
+(2) usar las ext_ como REFERENCIAS del k-NN con embeddings de r2 no cuesta NADA (35,2%
+idéntico; −0,1 pt en top-3 = ruido) y añade 384 especies identificables (3.761 -> 4.145
+clases; el arranque en frío baja de 1.068 a ~684 especies sin referencia).
+
+**Despliegue**: modelo r2 (restaurado, md5 verificado) + índice reconstruido con 13.164
+referencias (12.228 tiles + 936 ext_ con embeddings de r2). metrica.json regenerada por
+`python -m agente.vision --construir`. Los modelos r3/r5/r6 quedan archivados en
+modelos/fine_tuned_r{3,5,6}.{pt,onnx} como evidencia. Lección: con un codificador entrenado,
+el índice es la palanca segura para COBERTURA; el reentrenamiento con datos fuera de dominio
+es la palanca equivocada para exactitud.
+
+## Ronda 7: más referencias por clase (hasta 8) — GANA también en fotos de campo
+
+Barrido iNat v2 (`scripts/ingestar_v2.py`, reanudable, fotos large 1024 px, descargas
+paralelas con tope duro 45 s/25 MB): 9.393 fotos CC nuevas en 2.554 clases. Filtro de
+autoconsistencia con embeddings r2 (misma regla de ronda 6): 8.961 guardadas / 432
+descartadas (filtro_v2.csv) -> tiles/ como ext2_*. Índice reconstruido: 22.125 referencias,
+4.145 taxones. Correcciones de proceso: el primer intento de ingesta quedó 4 h pegado en una
+descarga goteante (leer el original completo en un solo read() evita que el timeout salte);
+el primer benchmark de ronda 7 corrió con 11.745 consultas por contar clases con >=2
+referencias de cualquier tipo — el benchmark congelado cuenta >=2 pngs (11.376).
+
+| Medida | índice v10 (13.164) | **índice ronda 7 (22.125)** |
+| --- | --- | --- |
+| Benchmark fijo 11.376 consultas (top-1/top-3/top-5) | 35,2 / 51,4 / 57,4 | **35,5 / 51,7 / 59,3** |
+| Fotos de campo (8.961 ext2, leave-one-out, top-1/top-3) | — | **40,9 / 56,1** |
+| Tasa declarada (leave-one-out 22.125, top-1/top-5) | 33,6 / 55,0 | **38,0 / 59,4** |
+
+Hallazgo central: las fotos de campo se reconocen MEJOR que las de guía (40,9% vs 35,5%):
+con hermanas de campo en el índice, una foto real encuentra vecinos de su propio dominio.
+Esto mide directamente el caso de uso real del agente. Declarado al usuario: "4 de cada 10"
+(tasa_top1 0,38). Decisiones pendientes con este número: cambio de esqueleto (DINOv2,
+reconocimiento fino-grano) y medidas baratas (cruce foto+pistas, arranque en frío).
+
+## Fase 2: investigación quirúrgica hacia 90-95% (mediciones, no opiniones)
+
+Contexto: SIN GPU (8 núcleos CPU, 15 GB RAM). Literatura levantada: BioCLIP2 (ViT-L/14
+entrenado con 1,17 M fotos de Lepidoptera) congelado + cabeza simple logra 83,9% top-1 /
+95,8% top-5 sobre 6.687 especies globales (192.570 fotos de prueba, HF mohammedelabbas);
+prior geográfico publicado con +6-7 pt (Mac Aodha ICCV 2019; iNat SINR 2025); DINOv2
+congelado validado en Lepidóptera en tesis 2025-26 (Bamberg, 1,39 M imágenes).
+
+Mediciones sobre NUESTROS benchmarks exactos (referencia: r2+índice r7 guía 35,5/51,7;
+campo 40,9/56,1):
+
+1. DINOv2-small/base CONGELADOS (eval_fundacion.py): guía 24,6/23,7% top-1 — pierde 11 pt
+   contra r2. En campo casi empata (39,9/39,2). CONCLUSIÓN: el fine-tune de r2 es
+   especialista del dominio guía y DINOv2 genérico no lo supera; el cuello de botella es el
+   DOMINIO, no el tamaño del backbone. DINOv2 descartado como swap directo.
+2. Prior geográfico (eval_geoprior.py): re-rankeo top-10 con bonus por ocurrencia dentro de
+   25/50/100 km (9.392 coordenadas públicas iNat, observación propia excluida). Efecto CERO
+   en toda la grilla (40,9 -> 40,8). Causa: lookalikes simpátricos + tabla de ocurrencias
+   demasiado escasa para especies raras (sin otra obs cerca, no hay bonus). El +6-7 pt
+   publicado exige ocurrencias a escala iNat. Puerta cerrada con evidencia.
+3. BioCLIP2 congelado (eval_bioclip2.py): GANA — guía 49,2% top-1 / 66,7% top-3; campo
+   57,9% / 79,5% (+17,0 y +23,4 pt vs r2 en top-1/top-3 de campo). Sin reentrenar: solo el
+   espacio de embeddings. Tasa declarada (leave-one-out 22.125): 52,2% top-1 / 77,1% top-5.
+
+**DESPLEGADO (v12)**: bioclip2.onnx (1,2 GB, paridad ONNX cos=1.000000), índice con
+embeddings BioCLIP2 (tiles_embeds.npy reemplazado desde el cache, cero re-embeddeado),
+umbral 0,60 (piso anti-basura; sims comprimidas ~0,95 correcto vs ~0,94 fallido → la
+discriminación está en el ranking, la honestidad en la tasa declarada y los candidatos),
+metrica.json con benchmark_fijo_bioclip2 y foto_campo_bioclip2. Server v12 verificado en
+vivo: foto de campo real -> candidatos correctos, declara "5 de cada 10", latencia ~2,4 s
+por consulta (ViT-L CPU). vision.py: preferencia bioclip2.onnx > fine_tuned.onnx (r2 queda
+como respaldo de rollback). Suite 13/13 + dedup 1/1 + clave 9/9.
+
+4. Cabeza ArcFace ligera sobre BioCLIP2 congelado (entrenar_cabeza.py, protocolo honesto:
+   entrena con ~80% de fotos por clase, evalua sobre RETENIDAS nunca vistas, manzana con
+   manzana): congelado 53,8/72,5 vs con cabeza 54,6/73,3 (+0,8 pt). Marginal: el espacio de
+   BioCLIP2 ya es metrico y con 3-8 refs/clase no hay margen. NO desplegada (no justifica
+   complicar el protocolo de metricas); guardada en modelos/cabeza_arcface.pt.
+
+## Ronda 8: densidad de referencias, el engaño de los duplicados y el número honesto
+
+Ingesta v3 (ingestar_v3.py, misma receta robusta): 14.759 fotos CC / 2.757 clases. Embebidas
+con BioCLIP2 (embed_v3_bioclip2.py, cache tiles_embeds_v3raw.npy, ~3 h). El primer benchmark
+marco 68,3% top-1 (+19) — DEMASIADO BUENO. Dos anomalías cazadas:
+1. Duplicados: v3 barrió las MISMAS observaciones top-votadas que v2 (71% de solape de
+   obs_id); las fotos 0-5 de cada obs son archivos identicos -> gemelos pixel en el índice
+   (ext2_01.jpg == ext3_01.jpg) que el leave-one-out no quita. El leave-one-out mide contra
+   hermanas, no contra copias exactas.
+2. Desalineo: al mezclar cache viejo (22.125) + nuevo, etiquetas y archivos desalinearon
+   (benchmark con 11.622 consultas en vez de 11.376; el assert de longitud pasó porque
+   ambos llegaron a 36.744). El assertion del FIX (puntero_bio == n_viejas) atrapó el
+   índice de producción ya contaminado; reconstruido canónicamente desde el escaneo de
+   tiles/ excluyendo ext3 (orden determinista == orden del cache bio).
+
+FIX (ronda8_fix.py): deduplicación por sim > 0,9995 contra referencias no-ext3 de la clase
+(8.846 gemelos eliminados del índice y del disco; los ángulos nuevos de las mismas obs se
+conservan). Índice limpio: 27.898 referencias / 4.145 taxones. Números honestos:
+
+| Benchmark | v12 (22.125) | **Ronda 8 limpia (27.898)** |
+| --- | --- | --- |
+| Guía fija (11.376 exactas) | 49,2 / 66,7 | 49,3 / 66,9 (+0,1) |
+| Campo ext2 | 57,9 / 79,5 | 56,8 / 80,2 (−1,1 / +0,7) |
+| Campo ext3 limpias (5.773) | — | 59,5 / 81,3 |
+| Tasa declarada | 52,2% | 53,3% |
+
+Conclusión: la densidad vía observaciones top-votadas SATURA (re-descargan las mismas obs);
+el +19 pt era humo de duplicados. Las 5.773 fotos de ángulos genuinamente nuevos son las
+mejores referencias del índice (59,5%). DESPLEGADO v13 (índice limpio: tasa +1,1, cobertura
+de ángulos nueva, sin costo de exactitud). Siguiente pasada de datos debe muestrear
+OBSERVACIONES DISTINTAS (order_by=random, cola de votos) o venir de fotos del usuario.
+
+## Prueba de campo a escala (prueba_campo.py): fotos nunca vistas contra la API de producción
+
+El trabajo manual del usuario automatizado: 580 fotos NUNCA vistas (obs iNat distintas de
+las ingestas, order_by=random + cadena de nombres completo->binomio->paginas profundas),
+2 por clase, 259 clases distintas, POST a /api/foto, registro JSONL por caso.
+
+| Métrica | Valor |
+| --- | --- |
+| top-1 bruto | 56,9% |
+| Sinonimia (especie correcta, género moderno de iNat) | 30 casos -> **top-1 ajustado 62,1%** |
+| top-3 | 70,2% |
+| Grupos de parecidas registradas (38 consultas) | top-1 76,3%, **confusión dirigida 0%** |
+| Casos duros (fuera de top-3 ni con sinonimia) | 147 (25,3%) |
+
+Confusiones visuales reales concentradas en complejos conocidos: Heliconius hecalesia->
+longarena, Morpho helenor->achilles, Panyapedaliodes->Pedaliodes, Parides neophilus->
+eurimedes. Trayectoria del acierto real: 17,8% (CLIP base) -> 35,2% (r2, benchmark tiles)
+-> 62,1% ajustado en campo real. Accionable: una capa de normalización de sinónimos
+(equivalencias o GBIF) convertiría ~5% de errores en aciertos declarados. Cobertura de la
+prueba: 259/4.145 clases (las demás sin foto CC fresca con estas estrategias); reanudable
+para ampliar.
+
+## Ronda 9: otras webs (GBIF + Commons) — el dominio espécimen es oro, Commons es trampa
+
+Cosecha web (ingestar_web.py): 9.000 fotos con licencia clara (7.590 GBIF Colombia con
+imagen + 1.405 Commons) en 2.514 clases — los ángulos de museo/espécimen que iNat no tiene.
+Probadas como CONSULTAS contra v13 (probar_web.py):
+
+| Fuente | Consultas | top-1 | top-3 |
+| --- | --- | --- | --- |
+| GBIF | 7.591 | **73,6%** | 82,5% |
+| Commons | 1.408 | 6,7% ❌ | 10,0% ❌ |
+
+GBIF: el agente reconoce especímenes MEJOR que fotos de campo de iNat (BioCLIP2 entrenó con
+TreeOfLife). Commons: etiquetas falsas (la búsqueda devuelve fotos de otras especies) ->
+EXCLUIDAS del banco Y NO fusionadas como referencias (fusionar etiquetas falsas envenena el
+índice — lección de la ronda 8 aplicada a tiempo). Métrica canónica ya integrada al banco.
+
+Fusión (ronda9_pipeline.py): embebed GBIF cacheado, filtro autoconsistencia (7.525/65),
+fusión ext4_ (falla inicial: el manifiesto web usa espacios y tiles/ guiones bajos), dedup
+de 2.493 gemelos (GBIF incluye imágenes que vienen de iNat), índice canónico con asserts de
+puntero. **DESPLEGADO v14**: índice 32.930 refs / 4.145 taxones.
+
+| Benchmark | v13 (27.898) | **v14 (32.930)** |
+| --- | --- | --- |
+| Guía fija (11.376) | 49,3 / 66,9 | 49,3 / 66,9 (idéntico) |
+| Campo ext2 | 56,8 / 80,2 | 57,2 / 80,4 |
+| Web ext4 | — | 69,3 / 85,9 |
+| Tasa declarada | 53,3% | **56,1% ("6 de cada 10")** |
+
+Server v14 verificado en vivo: foto web real -> candidato correcto, tasa "6 de cada 10".
+Dos servers aparecieron tras el stop del v13: falso positivo del pgrep (el wrapper bash) —
+verificar con ss -ltnp que un solo PID escucha el puerto.
+
+Entorno: el torch 2.15.0+cpu del venv era build previa sin torchvision compatible; el par
+estable torch 2.13.0+cpu + torchvision 0.28.0+cpu (curl + instalación local --no-deps) dejó
+la pila sana. open_clip 4.3.0 instalado. Lección de proceso: con CDN inestable, curl -C -
+reanudable > pip retries.
+
+Camino honesto a 90-95%: top-1 puro a nivel especie con 4.145 clases está limitado por
+datos por clase (3-8 refs); el 90-95% alcanzable es el FLUJO COMPLETO (top-3 correcto +
+confirmación con planta/región/pistas). BioCLIP2 + cabeza ArcFace ligera + TTA multi-crop +
+más fotos de campo del usuario son las palancas restantes, en ese orden.
+
+## Ronda 10: las palancas autónomas restantes, medidas y cerradas
+
+Con el índice multi-dominio (guía + campo + museo), el operador "max sobre referencias"
+es el correcto y las alternativas publicadas pierden — medido sobre los benchmarks exactos:
+
+| Palanca | Veredicto | Evidencia |
+| --- | --- | --- |
+| Centroide por clase | ❌ pierde | guía 0% útil: centros multi-dominio lavan el detalle (sim propia ~0,87 < rivales) |
+| Fusión RRF r2+BioCLIP2 | ❌ pierde | guía 29,9% vs 49,3%: r2 dominado en todos los dominios y errores correlacionados |
+| Cabeza ArcFace | ⚪ +0,8 pt | marginal con 3-15 refs/clase; guardada en modelos/cabeza_arcface.pt |
+| TTA lado-consulta (centro+espejo) | ❌ +0,3 pt | no vale 2× latencia (58,2→58,5, top-3 baja 0,1) |
+
+Conclusión: el sistema alcanzó su TECHO AUTÓNOMO con los datos actuales (tasa declarada
+56,1%, top-1 real ~60%). Todo punto adicional exige DIVERSIDAD DE DATOS: fotos de campo del
+usuario (el banco de 8.219 casos queda como línea base y regresión). Artefactos:
+eval_tta.py, embed_r2_todos.py (cache r2full), tiles_embeds_r2full.npy.

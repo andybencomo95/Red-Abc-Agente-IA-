@@ -1,0 +1,13 @@
+muestra: 2000 consultas (800 guia + 600 campo + 600 web)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[200/2000] simple top1=51.0% | tta top1=51.5% (0.56 img/s)
+[400/2000] simple top1=52.8% | tta top1=52.8% (0.55 img/s)
+[600/2000] simple top1=51.0% | tta top1=51.2% (0.52 img/s)
+[800/2000] simple top1=50.8% | tta top1=50.6% (0.51 img/s)
+[1000/2000] simple top1=52.7% | tta top1=52.8% (0.50 img/s)
+[1200/2000] simple top1=54.0% | tta top1=54.1% (0.50 img/s)
+[1400/2000] simple top1=53.5% | tta top1=53.5% (0.50 img/s)
+[1600/2000] simple top1=55.6% | tta top1=55.6% (0.50 img/s)
+[1800/2000] simple top1=57.1% | tta top1=57.2% (0.49 img/s)
+[2000/2000] simple top1=58.2% | tta top1=58.5% (0.49 img/s)
+TTA muestra 2000: simple top1=58.2% top3=76.0% | tta top1=58.5% top3=75.8%

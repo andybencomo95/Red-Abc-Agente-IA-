@@ -1,0 +1,15 @@
+train 10845 | test 1383 | clases train 3761
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  20%|██        | 40/199 [00:00<00:00, 286.76it/s]Loading weights:  35%|███▍      | 69/199 [00:00<00:01, 92.99it/s] Loading weights:  51%|█████     | 101/199 [00:00<00:00, 108.09it/s]Loading weights:  58%|█████▊    | 116/199 [00:01<00:00, 96.75it/s] Loading weights:  70%|███████   | 140/199 [00:01<00:00, 107.24it/s]Loading weights:  81%|████████▏ | 162/199 [00:01<00:00, 120.56it/s]Loading weights: 100%|██████████| 199/199 [00:01<00:00, 134.73it/s]
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/entrenar_foto.py:143: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  perdidas.append(float(perdida))
+epoca 1/8 | perdida 8.666 | test top-1 7.2% top-3 11.6% top-5 14.7% | 908s <- mejor
+epoca 2/8 | perdida 5.397 | test top-1 23.7% top-3 40.9% top-5 49.4% | 791s <- mejor
+epoca 3/8 | perdida 2.104 | test top-1 31.5% top-3 50.0% top-5 59.2% | 829s <- mejor
+epoca 4/8 | perdida 0.651 | test top-1 34.9% top-3 56.2% top-5 64.7% | 858s <- mejor
+epoca 5/8 | perdida 0.266 | test top-1 36.4% top-3 55.9% top-5 64.5% | 937s <- mejor
+epoca 6/8 | perdida 0.152 | test top-1 37.2% top-3 58.1% top-5 64.4% | 806s <- mejor
+epoca 7/8 | perdida 0.110 | test top-1 41.0% top-3 60.2% top-5 66.9% | 789s <- mejor
+epoca 8/8 | perdida 0.083 | test top-1 41.4% top-3 60.2% top-5 67.5% | 784s <- mejor
+MEJOR (epoca 8): top-1 41.4% top-3 60.2% top-5 67.5% sobre 1383 fotos de prueba
+guardado modelos/fine_tuned.pt

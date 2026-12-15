@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+modelos/*.onnx
+modelos/*.npy
+modelos/*.pt
+modelos/clip_vision_hf/
+modelos/servidor_v*.log

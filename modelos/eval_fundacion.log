@@ -1,0 +1,3 @@
+REFERENCIA r2+indice r7: guia top1=35.5% top3=51.7% | campo top1=40.9% top3=56.1%
+facebook/dinov2-small | guia: top1=24.6% top3=37.2% | campo: top1=39.9% top3=54.7%
+facebook/dinov2-base | guia: top1=23.7% top3=36.0% | campo: top1=39.2% top3=53.5%

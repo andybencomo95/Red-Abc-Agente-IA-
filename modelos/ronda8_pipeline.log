@@ -1,0 +1,12 @@
+filtro v3: 14619 guardadas / 140 descartadas -> ext3_*
+indice: 36744 referencias | 4145 taxones
+  BENCHMARK GUIA (fija): top1=68.3% top3=83.8% top5=88.5%
+  CAMPO ext2: top1=67.4% top3=82.5% top5=86.5%
+  CAMPO ext3 (nuevas): top1=67.9% top3=83.1% top5=87.2%
+tasa declarada (leave-one-out 36744): top1=67.6% top5=87.0%
+RONDA 8 (BioCLIP2 + ext3 filtradas): indice 36744 refs / 4145 taxones
+guia fija: {'consultas': 11622, 'top1': 68.3, 'top3': 83.8, 'top5': 88.5}
+campo ext2: {'consultas': 8961, 'top1': 67.4, 'top3': 82.5, 'top5': 86.5}
+campo ext3: {'consultas': 14619, 'top1': 67.9, 'top3': 83.1, 'top5': 87.2}
+tasa declarada: 67.6%
+listo (146s)

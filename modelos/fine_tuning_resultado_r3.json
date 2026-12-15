@@ -1,0 +1,9 @@
+{
+ "mejor_epoca": 13,
+ "test_top1": 42.4,
+ "test_top3": 60.5,
+ "test_top5": 68.2,
+ "test_fotos": 1383,
+ "clases_train": 3761,
+ "semilla": 7
+}

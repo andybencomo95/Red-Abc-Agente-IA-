@@ -1,0 +1,9 @@
+clases: 4145 | obs ya vistas: 9442 | grupos de parecidas: 2
+objetivo: 1012 clases (12 de parecidas + 1000 aleatorias)
+ya probadas: 0
+descargas frescas: 172 (241s)
+por probar: 172
+[progreso] probadas=50 | top1=48.0% | top3=60.0% | latencia=1.8s | parecidas=16 (top1 56.2%, confusion dirigida 0.0%)
+[progreso] probadas=100 | top1=62.0% | top3=71.0% | latencia=2.1s | parecidas=16 (top1 56.2%, confusion dirigida 0.0%)
+[progreso] probadas=150 | top1=61.3% | top3=73.3% | latencia=2.2s | parecidas=16 (top1 56.2%, confusion dirigida 0.0%)
+[FINAL] probadas=172 | top1=62.2% | top3=73.3% | latencia=2.2s | parecidas=16 (top1 56.2%, confusion dirigida 0.0%)

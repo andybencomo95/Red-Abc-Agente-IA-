@@ -1,0 +1,20 @@
+archivos: 32930
+[2000/32930] 15.5 img/s | falta ~33 min
+[4000/32930] 14.5 img/s | falta ~33 min
+[6000/32930] 14.5 img/s | falta ~31 min
+[8000/32930] 14.6 img/s | falta ~28 min
+[10000/32930] 14.5 img/s | falta ~26 min
+[12000/32930] 14.4 img/s | falta ~24 min
+[14000/32930] 14.3 img/s | falta ~22 min
+[16000/32930] 14.3 img/s | falta ~20 min
+[18000/32930] 14.3 img/s | falta ~17 min
+[20000/32930] 14.3 img/s | falta ~15 min
+[22000/32930] 14.3 img/s | falta ~13 min
+[24000/32930] 14.2 img/s | falta ~10 min
+[26000/32930] 14.1 img/s | falta ~8 min
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+[28000/32930] 14.0 img/s | falta ~6 min
+[30000/32930] 14.1 img/s | falta ~3 min
+[32000/32930] 14.1 img/s | falta ~1 min
+r2 completo: (32930, 768) alineado con tiles_labels.json (2331s)

@@ -1,0 +1,11 @@
+consultas con coordenadas: 8961
+SIN geo (re-rank neutro, 8961 consultas): top1=40.9% top3=56.1%
+lambda=0.25 R=25km: top1=40.8% top3=56.1%
+lambda=0.5 R=25km: top1=40.8% top3=56.1%
+lambda=1.0 R=25km: top1=40.8% top3=56.1%
+lambda=0.25 R=50km: top1=40.8% top3=56.1%
+lambda=0.5 R=50km: top1=40.8% top3=56.1%
+lambda=1.0 R=50km: top1=40.8% top3=56.1%
+lambda=0.25 R=100km: top1=40.8% top3=56.1%
+lambda=0.5 R=100km: top1=40.8% top3=56.1%
+lambda=1.0 R=100km: top1=40.8% top3=56.1%

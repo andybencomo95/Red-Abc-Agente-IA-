@@ -1,0 +1,65 @@
+referencias: 22125 | taxones: 4145
+cargando BioCLIP2 (hf-hub:imageomics/bioclip-2)...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  [16/22125] 1.72 img/s | falta ~215 min
+  [416/22125] 1.27 img/s | falta ~284 min
+  [816/22125] 1.25 img/s | falta ~284 min
+  [1216/22125] 1.24 img/s | falta ~281 min
+  [1616/22125] 0.99 img/s | falta ~345 min
+  [2016/22125] 0.94 img/s | falta ~355 min
+  [2416/22125] 0.98 img/s | falta ~335 min
+  [2816/22125] 1.01 img/s | falta ~318 min
+  [3216/22125] 1.03 img/s | falta ~305 min
+  [3616/22125] 1.05 img/s | falta ~293 min
+  [4016/22125] 1.07 img/s | falta ~283 min
+  [4416/22125] 1.08 img/s | falta ~273 min
+  [4816/22125] 1.09 img/s | falta ~264 min
+  [5216/22125] 1.10 img/s | falta ~256 min
+  [5616/22125] 1.11 img/s | falta ~248 min
+  [6016/22125] 1.11 img/s | falta ~241 min
+  [6416/22125] 1.12 img/s | falta ~234 min
+  [6816/22125] 1.13 img/s | falta ~226 min
+  [7216/22125] 1.13 img/s | falta ~220 min
+  [7616/22125] 1.14 img/s | falta ~213 min
+  [8016/22125] 1.14 img/s | falta ~206 min
+  [8416/22125] 1.14 img/s | falta ~200 min
+  [8816/22125] 1.14 img/s | falta ~195 min
+  [9216/22125] 1.14 img/s | falta ~189 min
+  [9616/22125] 1.14 img/s | falta ~182 min
+  [10016/22125] 1.15 img/s | falta ~176 min
+  [10416/22125] 1.15 img/s | falta ~170 min
+  [10816/22125] 1.15 img/s | falta ~164 min
+  [11216/22125] 1.15 img/s | falta ~158 min
+  [11616/22125] 1.16 img/s | falta ~152 min
+  [12016/22125] 1.16 img/s | falta ~145 min
+  [12416/22125] 1.16 img/s | falta ~139 min
+  [12816/22125] 1.16 img/s | falta ~133 min
+  [13216/22125] 1.16 img/s | falta ~128 min
+  [13616/22125] 1.17 img/s | falta ~122 min
+  [14016/22125] 1.17 img/s | falta ~116 min
+  [14416/22125] 1.17 img/s | falta ~110 min
+  [14816/22125] 1.17 img/s | falta ~104 min
+  [15216/22125] 1.17 img/s | falta ~98 min
+  [15616/22125] 1.17 img/s | falta ~92 min
+  [16016/22125] 1.18 img/s | falta ~87 min
+  [16416/22125] 1.18 img/s | falta ~81 min
+  [16816/22125] 1.18 img/s | falta ~75 min
+  [17216/22125] 1.18 img/s | falta ~69 min
+  [17616/22125] 1.18 img/s | falta ~64 min
+  [18016/22125] 1.18 img/s | falta ~58 min
+  [18416/22125] 1.18 img/s | falta ~52 min
+  [18816/22125] 1.18 img/s | falta ~47 min
+  [19216/22125] 1.18 img/s | falta ~41 min
+  [19616/22125] 1.18 img/s | falta ~35 min
+  [20016/22125] 1.18 img/s | falta ~30 min
+  [20416/22125] 1.18 img/s | falta ~24 min
+  [20816/22125] 1.18 img/s | falta ~18 min
+  [21216/22125] 1.19 img/s | falta ~13 min
+  [21616/22125] 1.19 img/s | falta ~7 min
+  [22016/22125] 1.19 img/s | falta ~2 min
+embeds guardados: tiles_embeds_bioclip2.npy (18640s)
+  BENCHMARK GUIA (11.376): top1=49.2% top3=66.7% top5=73.8%
+  FOTO DE CAMPO (ext2): top1=57.9% top3=79.5% top5=86.2%
+REFERENCIA r2+indice r7: guia top1=35.5% top3=51.7% | campo top1=40.9% top3=56.1%
+BioCLIP2 congelado | guia: top1=49.2% top3=66.7% | campo: top1=57.9% top3=79.5%
+

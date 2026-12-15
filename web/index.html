@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de Mariposas · RedABC</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<main class="panel">
+  <header>
+    <h1>Agente de Mariposas</h1>
+    <p class="subtitulo">Información de las mariposas de Colombia, con fuentes.</p>
+  </header>
+
+  <section id="conversacion" aria-live="educado" class="conversacion"></section>
+
+  <form id="formulario" class="formulario">
+    <label for="foto" class="etiqueta">O envíe una foto (con una pista opcional)</label>
+    <input type="file" id="foto" accept="image/*" class="boton boton-secundario">
+    <input type="text" id="pista" placeholder="Pista: planta, región, color (opcional)"
+           autocomplete="off">
+    <label for="entrada" class="etiqueta">Escriba su pregunta</label>
+    <textarea id="entrada" rows="3" placeholder="Por ejemplo: ¿Qué es una Siproeta stelenes?"
+              autocomplete="off"></textarea>
+    <button type="submit" class="boton">Enviar</button>
+  </form>
+
+  <p class="nota">Este agente solo informa. Para compras, envíos o inscripciones, escriba por
+     WhatsApp al 3138367385, al correo centro.desarrollo.tecnológico.zizua@redabc.org o llame al
+     607 6839843.</p>
+</main>
+<script src="chat.js"></script>
+</body>
+</html>

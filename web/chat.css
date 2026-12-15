@@ -1,0 +1,94 @@
+:root {
+  --fondo: #f7f5ef;
+  --panel: #ffffff;
+  --texto: #1d2b1f;
+  --verde: #2f5d3a;
+  --verde-claro: #e7f0e7;
+  --borde: #c8d6c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.panel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin: 0 0 4px;
+  color: var(--verde);
+}
+
+.subtitulo { margin: 0; font-size: 1.05rem; }
+
+.conversacion {
+  flex: 1;
+  background: var(--panel);
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mensaje { max-width: 92%; padding: 12px 14px; border-radius: 12px; white-space: pre-wrap; }
+
+.mensaje.usuario { align-self: flex-end; background: var(--verde); color: #fff; }
+
+.mensaje.agente { align-self: flex-start; background: var(--verde-claro); border: 1px solid var(--borde); }
+
+.mensaje .fuente { display: block; margin-top: 8px; font-size: 0.82rem; color: #4a5a4a; }
+
+.formulario { display: flex; flex-direction: column; gap: 10px; }
+
+.etiqueta { font-weight: 600; font-size: 1.05rem; }
+
+textarea {
+  font: inherit;
+  padding: 12px;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.boton {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 14px 20px;
+  min-height: 52px;
+  border: none;
+  border-radius: 10px;
+  background: var(--verde);
+  color: #fff;
+  cursor: pointer;
+}
+
+.boton:hover { background: #24482b; }
+
+.nota { font-size: 0.9rem; color: #4a5a4a; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mensaje { animation: aparecer .18s ease-out; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+}
+.boton-secundario { background: #4a5a4a; }
+input[type="text"] { font: inherit; padding: 12px; border: 2px solid var(--borde); border-radius: 10px; }

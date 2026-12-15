@@ -1,0 +1,170 @@
+"""Facade: the one entry point the widget and the training harness call."""
+import re
+from pathlib import Path
+
+from .respuesta import Compositor
+from .clave import ClaveGuiada
+
+_compositor = None
+_claves = {}
+INICIAR_CLAVE = re.compile(r"(identific\w*\w*.*mariposa|mariposa.*identific\w*|no s[eé] qu[eé] mariposa|"
+                           r"ayuda a identificar una mariposa|reconocer una mariposa|identificarla)",
+                           re.UNICODE)
+
+
+def _get():
+    global _compositor
+    if _compositor is None:
+        _compositor = Compositor()
+    return _compositor
+
+
+def iniciar_clave(sesion: str = "default") -> dict:
+    _claves[sesion] = ClaveGuiada()
+    return _claves[sesion].iniciar()
+
+
+def _tasa_texto():
+    try:
+        from .vision import tasa_declarada
+        tasa = tasa_declarada()
+    except ImportError:
+        tasa = None
+    if tasa is None:
+        return "Mi reconocimiento por foto acierta pocas veces a la primera"
+    de_diez = max(1, round(tasa * 10))
+    return f"Mi reconocimiento por foto acierta {de_diez} de cada 10 veces a la primera"
+
+
+CANDIDATOS_FOTO = ("Estas son las especies de mi material que más se parecen a su foto: {candidatos}. "
+                   + _tasa_texto() + ", así que tómelo como una pista y no como una "
+                   "confirmación. Para confirmar, dígame la planta que había cerca o la región "
+                   "donde la vio, o digame \"quiero identificar una mariposa\" y le hago unas "
+                   "preguntas. Las fotos de referencia son de la foto-guía de mariposas de "
+                   "Colombia (2024).")
+
+COMBINADO_FOTO = ("Combinando su foto con lo que me contó, el candidato más fuerte es "
+                  "{taxon}: {razon}. Para confirmarlo del todo, dígame en qué región estaba y si "
+                  "reconoce la planta. Las referencias son la foto-guía de mariposas de Colombia "
+                  "(2024), los catálogos regionales del corpus y las fichas de RedABC.")
+
+SIN_FOTO = ("Con esa foto no puedo darle candidatos confiables. Si me describe el color, el "
+            "tamaño, la región y la planta que había cerca, puedo darle los candidatos del "
+            "catálogo, o digame \"quiero identificar una mariposa\" y le hago unas preguntas.")
+
+
+_equiv_cache = None
+
+
+def _nombre_checklist(label):
+    """Guide tile label -> checklist accepted name when linked by a confirmed equivalence (S7)."""
+    global _equiv_cache
+    if _equiv_cache is None:
+        _equiv_cache = {}
+        try:
+            import csv
+            ruta = Path(__file__).resolve().parents[2] / "agente-datos" / "data" / "fotoguia_indice.csv"
+            with open(ruta, encoding="utf-8") as fh:
+                for row in csv.DictReader(fh):
+                    if row.get("nivel") == "via_equivalencia" and row.get("checklist_numero"):
+                        clave = " ".join(row["taxon"].split()[:2]).lower()
+                        _equiv_cache[clave] = row["checklist_numero"]
+        except OSError:
+            _equiv_cache = {}
+    binomio = " ".join(label.split()[:2]).lower()
+    numero = _equiv_cache.get(binomio)
+    if numero and _get().tax:
+        # nombre aceptado del checklist para ese numero
+        try:
+            import csv as _csv
+            ruta_cl = Path(__file__).resolve().parents[2] / "agente-datos" / "data" / "checklist_2021.csv"
+            with open(ruta_cl, encoding="utf-8") as fh:
+                for row in _csv.DictReader(fh):
+                    if row["seccion"] == "especies" and row["numero"] == numero:
+                        return " ".join(row["taxon_autor_anio"].split()[:2])
+        except OSError:
+            return label
+    return label
+
+
+def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> dict:
+    """Photo route (S3c): local CLIP neighbours over labeled tiles -> candidates.
+
+    If the user also describes something (host plant, region), the photo candidates are crossed
+    with the descriptor rules: the intersection is a stronger candidate and is stated as such.
+    Honest by design: the measured hit rate is always declared and no top-1 is ever a fact.
+    """
+    try:
+        from .vision import candidatos_por_foto
+        from .descriptores import candidatos_por_descripcion
+    except ImportError:
+        return {"texto": SIN_FOTO + " (El reconocimiento por foto no está disponible en este "
+                                  "entorno.)", "fuentes": [], "tipo": "abstencion"}
+    imagen = ruta_o_bytes
+    if isinstance(ruta_o_bytes, (bytes, bytearray)):
+        import io
+        from PIL import Image
+        try:
+            imagen = Image.open(io.BytesIO(ruta_o_bytes))
+        except Exception:
+            return {"texto": SIN_FOTO, "fuentes": [], "tipo": "abstencion"}
+    _, vecinos = candidatos_por_foto(imagen, k=3)
+    if not vecinos:
+        return {"texto": SIN_FOTO, "fuentes": [], "tipo": "abstencion"}
+    nombres_foto = [t for t, _ in vecinos]
+    if pista and pista.strip():
+        binomios = lambda n: " ".join(n.lower().split()[:2])
+        foto_b = {binomios(n) for n in nombres_foto}
+        desc = candidatos_por_descripcion(pista)
+        desc_b = {binomios(t) for (t, _r, _f) in desc}
+        try:
+            from .regiones import Regional, region_de_texto
+            region = region_de_texto(pista)
+            reg_b = ({binomios(t) for t in Regional().taxones_de_region(region)}
+                     if region else set())
+        except ImportError:
+            region, reg_b = None, set()
+        tres = foto_b & desc_b & reg_b
+        dos = (foto_b & desc_b) | (foto_b & reg_b) | (desc_b & reg_b)
+        if tres or dos:
+            ganadores = tres or dos
+            # desempate por el orden de la foto (similitud), no alfabetico
+            ganadores = [b for b in (binomios(n) for n in nombres_foto) if b in ganadores]
+            senales = []
+            if foto_b:
+                senales.append("su foto")
+            if desc:
+                senales.append("lo que me contó")
+            if region:
+                senales.append(f"el registro en {region}")
+            taxon = ganadores[0]
+            return {"texto": COMBINADO_FOTO.format(taxon=taxon.capitalize(),
+                                                  razon="coinciden " + ", ".join(senales)),
+                    "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)",
+                                "catálogos regionales del corpus y fichas de RedABC"],
+                    "tipo": "informativa"}
+    nombres_foto = [_nombre_checklist(n) for n in nombres_foto]
+    # candidatos unicos conservando el orden por similitud: varias referencias
+    # de una misma especie (o dos nombres de la foto-guia que mapean al mismo
+    # binomio del checklist) no deben repetirse en la respuesta
+    vistos = set()
+    nombres_foto = [n for n in nombres_foto if not (n in vistos or vistos.add(n))]
+    candidatos = ", ".join(nombres_foto)
+    return {"texto": CANDIDATOS_FOTO.format(candidatos=candidatos),
+            "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)"],
+            "tipo": "clave_candidatos"}
+
+
+def responder(pregunta: str, sesion: str = "default") -> dict:
+    """Returns {"texto": str, "fuentes": list[str], "tipo": str}.
+
+    If an identification key is open for this session, the answer continues the key.
+    """
+    if sesion in _claves:
+        r = _claves[sesion].responder(pregunta)
+        if r["tipo"] in ("clave_candidatos", "clave_sin_candidatos"):
+            _claves.pop(sesion, None)
+        return r
+    if INICIAR_CLAVE.search((pregunta or "").lower()):
+        return iniciar_clave(sesion)
+    return _get().responder(pregunta)
