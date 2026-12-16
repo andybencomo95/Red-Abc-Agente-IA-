@@ -1,0 +1,5 @@
+RONDA 9 (BioCLIP2 + gbif ext4): indice 51974 refs / 4145 taxones
+guia fija: {'consultas': 11376, 'top1': 49.5, 'top3': 67.2, 'top5': 74.4}
+campo ext2: {'consultas': 8961, 'top1': 56.8, 'top3': 80.7, 'top5': 87.5}
+web ext4: {'consultas': 19044, 'top1': 55.4, 'top3': 77.6, 'top5': 85.6}
+tasa declarada: 55.4%

@@ -41,7 +41,7 @@ def gbif_fotos():
         for r in csv.DictReader(f):
             if r["fuente"] == "gbif-mundial":
                 filas.append(r)
-    return [(WEB / r["clase"] / r["archivo"], r["clase"]) for r in filas]
+    return [(WEB / r["clase"].replace(" ", "_") / r["archivo"], r["clase"]) for r in filas]
 
 
 def embeber(rutas, modelo):
@@ -127,6 +127,15 @@ def main():
     v3 = np.load(V3_CACHE)
     rutas3 = json.loads(V3_RUTAS.read_text(encoding="utf-8"))
     pos3 = {(r.split("/")[0], Path(r).name): i for i, r in enumerate(rutas3)}
+    # rama ext4_: referencias GBIF de la ronda 9, cuyo vector vive en su cache propio
+    # (g9 = TODAS las filas gbif del manifiesto en orden original; los archivos que el
+    # dedup r9 borro simplemente no se buscan)
+    g9 = np.load(RAIZ / "modelos" / "tiles_embeds_gbifraw.npy")
+    pos4r9 = {}
+    with open(RAIZ.parent / "agente-datos" / "imagenes" / "externas_web" / "manifiesto_web.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["fuente"] == "gbif":
+                pos4r9[(r["clase"].replace(" ", "_"), f"ext4_{r['archivo']}")] = len(pos4r9)
     # indice para ext4: (carpeta_tiles, "ext5_"+archivo) -> fila del cache gbif
     pos4 = {(clase.replace(" ", "_"), f"ext5_{Path(r).name}"): i
             for i, (r, clase) in enumerate(rutas_gbif)}
@@ -137,15 +146,20 @@ def main():
                 if a.suffix.lower() in (".png", ".jpg", ".jpeg"):
                     orden.append(a)
     vecs, labels, es_ext4 = [], [], []
-    pb = pv = 0
+    pb = pv = pw = 0
     for a in orden:
         clase = a.parent.name.replace("_", " ")
         if a.name.startswith("ext5_"):
             i = pos4.get((a.parent.name, a.name))
             assert i is not None, f"ext4 sin cache gbif: {a}"
             vecs.append(matriz_g[i])
-            pv += 1
+            pw += 1
             es_ext4.append(True)
+        elif a.name.startswith("ext4_"):
+            i = pos4r9.get((a.parent.name, a.name))
+            assert i is not None, f"ext4 sin cache r9: {a}"
+            vecs.append(g9[i])
+            es_ext4.append(False)
         elif a.name.startswith("ext3_"):
             i = pos3.get((a.parent.name, a.name.removeprefix("ext3_")))
             assert i is not None, f"ext3 sin cache v3: {a}"
@@ -159,6 +173,7 @@ def main():
         labels.append(clase)
     assert pb == len(bio), f"bio cache: {pb} vs {len(bio)}"
     assert pv <= len(v3), f"v3 cache: {pv} vs {len(v3)}"
+    assert pw <= len(matriz_g), f"ww cache: {pw} vs {len(matriz_g)}"
     matriz = np.vstack(vecs)
     print(f"matriz canonica: {matriz.shape}", flush=True)
 

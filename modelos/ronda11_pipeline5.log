@@ -1,0 +1,34 @@
+fotos GBIF mundial a procesar: 22827
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  [16/22827] 1.63 img/s
+  [1616/22827] 1.19 img/s
+  [3216/22827] 1.19 img/s
+  [4816/22827] 1.19 img/s
+  [6416/22827] 1.18 img/s
+  [8016/22827] 1.18 img/s
+  [9616/22827] 1.18 img/s
+  [11216/22827] 1.18 img/s
+  [12816/22827] 1.17 img/s
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  [14416/22827] 1.17 img/s
+  [16016/22827] 1.18 img/s
+  [17616/22827] 1.18 img/s
+  [19216/22827] 1.17 img/s
+  [20816/22827] 1.18 img/s
+  [22416/22827] 1.18 img/s
+cache gbif guardado ((22827, 768))
+filtro gbif: 22574 guardadas / 253 descartadas
+fusion ext5_ lista
+matriz canonica: (55757, 768)
+duplicados ext4 eliminados: 3783
+indice limpio: 51974 refs / 4145 taxones
+  GUIA FIJA: {'consultas': 11376, 'top1': 49.5, 'top3': 67.2, 'top5': 74.4}
+  CAMPO ext2: {'consultas': 8961, 'top1': 56.8, 'top3': 80.7, 'top5': 87.5}
+  WEB ext4: {'consultas': 19044, 'top1': 55.4, 'top3': 77.6, 'top5': 85.6}
+tasa declarada: top1=55.4% top5=83.2% (61s)
+RONDA 9 (BioCLIP2 + gbif ext4): indice 51974 refs / 4145 taxones
+guia fija: {'consultas': 11376, 'top1': 49.5, 'top3': 67.2, 'top5': 74.4}
+campo ext2: {'consultas': 8961, 'top1': 56.8, 'top3': 80.7, 'top5': 87.5}
+web ext4: {'consultas': 19044, 'top1': 55.4, 'top3': 77.6, 'top5': 85.6}
+tasa declarada: 55.4%

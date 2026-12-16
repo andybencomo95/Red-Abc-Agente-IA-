@@ -1,10 +1,10 @@
 {
- "tiles": 32930,
+ "tiles": 51974,
  "taxones": 4145,
- "top1": "18461/32930 (56.1%)",
- "top5": "26862/32930 (81.6%)",
+ "top1": "28783/51974 (55.4%)",
+ "top5": "43230/51974 (83.2%)",
  "similitud_correcta_mediana": 0.95,
- "tasa_top1": 0.561,
+ "tasa_top1": 0.554,
  "umbral_actual": 0.6,
  "benchmark_fijo_ronda7": {
   "consultas": 11376,
@@ -82,5 +82,23 @@
   "top1": 69.3,
   "top3": 85.9,
   "top5": 90.8
+ },
+ "benchmark_fijo_r11": {
+  "consultas": 11376,
+  "top1": 49.5,
+  "top3": 67.2,
+  "top5": 74.4
+ },
+ "campo_r11": {
+  "consultas": 8961,
+  "top1": 56.8,
+  "top3": 80.7,
+  "top5": 87.5
+ },
+ "web_r11": {
+  "consultas": 19044,
+  "top1": 55.4,
+  "top3": 77.6,
+  "top5": 85.6
  }
 }

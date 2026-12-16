@@ -1,0 +1,15 @@
+fotos GBIF mundial a procesar: 22827
+filtro gbif: 22827 guardadas / 0 descartadas
+fusion ext5_ lista
+matriz canonica: (55757, 768)
+duplicados ext4 eliminados: 0
+indice limpio: 55757 refs / 4145 taxones
+  GUIA FIJA: {'consultas': 11376, 'top1': 49.3, 'top3': 66.9, 'top5': 74.0}
+  CAMPO ext2: {'consultas': 8961, 'top1': 57.1, 'top3': 80.3, 'top5': 87.1}
+  WEB ext4: {'consultas': 22827, 'top1': 0.0, 'top3': 0.1, 'top5': 0.1}
+tasa declarada: top1=33.1% top5=48.2% (92s)
+RONDA 9 (BioCLIP2 + gbif ext4): indice 55757 refs / 4145 taxones
+guia fija: {'consultas': 11376, 'top1': 49.3, 'top3': 66.9, 'top5': 74.0}
+campo ext2: {'consultas': 8961, 'top1': 57.1, 'top3': 80.3, 'top5': 87.1}
+web ext4: {'consultas': 22827, 'top1': 0.0, 'top3': 0.1, 'top5': 0.1}
+tasa declarada: 33.1%

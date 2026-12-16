@@ -486,3 +486,22 @@ Conclusión: el sistema alcanzó su TECHO AUTÓNOMO con los datos actuales (tasa
 56,1%, top-1 real ~60%). Todo punto adicional exige DIVERSIDAD DE DATOS: fotos de campo del
 usuario (el banco de 8.219 casos queda como línea base y regresión). Artefactos:
 eval_tta.py, embed_r2_todos.py (cache r2full), tiles_embeds_r2full.npy.
+
+## Ronda 11: museos mundiales — incidente del caché negro y veredicto neutral
+
+Cosecha GBIF MUNDIAL (ingestar_web2.py): 22.827 fotos CC en 2.977 clases (5,5/clase) desde
+museos de EE.UU., México, Centroamérica y Sudamérica — BOLD descartado (API sin imágenes en la
+forma probada). Incidente: la primera pasada de embebido corrió con rutas rotas (espacios vs
+guiones bajos, invertido del bug de la ronda 9) y embebió una IMAGEN NEGRA por cada foto —
+22.827 filas idénticas. Delatado por anomalías (filtro 0/22.827 descartadas, dedup 0,
+benchmark ext5 0,0% absoluto) y confirmado por prueba quirúrgica (cos 1,000000 contra el
+caché). Los asserts impidieron desplegar; el server v14 sirvió intacto durante todo el
+incidente. Re-embed real (~5,5 h) → filtro 22.574/253, dedup 3.783 gemelos GBIF/iNat.
+
+VEREDICTO (honesto): NEUTRAL — guía fija 49,5/67,2 (+0,2), campo 56,8/80,7 (−0,4), tasa
+declarada 55,4% (−0,7). Los espécimenes mundiales no mejoran el reconocimiento como
+referencias (distractores simpátricos compensan los ángulos nuevos). DECISIÓN: v14 sigue en
+producción; restauración bit-fiel del índice v14 (restaurar_v14.py, sanity 49,3/66,9
+exacto). Las 19.044 referencias ext5 quedan como MATERIAL DE ENTRENAMIENTO para la fase GPU:
+sus embeddings están cacheados (tiles_embeds_wwraw.npy, 2,9 GB — la parte cara) y las imágenes
+son re-descargables vía manifiesto_web2.csv. Ext5 retiradas de tiles/.

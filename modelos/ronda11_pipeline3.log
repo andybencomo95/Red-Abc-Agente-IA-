@@ -1,0 +1,10 @@
+fotos GBIF mundial a procesar: 22827
+filtro gbif: 22827 guardadas / 0 descartadas
+fusion ext5_ lista
+Traceback (most recent call last):
+  File "/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/ronda11_pipeline.py", line 273, in <module>
+    main()
+  File "/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/ronda11_pipeline.py", line 175, in main
+    assert pv <= len(v3), f"v3 cache: {pv} vs {len(v3)}"
+           ^^^^^^^^^^^^^
+AssertionError: v3 cache: 28600 vs 14759
