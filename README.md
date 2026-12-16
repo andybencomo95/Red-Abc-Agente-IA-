@@ -1,74 +1,66 @@
-# Agente IA — RedABC (núcleo)
+# Red-Abc-Agente-IA
 
-Núcleo del agente de mariposas para RedABC: recuperación sobre el corpus ya preparado,
-clasificación taxonómica contra la lista de chequeo de Colombia (2021) y composición de respuestas
-en español claro con cita obligatoria. Python estándar, sin dependencias ni APIs externas.
+Agente identificador de mariposas de Colombia para RedABC (redabc.org). Requisito único
+del cliente: **"clasifica e identifica especies de mariposas colombianas: mediante fotos y
+descripciones"** — salida: familia, tipo (subfamilia/tribu) y especie, con fuente citada.
 
-## Estructura
+## Estado medido (12/2026)
+
+| Vía | Resultado |
+| --- | --- |
+| **Foto** (BioCLIP2 congelado + índice k-NN de 32.930 referencias / 4.145 taxones) | top-1 56,1% declarado ("6 de cada 10"), top-3 74-80% |
+| Familia / género / especie (por nivel) | 98,6-99,3% / 84-94% / por candidatos+confirmación |
+| **Clave guiada** (color, región, planta → familia → género → especie) | 9/9 pruebas |
+| **Nombre** (científico o coloquial colombiano) | checklist 2021 (3.642 especies) citado |
+| Banco de campo (fotos nunca vistas) | 8.219 consultas; familia 98,9%; confusión en parecidas registradas: 0% |
+
+Honestidad por diseño: el agente **nunca afirma especie por foto** — ofrece hasta 3
+candidatos, declara su tasa medida y pide confirmación (planta/región). Abstenerse es
+comportamiento correcto, no falla.
+
+## Cómo correr
+
+Requiere Python 3.12 + `.venv` con onnxruntime, numpy, torch, transformers, open_clip.
+Layout esperado: este repo y `Red-Abc-Datos` clonados lado a lado dentro de una carpeta
+madre (el agente lee `../agente-datos/`).
+
+```bash
+# server de producción (web + API) en :8901
+.venv/bin/python -m agente.servidor --root ../WebCloandaRedABC-COLOMBIA
+
+# endpoints
+#   POST /api/foto     {"imagen": "<base64>", "pista": "texto opcional", "sesion": "id"}
+#   POST /api/pregunt  {"pregunta": "texto", "sesion": "id"}
+
+# pruebas (23 checks)
+.venv/bin/python tests/test_nucleo.py && .venv/bin/python tests/test_clave.py
+```
+
+## Arquitectura
 
 ```
 agente/
-  recuperacion.py   BM25 en español sobre ../agente-datos/rag/corpus.jsonl
-  taxonomia.py      lookup en ../agente-datos/data/checklist_2021.csv + glosario coloquial
-                    y corrección de errores de tipeo de tipeo por distancia de edición
-  respuesta.py      compositor: cita por afirmación, abstención, derivación, aclaración
-  nucleo.py         fachada: responder(pregunta) -> {"texto","fuentes","tipo"}
-tests/test_nucleo.py  12 casos (los 8 del feature doc + 4 reglas: emojis, determinismo,
-                      autor/año, citación obligatoria)
+  nucleo.py       fachada: responder() y responder_foto()
+  vision.py       BioCLIP2 congelado (ONNX) + k-NN sobre tiles etiquetados
+  recuperacion.py BM25 en español sobre el corpus RAG
+  taxonomia.py    checklist 2021 por campos (nunca como texto)
+  respuesta.py    compositor con cita por afirmación
+  clave.py        clave guiada por preguntas
+  descriptores.py reglas color/planta/altitud
+  regiones.py     evidencia regional por departamento
+  servidor.py     ThreadingHTTPServer con CORS
+modelos/          bioclip2.onnx (congelado), fine_tuned.onnx (CLIP r2, respaldo),
+                  tiles_embeds.npy + tiles_labels.json (índice), caches de embeddings
+scripts/          ingestas (iNat/GBIF/web), pipelines de ronda, evaluaciones, banco
+tests/            23 checks de comportamiento exacto
+odd/              documentación ODD: tasks/, notas (rondas 1-11 con sus mediciones)
 ```
 
-## Reglas que aplica (de `../SPEC-Agente-Mariposas-RedABC.md`)
+## Garantías (SPEC-Agente-Mariposas-RedABC.md)
 
-- S1/S2: español claro, frases cortas, sin emojis, sin humor.
-- S5/S6: cada afirmación lleva su fuente; si el dato no está en el corpus ni en la web de
-  RedABC, se dice y se ofrecen los canales oficiales; nunca inventa ni busca fuentes externas.
-- S8/S10/S14: comercial o fuera de tema → derivación amable a WhatsApp 3138367385,
-  centro.desarrollo.tecnológico.zizua@redabc.org o 607 6839843.
-- S11: la cifra oficial es 3.642 especies (checklist 2021); endemismo: 289 (Anexo 1).
-- S3(a): clasificación por nombre científico o coloquial; nombre mal tipeado → sugiere el
-  candidato y pide confirmación en lugar de adivinar.
-
-## Uso
-
-```bash
-# entorno: el proyecto usa el venv de Python 3.12 (onnxruntime para la ruta por foto)
-.venv/bin/python -m pip install -r requisitos.txt   # ya instalado en esta máquina
-
-# pruebas (26 en total)
-.venv/bin/python tests/test_nucleo.py              # 12/12 nucleo
-.venv/bin/python tests/test_nucleo.py integracion  # 2/2 clave integrada
-.venv/bin/python tests/test_nucleo.py foto         # 2/2 ruta por foto
-.venv/bin/python tests/test_clave.py               # 7/7 clave guiada
-.venv/bin/python tests/banco.py                    # 15/15 banco de entrenamiento
-
-# medición de la ruta por foto (leave-one-out sobre 219 fotos etiquetadas)
-.venv/bin/python -m agente.vision
-
-# desde Python
-.venv/bin/python -c "from agente.nucleo import responder; print(responder('¿Qué es una Siproeta stelenes?')['texto'])"
-
-# widget web solo (se levanta en http://127.0.0.1:8901/)
-.venv/bin/python -m agente.servidor --port 8901
-
-# widget web + espejo del sitio real (prueba de campo: el clon y la API en el mismo origen)
-.venv/bin/python -m agente.servidor --port 8901 \
-  --root ../WebCloandaRedABC-COLOMBIA/web-cloned/www.redabc.org
-# luego abrir http://127.0.0.1:8901/ (sitio) y http://127.0.0.1:8901/agente.html (agente)
-```
-
-El servidor (librería estándar) sirve `web/index.html` y la API `POST /api/pregunt`
-con `{"pregunta": "...", "sesion": "..."}`; la sesión mantiene abierta la clave de
-identificación. Se ejecuta siempre como módulo (`-m`), no como script.
-
-## Datos
-
-Sólo lectura, en `../agente-datos/` (corpus RAG con citas, checklist estructurado, glosario,
-caracteres lookalike, índice de fotos). No se modifican desde este repo.
-## Ruta por foto (S3c)
-
-Codificador CLIP de visión local (`modelos/clip_vision_quant.onnx`, cuantizado) + vecinos más
-cercanos sobre las 219 fotos etiquetadas de la foto-guía 2024. Medido leave-one-out: 30,1% top-1
-y 55,3% top-5. El agente **no afirma** la especie: devuelve hasta 3 candidatos, declara la tasa de
-acierto y pide confirmación por planta hospedera, región o la clave guiada. Reconstruir el índice
-tras cambiar las fotos: `.venv/bin/python -m agente.vision --construir`. Detalles y decisión de
-diseño en `odd/notas-foto.md`.
+- **S6 fuente única**: solo `agente-datos/` (checklist + corpus RAG) y la web de RedABC;
+  si el dato no está, se dice. Prohibido inventar o usar fuentes externas.
+- **Tono**: español claro, frases cortas, sin emojis ni humor, comprensible para tercera edad.
+- **Fuera de tema / comercial**: derivación a los canales oficiales de RedABC.
+- **Protocolo de foto**: acotar antes de juzgar; candidatos, no verdad única; abstención
+  ante duda; nunca especie fuera del corpus.
