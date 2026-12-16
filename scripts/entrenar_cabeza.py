@@ -25,7 +25,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 RAIZ = Path(__file__).resolve().parent.parent
-EMB = RAIZ / "modelos" / "tiles_embeds_bioclip2.npy"
+EMB = RAIZ / "modelos" / "tiles_embeds.npy"   # indice de produccion v14 (32.930)
 
 M = 0.3
 S = 30.0
