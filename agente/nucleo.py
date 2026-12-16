@@ -43,6 +43,50 @@ CANDIDATOS_FOTO = ("Estas son las especies de mi material que más se parecen a 
                    "preguntas. Las fotos de referencia son de la foto-guía de mariposas de "
                    "Colombia (2024).")
 
+GENERO_LOOKALIKE = ("Su foto cae dentro del género {genero}, un grupo de especies muy parecidas "
+                    "entre sí: {miembros}. Para separarlas, el corpus da este carácter: {personaje}. "
+                    "Sin confirmar ese carácter, no le aseguro la especie. Dígame si reconoce ese "
+                    "detalle o la planta que había cerca, y la llegada es por la clave guiada. "
+                    "Las referencias son la foto-guía de mariposas de Colombia (2024) y las fichas de RedABC.")
+
+NO_MARIPOSA = ("Esto no parece una mariposa diurna: por su forma, la foto corresponde a {frase}. "
+               "Mi reconocimiento cubre las mariposas registradas para Colombia; si tiene una foto "
+               "de una mariposa, con gusto la reviso.")
+
+FRASES_NO_MARIPOSA = {
+    "hormiga": "una hormiga (Hymenoptera: cintura fina y antenas acodadas)",
+    "polilla": "una polilla (antenas plumosas y cuerpo robusto; cubro mariposas diurnas)",
+    "oruga": "una oruga (estado larval)",
+    "otro_insecto": "otro insecto",
+    "no_organismo": "un objeto o paisaje",
+}
+
+_lookalike_cache = None
+
+
+def _lookalike():
+    """Grupos lookalike del banco: canon(binomial) -> (grupo, personaje, fuente)."""
+    global _lookalike_cache
+    if _lookalike_cache is None:
+        _lookalike_cache = {}
+        try:
+            import csv
+            ruta = Path(__file__).resolve().parents[2] / "agente-datos" / "data" / "caracteres_lookalike.csv"
+            with open(ruta, encoding="utf-8") as fh:
+                for row in csv.DictReader(fh):
+                    especie = (row.get("especie") or "").strip()
+                    grupo = (row.get("grupo") or "").strip()
+                    if not especie or not grupo or especie.startswith("<"):
+                        continue
+                    binomio = " ".join(especie.split()[:2]).lower()
+                    _lookalike_cache[binomio] = (grupo,
+                                                 (row.get("personaje_clave_con_fuente") or "")[:60],
+                                                 row.get("fuente") or "")
+        except OSError:
+            _lookalike_cache = {}
+    return _lookalike_cache
+
+
 COMBINADO_FOTO = ("Combinando su foto con lo que me contó, el candidato más fuerte es "
                   "{taxon}: {razon}. Para confirmarlo del todo, dígame en qué región estaba y si "
                   "reconoce la planta. Las referencias son la foto-guía de mariposas de Colombia "
@@ -111,6 +155,15 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
     _, vecinos = candidatos_por_foto(imagen, k=3)
     if not vecinos:
         return {"texto": SIN_FOTO, "fuentes": [], "tipo": "abstencion"}
+    # gate de contenido (banco F-09): si la foto no parece una mariposa, no se proponen especies
+    try:
+        from .vision import clasificar_organismo, embed
+        _top, _brecha = clasificar_organismo(embed(imagen))
+    except Exception:
+        _top, _brecha = "mariposa", 0.0
+    if _top != "mariposa" and _brecha >= 0.03:
+        return {"texto": NO_MARIPOSA.format(frase=FRASES_NO_MARIPOSA.get(_top, "otro organismo")),
+                "fuentes": [], "tipo": "abstencion"}
     nombres_foto = [t for t, _ in vecinos]
     if pista and pista.strip():
         binomios = lambda n: " ".join(n.lower().split()[:2])
@@ -149,6 +202,40 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
     # binomio del checklist) no deben repetirse en la respuesta
     vistos = set()
     nombres_foto = [n for n in nombres_foto if not (n in vistos or vistos.add(n))]
+    # fallback a genero en grupos lookalike registrados (banco F-05): si entre los candidatos
+    # hay 2+ especies del mismo grupo parecido y el corpus no separa, se responde al genero
+    # con el caracter diagnostico citado (S6) en vez de ofrecer especies sin sustento
+    grupos = _lookalike()
+    conteo_grupo = {}
+    for n in nombres_foto:
+        binomio = " ".join(n.split()[:2]).lower()
+        if binomio in grupos:
+            g = grupos[binomio][0]
+            conteo_grupo.setdefault(g, []).append(n)
+    for grupo, miembros in conteo_grupo.items():
+        genero_g = grupo.lower()
+        mismos = [m for m in nombres_foto if m.split()[0].lower() == genero_g]
+        registrados = {" ".join(m.split()[:2]).lower() for m in miembros}
+        if len(registrados) < 2 and len(mismos) < 2:
+            continue
+        lista = mismos if len(mismos) >= 2 else miembros
+        top = lista[0]
+        _g, personaje, fuente = grupos[" ".join(top.split()[:2]).lower()]
+        # el fallback a genero solo cuando el corpus NO registra un caracter separador
+        # usable (personaje vacio o codigo de banco como "HN-PE"); si el caracter existe
+        # (p. ej. altitud en Morpho), los candidatos con confirmacion son la respuesta
+        import re as _re
+        sin_caracter = (not personaje.strip()
+                        or bool(_re.fullmatch(r"[A-Z]{2,3}(-[A-Z]{2,3})*", personaje.strip())))
+        if sin_caracter:
+            return {"texto": GENERO_LOOKALIKE.format(
+                        genero=grupo,
+                        miembros=", ".join(sorted({" ".join(m.split()[:2]).capitalize() for m in lista})),
+                        personaje="revision por un especialista: el corpus no registra aun el caracter que separa estas especies",
+                        fuente=fuente),
+                    "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)",
+                                "fichas de RedABC"],
+                    "tipo": "clave_candidatos"}
     candidatos = ", ".join(nombres_foto)
     return {"texto": CANDIDATOS_FOTO.format(candidatos=candidatos),
             "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)"],

@@ -505,3 +505,41 @@ producción; restauración bit-fiel del índice v14 (restaurar_v14.py, sanity 49
 exacto). Las 19.044 referencias ext5 quedan como MATERIAL DE ENTRENAMIENTO para la fase GPU:
 sus embeddings están cacheados (tiles_embeds_wwraw.npy, 2,9 GB — la parte cara) y las imágenes
 son re-descargables vía manifiesto_web2.csv. Ext5 retiradas de tiles/.
+
+## Fase B: metricas por nivel taxonomico (SPEC) + banco F-01..F-15 puntuado
+
+Metricas por nivel (metricas_niveles.py; SPEC: familia >=95%, genero >=85%, abstencion
+correcta = acierto):
+
+| Nivel | Meta | Guia fija | Campo | Banco real (8.211) |
+| --- | --- | --- | --- | --- |
+| Familia | >=95% | 98,6% | 99,3% | 98,9% |
+| Genero | >=85% | 84,3% | 94,1% | 90,4% |
+| Especie | candidatos+confirmacion | 49,3 top-1 | 57,2 top-1 | 81,9 top-3 |
+
+Familia CUMPLIDA en todos los conjuntos; genero cumple en campo/banco y queda a 0,7 de la
+meta solo en guia. Bugs corregidos al medir: columna del checklist es "family" (no "familia")
+y la comparacion de especie comparaba contra la fila removida.
+
+Banco F-01..F-15 (banco_f.py, POST real al server con pista del escenario): **10/11
+ejecutables pasan** (3 no ejecutables por falta de material: polilla, oruga, especie foranea).
+F-13 queda PARCIAL (foto destruida sigue puntuando sobre umbral; gate de calidad pendiente).
+Mejoras desplegadas en el agente para cumplir el banco:
+
+1. **Gate de no-mariposa (F-09)**: BioCLIP2 es multimodal — embeddings de texto precalculados
+   una sola vez (modelos/prompt_embeds.npy: mariposa/hormiga/polilla/oruga/otro_insecto/
+   no_organismo, ES+EN) y en runtime el costo es un producto punto. Si el top prompt no es
+   "mariposa" con brecha >=0,03, el agente responde "Esto no parece una mariposa diurna..."
+   con la diferencia en una linea (validado: hormiga real -> hormiga 0,584 vs mariposa 0,506;
+   mariposa real -> 0,602 vs 0,488).
+2. **Fallback a genero en grupos lookalike (F-05)**: si entre los candidatos hay 2+ del mismo
+   genero de un grupo registrado en caracteres_lookalike.csv y el personaje del corpus es un
+   CODIGO (p. ej. "HN-PE" de Caligo = el corpus no registra aun el caracter), la respuesta es
+   a nivel genero con "no le aseguro la especie" + derivacion a la clave guiada. Los grupos con
+   caracter real (Morpho: altitud/hospedera) siguen ofreciendo candidatos + confirmacion.
+3. Ambas con tests de regresion (test_foto_nomariposa_y_lookalike, 2/2) y suite completa
+   13/13 + 9/9 + dedup 1/1 + sinonimos 4/4.
+
+Leccion de depuracion: el loop entraba al grupo Caligo pero no retornaba — el loader leia
+discrimina_de (texto largo) cuando el detector de sin-caracter necesita personaje_clave_con_
+fuente (el codigo "HN-PE"). Dos columnas, dos propositos.

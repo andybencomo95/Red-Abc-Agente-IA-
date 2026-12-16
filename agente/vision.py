@@ -31,6 +31,35 @@ DESV = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
 # piso contra entradas sin mariposa; NO es una medida de confianza (sims de BioCLIP2
 # comprimidas: correcto ~0.95 vs fallido ~0.94). La honestidad va en la tasa declarada.
 UMBRAL = 0.60
+PROMPT_EMBEDS = BASE / "modelos" / "prompt_embeds.npy"
+PROMPT_NOMBRES = BASE / "modelos" / "prompt_embeds.json"
+MARGEN_NO_MARIPOSA = 0.03  # el top de prompts no-mariposa debe superar a "mariposa" por este margen
+
+_prompt_cache = None
+
+
+def clasificar_organismo(vector):
+    """Clasificacion de contenido por prompts de texto precalculados (BioCLIP2 multimodal).
+
+    Devuelve (nombre_prompt_top, brecha_sobre_mariposa). Los prompts se codifican una
+    sola vez offline; en runtime el costo es un producto punto, cero latencia extra.
+    """
+    global _prompt_cache
+    if _prompt_cache is None:
+        try:
+            P = np.load(PROMPT_EMBEDS)
+            nombres = json.loads(PROMPT_NOMBRES.read_text(encoding="utf-8"))
+            _prompt_cache = (P, nombres)
+        except (OSError, ValueError):
+            _prompt_cache = (None, None)
+    P, nombres = _prompt_cache
+    if P is None:
+        return "mariposa", 1.0
+    sims = P @ vector
+    top = int(np.argmax(sims))
+    i_mari = nombres.index("mariposa") if "mariposa" in nombres else 0
+    brecha = float(sims[top] - sims[i_mari]) if top != i_mari else 0.0
+    return nombres[top], brecha
 
 _sesion = None
 

@@ -190,6 +190,46 @@ def test_foto():
     return fallos
 
 
+def test_foto_nomariposa_y_lookalike():
+    """F-09/F-05 del banco: foto de no-mariposa abstiene; grupo lookalike responde a genero con caracter citado."""
+    fallos = 0
+    from PIL import Image
+    import agente.vision as vision
+    from agente.nucleo import responder_foto
+    original = vision.candidatos_por_foto
+    # caso 1: el detector de contenido dice hormiga con brecha suficiente -> abstencion
+    orig_clasif = vision.clasificar_organismo
+    vision.clasificar_organismo = lambda v: ("hormiga", 0.08)
+    try:
+        r = responder_foto(Image.new("RGB", (10, 10)))
+    finally:
+        vision.clasificar_organismo = orig_clasif
+    if r["tipo"] != "abstencion" or "hormiga" not in r["texto"]:
+        fallos += 1
+        print("[FAIL] hormiga deberia abstener ->", r["texto"][:120])
+    else:
+        print("[PASS] foto de hormiga abstiene con explicacion")
+    # caso 2: dos Caligo en candidatos -> respuesta a nivel genero con personaje citado
+    vision.clasificar_organismo = lambda v: ("mariposa", 0.0)
+    vision.candidatos_por_foto = lambda img, k=3: (None, [
+        ("Caligo atreus", 0.9), ("Caligo memnon", 0.85), ("Arumecla galliena", 0.7)])
+    try:
+        r = responder_foto(Image.new("RGB", (10, 10)))
+    finally:
+        vision.candidatos_por_foto = original
+        vision.clasificar_organismo = orig_clasif
+    if "género Caligo" not in r["texto"] and "genero Caligo" not in r["texto"]:
+        fallos += 1
+        print("[FAIL] lookalike Caligo deberia responder a genero ->", r["texto"][:160])
+    elif "no le aseguro la especie" not in r["texto"]:
+        fallos += 1
+        print("[FAIL] falta la honestidad de genero ->", r["texto"][:160])
+    else:
+        print("[PASS] grupo lookalike responde a genero sin afirmar especie")
+    print(f"NO-MARIPOSA+LOOKALIKE: {2 - fallos}/2 pasan")
+    return fallos
+
+
 def test_foto_dedup():
     """Los candidatos de foto no deben repetir la misma especie (S1/S2: respuesta clara)."""
     fallos = 0
@@ -197,6 +237,8 @@ def test_foto_dedup():
     import agente.vision as vision
     from agente.nucleo import responder_foto
     original = vision.candidatos_por_foto
+    orig_clasif = vision.clasificar_organismo
+    vision.clasificar_organismo = lambda v: ("mariposa", 0.0)
     vision.candidatos_por_foto = lambda img, k=3: (None, [
         ("Lamprospilus orcidia", 0.90),
         ("Lamprospilus orcidia", 0.85),
@@ -205,6 +247,7 @@ def test_foto_dedup():
         r = responder_foto(Image.new("RGB", (10, 10)))
     finally:
         vision.candidatos_por_foto = original
+        vision.clasificar_organismo = orig_clasif
     if r["tipo"] != "clave_candidatos":
         fallos += 1
         print("[FAIL] tipo esperado clave_candidatos ->", r["tipo"])
@@ -245,6 +288,8 @@ if __name__ == "__main__" and True:
         sys.exit(1 if test_integracion() else 0)
     if "fotodedup" in sys.argv:
         sys.exit(1 if test_foto_dedup() else 0)
+    if "nomariposa" in sys.argv:
+        sys.exit(1 if test_foto_nomariposa_y_lookalike() else 0)
     if "fotosinonimos" in sys.argv:
         sys.exit(1 if test_foto_sinonimos() else 0)
     if "foto" in sys.argv:
