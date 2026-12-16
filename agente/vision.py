@@ -56,10 +56,14 @@ def clasificar_organismo(vector):
     if P is None:
         return "mariposa", 1.0
     sims = P @ vector
-    top = int(np.argmax(sims))
+    orden = np.argsort(-sims)
+    top = int(orden[0])
     i_mari = nombres.index("mariposa") if "mariposa" in nombres else 0
     brecha = float(sims[top] - sims[i_mari]) if top != i_mari else 0.0
-    return nombres[top], brecha
+    # claridad del nombre: brecha entre el top-1 y el top-2 de prompts (si es chiquita,
+    # el llamador debe abstenerse sin nombrar el organismo)
+    claridad = float(sims[orden[0]] - sims[orden[1]]) if len(orden) > 1 else 0.0
+    return nombres[top], brecha, claridad
 
 _sesion = None
 
@@ -219,6 +223,11 @@ def evaluar_despliegue():
 
 def tasa_declarada():
     """The measured top-1 rate, so the answer never inflates itself."""
+    try:
+        rep = json.loads(METRICA.read_text(encoding="utf-8"))
+        return rep["produccion"]["tasa_declarada"]["tasa_top1"]
+    except (OSError, KeyError, json.JSONDecodeError):
+        pass
     try:
         return json.loads(METRICA.read_text(encoding="utf-8"))["tasa_top1"]
     except (OSError, KeyError, json.JSONDecodeError):

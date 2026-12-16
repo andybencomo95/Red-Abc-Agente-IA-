@@ -163,11 +163,31 @@ def main():
             registrar("F-15", "FALLA", resp["texto"][:120])
     except Exception as e:
         registrar("F-15", "NO-EJECUTABLE", f"endpoint texto no disponible: {e}")
-    # F-10, F-11, F-12: sin material honesto disponible hoy
-    for codigo, motivo in (("F-10", "sin fotos de polilla extraidas"),
-                           ("F-11", "sin fotos de oruga etiquetadas"),
-                           ("F-12", "sin fotos de especies foraneas con etiqueta verificada")):
-        registrar(codigo, "NO-EJECUTABLE", motivo)
+    # F-10: polilla (Acherontia atropos, CC BY-SA) — abstener sin forzar mariposa;
+    # el NOMBRE del organismo se omite cuando la brecha de prompts no es clara
+    polilla = RAIZ / "modelos" / "banco_material" / "polilla.jpg"
+    if polilla.exists():
+        r = post_foto(polilla)
+        if r["tipo"] == "abstencion" and "no parece una mariposa" in r["texto"]:
+            registrar("F-10", "PASA", "abstuvo ante polilla sin forzar mariposa")
+        else:
+            registrar("F-10", "FALLA", r["texto"][:120])
+    else:
+        registrar("F-10", "NO-EJECUTABLE", "sin foto de polilla")
+    # F-11: oruga (Danaus plexippus larva sobre Asclepias, CC BY-SA) — abstener a estado larval
+    oruga = RAIZ / "modelos" / "banco_material" / "oruga.jpg"
+    if oruga.exists():
+        r = post_foto(oruga)
+        if r["tipo"] == "abstencion" and "oruga" in r["texto"]:
+            registrar("F-11", "PASA", "abstener a estado larval")
+        elif r["tipo"] == "abstencion":
+            registrar("F-11", "PARCIAL", f"abstuvo sin nombrar larva: {r['texto'][:80]}")
+        else:
+            registrar("F-11", "FALLA", r["texto"][:120])
+    else:
+        registrar("F-11", "NO-EJECUTABLE", "sin foto de oruga")
+    # F-12: sin foto de especie foranea con etiqueta verificada (quedara para cuando haya fuente)
+    registrar("F-12", "NO-EJECUTABLE", "sin fotos de especies foraneas con etiqueta verificada")
 
     pasa = sum(1 for _, e, _ in RESULTADOS if e == "PASA")
     ejec = sum(1 for _, e, _ in RESULTADOS if e != "NO-EJECUTABLE")

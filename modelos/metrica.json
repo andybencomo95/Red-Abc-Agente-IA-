@@ -1,104 +1,170 @@
 {
- "tiles": 51974,
- "taxones": 4145,
- "top1": "28783/51974 (55.4%)",
- "top5": "43230/51974 (83.2%)",
- "similitud_correcta_mediana": 0.95,
- "tasa_top1": 0.554,
- "umbral_actual": 0.6,
- "benchmark_fijo_ronda7": {
-  "consultas": 11376,
-  "top1": 35.5,
-  "top3": 51.7,
-  "top5": 59.3
+ "produccion": {
+  "version": "v14",
+  "modelo": "BioCLIP2 ViT-L/14 congelado (bioclip2.onnx)",
+  "indice": {
+   "referencias": 32930,
+   "taxones": 4145,
+   "composicion": "12.228 guia + 936 ext_ + 5.773 ext3_ + 5.032 ext4_ (r9)"
+  },
+  "fecha_despliegue": "2026-12-13",
+  "tasa_declarada": {
+   "tasa_top1": 0.561,
+   "texto": "6 de cada 10",
+   "protocolo": "leave-one-out sobre todo el indice (32.930)"
+  },
+  "umbral_actual": 0.6,
+  "similitud_correcta_mediana": 0.95,
+  "nota": "sims comprimidas (~0,95 correcto vs ~0,94 fallido): umbral 0,60 solo filtra basura; honestidad por tasa declarada y candidatos"
  },
- "foto_campo_ronda7": {
-  "consultas": 8961,
-  "top1": 40.9,
-  "top3": 56.1
+ "benchmarks_historicos": {
+  "nota": "todos con el benchmark fijo de 11.376 consultas (pngs de clases con >=2 pngs) salvo indicacion",
+  "r7_indice_v10_22k": {
+   "guia": {
+    "top1": 35.5,
+    "top3": 51.7
+   },
+   "fecha": "2026-12-11"
+  },
+  "r9_v12_32930": {
+   "guia": {
+    "top1": 49.3,
+    "top3": 66.9
+   },
+   "campo_ext2": {
+    "top1": 56.8,
+    "top3": 80.2
+   },
+   "web_ext4": {
+    "top1": 69.3,
+    "top3": 85.9
+   },
+   "fecha": "2026-12-13"
+  },
+  "r11_no_desplegado_51974": {
+   "guia": {
+    "top1": 49.5,
+    "top3": 67.2
+   },
+   "campo_ext2": {
+    "top1": 56.8,
+    "top3": 80.7
+   },
+   "web_ext5": {
+    "top1": 55.4,
+    "top3": 77.6
+   },
+   "tasa_declarada": 55.4,
+   "fecha": "2026-12-14",
+   "nota": "evaluado y NO desplegado (veredicto neutral)"
+  },
+  "r8_buggy_no_valido": {
+   "guia": {
+    "top1": 68.3
+   },
+   "motivo": "duplicados pixel en el indice; reemplazado por r8_fix"
+  }
  },
- "modelo": "BioCLIP2 ViT-L/14 congelado (bioclip2.onnx), indice k-NN 22.125 referencias",
- "benchmark_fijo_bioclip2": {
-  "consultas": 11376,
-  "top1": 49.2,
-  "top3": 66.7
+ "campos_historicos": {
+  "benchmark_fijo_ronda7": {
+   "consultas": 11376,
+   "top1": 35.5,
+   "top3": 51.7,
+   "top5": 59.3
+  },
+  "benchmark_fijo_bioclip2": {
+   "consultas": 11376,
+   "top1": 49.2,
+   "top3": 66.7
+  },
+  "benchmark_fijo_bioclip2_r8_fix": {
+   "consultas": 11376,
+   "top1": 49.3,
+   "top3": 66.9,
+   "top5": 73.9
+  },
+  "benchmark_fijo_r9": {
+   "consultas": 11376,
+   "top1": 49.3,
+   "top3": 66.9,
+   "top5": 74.0
+  },
+  "benchmark_fijo_r11": {
+   "consultas": 11376,
+   "top1": 49.5,
+   "top3": 67.2,
+   "top5": 74.4
+  },
+  "foto_campo_ronda7": {
+   "consultas": 8961,
+   "top1": 40.9,
+   "top3": 56.1
+  },
+  "foto_campo_bioclip2_r8_fix": {
+   "consultas": 8961,
+   "top1": 56.8,
+   "top3": 80.2,
+   "top5": 87.0
+  },
+  "campo_r9": {
+   "consultas": 8961,
+   "top1": 57.2,
+   "top3": 80.4,
+   "top5": 87.0
+  },
+  "campo_r11": {
+   "consultas": 8961,
+   "top1": 56.8,
+   "top3": 80.7,
+   "top5": 87.5
+  },
+  "web_r9": {
+   "consultas": 5032,
+   "top1": 69.3,
+   "top3": 85.9,
+   "top5": 90.8
+  },
+  "web_r11": {
+   "consultas": 19044,
+   "top1": 55.4,
+   "top3": 77.6,
+   "top5": 85.6
+  }
  },
- "foto_campo_bioclip2": {
-  "consultas": 8961,
-  "top1": 57.9,
-  "top3": 79.5
+ "metricas_por_nivel": {
+  "fuente": "metricas_niveles.log",
+  "fecha": "2026-12-15",
+  "guia_fija": {
+   "familia": 98.6,
+   "genero": 84.3,
+   "especie": 49.3
+  },
+  "campo": {
+   "familia": 99.3,
+   "genero": 94.1,
+   "especie": 57.2
+  },
+  "banco_real_8211": {
+   "familia": 98.9,
+   "genero": 90.4,
+   "especie_top3": 81.9
+  }
  },
- "nota": "sims comprimidas (~0.95 correcto vs ~0.94 fallido): umbral 0.60 solo filtra basura; honestidad por tasa declarada y candidatos",
- "benchmark_fijo_bioclip2_r8": {
-  "consultas": 11622,
-  "top1": 68.3,
-  "top3": 83.8,
-  "top5": 88.5
- },
- "foto_campo_bioclip2_r8": {
-  "consultas": 8961,
-  "top1": 67.4,
-  "top3": 82.5,
-  "top5": 86.5
- },
- "foto_campo_ext3_r8": {
-  "consultas": 14619,
-  "top1": 67.9,
-  "top3": 83.1,
-  "top5": 87.2
- },
- "benchmark_fijo_bioclip2_r8_fix": {
-  "consultas": 11376,
-  "top1": 49.3,
-  "top3": 66.9,
-  "top5": 73.9
- },
- "foto_campo_bioclip2_r8_fix": {
-  "consultas": 8961,
-  "top1": 56.8,
-  "top3": 80.2,
-  "top5": 87.0
- },
- "foto_campo_ext3_r8_fix": {
-  "consultas": 5773,
-  "top1": 59.5,
-  "top3": 81.3,
-  "top5": 88.2
- },
- "benchmark_fijo_r9": {
-  "consultas": 11376,
-  "top1": 49.3,
-  "top3": 66.9,
-  "top5": 74.0
- },
- "campo_r9": {
-  "consultas": 8961,
-  "top1": 57.2,
-  "top3": 80.4,
-  "top5": 87.0
- },
- "web_r9": {
-  "consultas": 5032,
-  "top1": 69.3,
-  "top3": 85.9,
-  "top5": 90.8
- },
- "benchmark_fijo_r11": {
-  "consultas": 11376,
-  "top1": 49.5,
-  "top3": 67.2,
-  "top5": 74.4
- },
- "campo_r11": {
-  "consultas": 8961,
-  "top1": 56.8,
-  "top3": 80.7,
-  "top5": 87.5
- },
- "web_r11": {
-  "consultas": 19044,
-  "top1": 55.4,
-  "top3": 77.6,
-  "top5": 85.6
+ "cifra_taxonomica": {
+  "usada_por_el_agente": {
+   "cifra": 3642,
+   "fuente": "Checklist of Colombian Butterflies (Garwood, Huertas, Rios-Malaver, Jaramillo), jun-2021",
+   "version": "base estructurada del proyecto"
+  },
+  "actualizacion_conocida": {
+   "cifra": 3877,
+   "fuente": "Lista de chequeo actualizada (nov-2022), nota Instituto Humboldt 2022-12-22",
+   "endemicas": 218
+  },
+  "posteriores_prensa": {
+   "cifra": "3.920+ (Jaramillo, abr-2024); libros 2024 ~3.949",
+   "calidad": "prensa, no checklist verificado"
+  },
+  "pendiente": "decision del cliente (S11): actualizar la cifra hablada y/o migrar al checklist 2022"
  }
 }

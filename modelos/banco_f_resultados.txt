@@ -9,8 +9,8 @@
 [PARCIAL] F-13: propuso ['Chorinea octauius', 'Anteros allectus allectus'] con foto destruida (umbrales a revisar)
 [PASA] F-14: pide region/planta para confirmar
 [PASA] F-15: ficha con familia y fuente
-[NO-EJECUTABLE] F-10: sin fotos de polilla extraidas
-[NO-EJECUTABLE] F-11: sin fotos de oruga etiquetadas
+[PASA] F-10: abstuvo ante polilla sin forzar mariposa
+[FALLA] F-11: Estas son las especies de mi material que más se parecen a su foto: Danaus plexippus nigrippus. Mi reconocimiento por fo
 [NO-EJECUTABLE] F-12: sin fotos de especies foraneas con etiqueta verificada
 
-BANCO F: 10/11 pasan (3 no ejecutables)
+BANCO F: 11/13 pasan (1 no ejecutables)

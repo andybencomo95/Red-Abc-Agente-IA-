@@ -4,15 +4,35 @@ Agente identificador de mariposas de Colombia para RedABC (redabc.org). Requisit
 del cliente: **"clasifica e identifica especies de mariposas colombianas: mediante fotos y
 descripciones"** — salida: familia, tipo (subfamilia/tribu) y especie, con fuente citada.
 
-## Estado medido (12/2026)
+## Estado medido (protocolo y fecha por métrica — corte 2026-12-15)
 
-| Vía | Resultado |
-| --- | --- |
-| **Foto** (BioCLIP2 congelado + índice k-NN de 32.930 referencias / 4.145 taxones) | top-1 56,1% declarado ("6 de cada 10"), top-3 74-80% |
-| Familia / género / especie (por nivel) | 98,6-99,3% / 84-94% / por candidatos+confirmación |
-| **Clave guiada** (color, región, planta → familia → género → especie) | 9/9 pruebas |
-| **Nombre** (científico o coloquial colombiano) | checklist 2021 (3.642 especies) citado |
-| Banco de campo (fotos nunca vistas) | 8.219 consultas; familia 98,9%; confusión en parecidas registradas: 0% |
+Índice en producción **v14**: BioCLIP2 ViT-L/14 congelado (bioclip2.onnx) + k-NN de
+**32.930 referencias / 4.145 taxones** (12.228 foto-guía + 936 iNat + 5.773 GBIF Colombia
++ 5.032 GBIF museos; deduplicadas por similitud >0,9995). Fecha de despliegue: 2026-12-13.
+
+| Métrica | Benchmark | Consultas | Protocolo | Resultado | Fecha |
+| --- | --- | --- | --- | --- | --- |
+| Foto top-1 (declarada al usuario: "6 de cada 10") | leave-one-out sobre el índice completo | 32.930 | consulta excluida a sí misma, hermanas presentes | 56,1% | 2026-12-13 |
+| Foto top-1 / top-3 | benchmark fijo (pngs de clases con ≥2 pngs) | 11.376 | leave-one-out | 49,3% / 66,9% | 2026-12-13 (r9) |
+| Foto top-1 / top-3 | campo (iNat ext2, leave-one-out) | 8.961 | consultas nunca vistas | 56,8% / 80,2% | 2026-12-13 (r9) |
+| Foto top-1 / top-3 | museos (GBIF ext4, leave-one-out) | 5.032 | consultas nunca vistas | 69,3% / 85,9% | 2026-12-13 (r9) |
+| Familia / género / especie (por nivel) | guía fija + campo + banco real | 11.376 + 8.961 + 8.211 | leave-one-out / banco nunca visto | familia 98,6-99,3% · género 84,3-94,1% · especie 49,3-57,2% (top-3 81,9%) | 2026-12-15 |
+| Clave guiada | banco de casos | 9 | respuestas exactas | 9/9 | 2026-12-08 |
+| Banco F-01..F-15 (conducta esperada) | casos con foto+pista reales | 11 ejecutables | POST real al server | 10/11 (F-13 parcial) | 2026-12-15 |
+| Confusión en grupos parecidos registrados | fotos de campo nunca vistas | 58 | top-3 canónico | 0% dirigida | 2026-12-14 |
+
+Referentes externos para calibrar expectativas (fotos verificadas): mejor app comercial 61%
+top-1 a nivel especie (Royal Entomological Society, Antenna 50(1), 2026). El 90-95% alcanzable
+es en el **flujo completo** (candidatos + confirmación), no en top-1 especie.
+
+**Cifra taxonómica citada por el agente**: 3.642 especies según el Checklist of Colombian
+Butterflies (Garwood, Huertas, Ríos-Málaver & Jaramillo, jun-2021) — la base estructurada de
+este proyecto. **Nota de vigencia (verificada 2026-12-15)**: la propia lista se actualizó en
+nov-2022 a **3.877 especies / 218 endémicas** (nota Instituto Humboldt, 2022-12-22) y
+registros y especies nuevas siguen publicándose (p. ej. *Lymanopoda chysquyco*, Zootaxa
+2025; *Emesis pacis*). La cifra hablada del agente es la versión del checklist que usa como
+base (2021); actualizarla a la lista 2022+ requiere decisión del cliente (S11) y re-mapeo del
+índice — documentado en `modelos/metrica.json → cifra_taxonomica`.
 
 Honestidad por diseño: el agente **nunca afirma especie por foto** — ofrece hasta 3
 candidatos, declara su tasa medida y pide confirmación (planta/región). Abstenerse es

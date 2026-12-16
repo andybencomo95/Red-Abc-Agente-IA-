@@ -199,7 +199,7 @@ def test_foto_nomariposa_y_lookalike():
     original = vision.candidatos_por_foto
     # caso 1: el detector de contenido dice hormiga con brecha suficiente -> abstencion
     orig_clasif = vision.clasificar_organismo
-    vision.clasificar_organismo = lambda v: ("hormiga", 0.08)
+    vision.clasificar_organismo = lambda v: ("hormiga", 0.08, 0.06)
     try:
         r = responder_foto(Image.new("RGB", (10, 10)))
     finally:
@@ -210,7 +210,7 @@ def test_foto_nomariposa_y_lookalike():
     else:
         print("[PASS] foto de hormiga abstiene con explicacion")
     # caso 2: dos Caligo en candidatos -> respuesta a nivel genero con personaje citado
-    vision.clasificar_organismo = lambda v: ("mariposa", 0.0)
+    vision.clasificar_organismo = lambda v: ("mariposa", 0.0, 0.0)
     vision.candidatos_por_foto = lambda img, k=3: (None, [
         ("Caligo atreus", 0.9), ("Caligo memnon", 0.85), ("Arumecla galliena", 0.7)])
     try:
@@ -238,7 +238,7 @@ def test_foto_dedup():
     from agente.nucleo import responder_foto
     original = vision.candidatos_por_foto
     orig_clasif = vision.clasificar_organismo
-    vision.clasificar_organismo = lambda v: ("mariposa", 0.0)
+    vision.clasificar_organismo = lambda v: ("mariposa", 0.0, 0.0)
     vision.candidatos_por_foto = lambda img, k=3: (None, [
         ("Lamprospilus orcidia", 0.90),
         ("Lamprospilus orcidia", 0.85),
