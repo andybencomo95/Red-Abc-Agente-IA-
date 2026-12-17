@@ -17,17 +17,19 @@ DESV = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
 TAM = 224
 
 def main():
-    if not (SALIDA / "fine_tuned.pt").exists():
-        print("no existe modelos/fine_tuned.pt; corra primero scripts/entrenar_foto.py")
+    import os
+    PREFIJO = os.environ.get("PREFIJO", "")
+    if not (SALIDA / f"fine_tuned_{PREFIJO or 'base'}.pt").exists():
+        print(f"no existe modelos/fine_tuned_{PREFIJO or 'base'}.pt; corra primero scripts/entrenar_foto.py")
         return 1
-    ck = torch.load(str(SALIDA / "fine_tuned.pt"), map_location="cpu", weights_only=False)
+    ck = torch.load(str(SALIDA / f"fine_tuned_{PREFIJO or 'base'}.pt"), map_location="cpu", weights_only=False)
     modelo = CLIPVisionModel.from_pretrained(str(SALIDA / "clip_vision_hf"))
     modelo.load_state_dict(ck["modelo"])
     modelo.eval()
 
     clase = None
     dummy = torch.zeros(1, 3, TAM, TAM)
-    ruta = SALIDA / "fine_tuned.onnx"
+    ruta = SALIDA / f"fine_tuned_{PREFIJO or 'base'}.onnx"
     # trazar hasta los embeddings (post_layernorm del CLS): mismas salidas que el base
     class Codificador(torch.nn.Module):
         def __init__(self, m):

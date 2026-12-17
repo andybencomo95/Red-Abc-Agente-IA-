@@ -1,0 +1,9 @@
+indice: 32930 refs / 4145 clases
+[512/32930] 1909 filas/s
+[10752/32930] 1152 filas/s
+[20992/32930] 1058 filas/s
+[31232/32930] 1020 filas/s
+pred_probs listas (32s)
+issues detectados: 12754 (38.73% del indice)
+guardado auditoria_etiquetas.csv
+clases con mas issues: {'Emesis lucinda': 17, 'Hypanartia dione dione': 15, 'Dryas iulia': 15, 'Epargyreus cruza': 15, 'Heliconius doris': 14, 'Lerema accius': 14, 'Eryphanis automedon': 14, 'Dione vanillae': 14, 'Actinote alcione': 13, 'Heliconius aoede': 13, 'Dismorphia crisia': 13, 'Emesis lupina': 13}

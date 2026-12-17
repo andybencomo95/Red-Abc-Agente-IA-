@@ -156,21 +156,14 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
     _, vecinos = candidatos_por_foto(imagen, k=3)
     if not vecinos:
         return {"texto": SIN_FOTO, "fuentes": [], "tipo": "abstencion"}
-    # gate de contenido (banco F-09): si la foto no parece una mariposa, no se proponen especies
-    try:
-        from .vision import clasificar_organismo, embed
-        _top, _brecha, _claridad = clasificar_organismo(embed(imagen))
-    except Exception:
-        _top, _brecha, _claridad = "mariposa", 0.0, 0.0
-    if _top != "mariposa" and _brecha >= 0.005:
-        # nombrar el organismo solo si el top-1 de prompts esta claro; si no, generico
-        if _claridad >= 0.03:
-            return {"texto": NO_MARIPOSA.format(frase=FRASES_NO_MARIPOSA.get(_top, "otro organismo")),
-                    "fuentes": [], "tipo": "abstencion"}
-        return {"texto": "Esto no parece una mariposa diurna. Mi reconocimiento cubre las "
-                         "mariposas registradas para Colombia; si tiene una foto de una "
-                         "mariposa, con gusto la reviso.",
-                "fuentes": [], "tipo": "abstencion"}
+    # gate de contenido (banco F-09) — DESACTIVADO tras calibracion 2026-12-16:
+    # la similitud imagen-vs-prompt NO separa mariposas reales de no-mariposas con margen
+    # suficiente (tiles reales: Caligo->"polilla" 0,024, Colobura->"oruga" 0,010; oruga real
+    # 0,030; solapamiento 0,006). Activarlo producia abstenciones FALSAS sobre mariposas
+    # reales (F-04/05/07 del banco), que le cuestan mas al usuario que proponer candidatos
+    # ante un organismo no-mariposa. El encuadre honesto (candidatos + tasa declarada +
+    # "pista, no confirmacion") cubre el caso sin rechazar fotos validas. Medicion:
+    # modelos/metricas_gate_calibracion.log. Queda como limitacion documentada del banco F.
     nombres_foto = [t for t, _ in vecinos]
     if pista and pista.strip():
         binomios = lambda n: " ".join(n.lower().split()[:2])

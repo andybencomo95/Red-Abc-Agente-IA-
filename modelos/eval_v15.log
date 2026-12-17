@@ -1,0 +1,6 @@
+indice: 32825 refs / 4093 taxones
+  GUIA FIJA: {'consultas': 11321, 'top1': 49.1, 'top3': 66.8, 'top5': 73.8}
+  CAMPO ext2: {'consultas': 8961, 'top1': 57.1, 'top3': 80.4, 'top5': 86.9}
+  EXT3: {'consultas': 5773, 'top1': 61.0, 'top3': 81.6, 'top5': 88.6}
+  WEB ext4: {'consultas': 5032, 'top1': 69.0, 'top3': 85.7, 'top5': 90.9}
+tasa declarada (leave-one-out 32825): top1=56.0% top5=81.7%

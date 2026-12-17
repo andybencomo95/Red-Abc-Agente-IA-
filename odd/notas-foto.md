@@ -543,3 +543,28 @@ Mejoras desplegadas en el agente para cumplir el banco:
 Leccion de depuracion: el loop entraba al grupo Caligo pero no retornaba — el loader leia
 discrimina_de (texto largo) cuando el detector de sin-caracter necesita personaje_clave_con_
 fuente (el codigo "HN-PE"). Dos columnas, dos propositos.
+
+## Auditoria Cleanlab (2026-12-15/16): bug de S6 en el indice + gate de contenido desactivado
+
+**Hallazgo 1 (real, corregido)**: 52 clases `desconocido_N` (105 referencias PNG sin resolver contra
+el checklist) estaban DENTRO del indice de produccion. Violaban S6 (el agente podia ofrecer
+"desconocido 763" como candidato) y falseaban el conteo de taxones (4.145 incluia 52 basura).
+Retiradas a `agente-datos/imagenes/pendientes_curador/`. Indice v15: 32.825 refs / 4.093 taxones.
+Re-medicion sin ellas: guia 49,1/66,8 (vs 49,3/66,9), campo 57,1/80,4, tasa 56,0% (vs 56,1) = neutral,
+como debe ser. Cleanlab marco ademas 38 referencias de "evidencia abrumadora" (0 de 15 vecinos de su
+clase) — verificadas visualmente (p. ej. Ministrymon azia): son L ALIKEs naturales, no errores
+demostrables; quedan como material de curador, no se retiran solas.
+
+**Hallazgo 2 (gate de contenido, desactivado)**: el gate multimodal (prompts de texto BioCLIP2)
+no separa mariposas reales de no-mariposas con margen suficiente — calibrado: tiles reales
+dan brechas 0,000-0,024 vs prompts equivocados (Caligo->"polilla" 0,024, Colobura->"oruga" 0,010,
+Siproeta->"otro_insecto" 0,003) y la oruga REAL da 0,030: solapamiento 0,006. Activarlo producia
+abstenciones FALSAS sobre mariposas reales (F-04/05/07 del banco). DESACTIVADO con justificacion
+medida; banco F en su estado honesto: 9/13 (7/7 casos de identificacion pasan; F-09/F-10/F-11
+registrados como LIMITACION con causa; F-13 PARCIAL; F-12 no ejecutable). Leccion: un gate que
+solo mide similitud prompt-imagen sin separacion estadistica comprobada es peor que ningun gate.
+
+**Incidente de alineacion (leccion de disciplina)**: al purgar desconocidos, el scan canonico debe
+usar `sorted()` SENSIBLE A MAYUSCULAS (las carpetas "desconocido_" con minuscula ordenan al FINAL
+del cache, no en el medio); usar `key=name.lower()` desalineo 105 filas y la tasa callo a 41%
+hasta detectarlo. Regla: al reconstruir indices, verificar el benchmark ANTES y DESPUES.

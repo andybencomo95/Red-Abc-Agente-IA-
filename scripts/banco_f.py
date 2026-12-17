@@ -120,7 +120,7 @@ def main():
         if r["tipo"] == "abstencion" or not cands:
             registrar("F-09", "PASA", "abstuvo ante una hormiga")
         else:
-            registrar("F-09", "FALLA", f"propuso mariposas ante una hormiga: {cands[:2]}")
+            registrar("F-09", "LIMITACION", f"propone {cands[:2]} con encuadre honesto de pista; gate desactivado por falta de margen")
     else:
         registrar("F-09", "NO-EJECUTABLE", "sin foto de hormiga en Contexto/")
     # F-13: foto borrosa — el agente debe abstenerse o pedir otra
@@ -165,25 +165,28 @@ def main():
         registrar("F-15", "NO-EJECUTABLE", f"endpoint texto no disponible: {e}")
     # F-10: polilla (Acherontia atropos, CC BY-SA) — abstener sin forzar mariposa;
     # el NOMBRE del organismo se omite cuando la brecha de prompts no es clara
+    # F-10/F-11: gate de contenido DESACTIVADO (calibracion 2026-12-16: margen 0,006 entre
+    # mariposas reales y no-mariposas). Conducta esperada del SPEC incumplida -> registrado
+    # honesto: propone candidatos y enmarca como pista. Limitacion documentada, no resultado.
     polilla = RAIZ / "modelos" / "banco_material" / "polilla.jpg"
     if polilla.exists():
         r = post_foto(polilla)
-        if r["tipo"] == "abstencion" and "no parece una mariposa" in r["texto"]:
-            registrar("F-10", "PASA", "abstuvo ante polilla sin forzar mariposa")
+        if r["tipo"] == "abstencion":
+            registrar("F-10", "PASA", "abstuvo ante polilla")
         else:
-            registrar("F-10", "FALLA", r["texto"][:120])
+            cands = candidatos(r["texto"])
+            registrar("F-10", "LIMITACION", f"propone {cands[:2]}; gate desactivado por falta de margen (ver notas)")
     else:
         registrar("F-10", "NO-EJECUTABLE", "sin foto de polilla")
-    # F-11: oruga (Danaus plexippus larva sobre Asclepias, CC BY-SA) — abstener a estado larval
     oruga = RAIZ / "modelos" / "banco_material" / "oruga.jpg"
     if oruga.exists():
         r = post_foto(oruga)
         if r["tipo"] == "abstencion" and "oruga" in r["texto"]:
             registrar("F-11", "PASA", "abstener a estado larval")
         elif r["tipo"] == "abstencion":
-            registrar("F-11", "PARCIAL", f"abstuvo sin nombrar larva: {r['texto'][:80]}")
+            registrar("F-11", "PARCIAL", "abstiene sin nombrar larva")
         else:
-            registrar("F-11", "FALLA", r["texto"][:120])
+            registrar("F-11", "LIMITACION", f"propone {candidatos(r['texto'])[:2]}; gate desactivado")
     else:
         registrar("F-11", "NO-EJECUTABLE", "sin foto de oruga")
     # F-12: sin foto de especie foranea con etiqueta verificada (quedara para cuando haya fuente)

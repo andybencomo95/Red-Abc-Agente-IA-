@@ -1,0 +1,17 @@
+train 16838 | test 2928 | clases train 2849
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 36/199 [00:00<00:00, 323.59it/s]Loading weights:  35%|███▍      | 69/199 [00:00<00:00, 189.11it/s]Loading weights:  50%|█████     | 100/199 [00:00<00:00, 222.24it/s]Loading weights:  65%|██████▌   | 130/199 [00:00<00:00, 214.45it/s]Loading weights:  77%|███████▋  | 154/199 [00:00<00:00, 206.44it/s]Loading weights:  88%|████████▊ | 176/199 [00:00<00:00, 164.70it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 209.65it/s]
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/entrenar_foto.py:152: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  perdidas.append(float(perdida))
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+epoca 1/8 | perdida 7.587 | lr 2.0e-05 | test top-1 18.0% top-3 29.1% top-5 35.3% | 1582s <- mejor
+epoca 2/8 | perdida 3.344 | lr 2.0e-05 | test top-1 39.5% top-3 56.6% top-5 63.6% | 1578s <- mejor
+epoca 3/8 | perdida 1.428 | lr 2.0e-05 | test top-1 44.1% top-3 62.4% top-5 69.4% | 1532s <- mejor
+epoca 4/8 | perdida 0.928 | lr 2.0e-05 | test top-1 45.0% top-3 63.1% top-5 70.2% | 1527s <- mejor
+epoca 5/8 | perdida 0.774 | lr 2.0e-05 | test top-1 46.3% top-3 64.7% top-5 71.3% | 1641s <- mejor
+epoca 6/8 | perdida 0.721 | lr 2.0e-05 | test top-1 47.2% top-3 65.7% top-5 72.0% | 1575s <- mejor
+epoca 7/8 | perdida 0.688 | lr 2.0e-05 | test top-1 48.5% top-3 66.4% top-5 73.0% | 1541s <- mejor
+epoca 8/8 | perdida 0.653 | lr 2.0e-05 | test top-1 47.2% top-3 65.1% top-5 72.2% | 1530s
+MEJOR (epoca 7): top-1 48.5% top-3 66.4% top-5 73.0% sobre 2928 fotos de prueba
+guardado modelos/fine_tuned_campo.pt

@@ -1,0 +1,19 @@
+fotos de dominio campo/web: 19766
+[2000/19766] 13.7 img/s | falta ~22 min
+[4000/19766] 13.3 img/s | falta ~20 min
+[6000/19766] 13.1 img/s | falta ~18 min
+[8000/19766] 12.8 img/s | falta ~15 min
+[10000/19766] 12.5 img/s | falta ~13 min
+[12000/19766] 11.5 img/s | falta ~11 min
+[14000/19766] 9.1 img/s | falta ~11 min
+[16000/19766] 9.0 img/s | falta ~7 min
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+[18000/19766] 8.6 img/s | falta ~3 min
+Traceback (most recent call last):
+  File "/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/eval_especialista_campo.py", line 99, in <module>
+    main()
+  File "/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/eval_especialista_campo.py", line 60, in main
+    assert etiquetas == etiquetas_b, "desalineo de etiquetas entre scans"
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: desalineo de etiquetas entre scans

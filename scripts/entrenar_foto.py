@@ -32,6 +32,8 @@ LR_ENCODER = 2e-5
 LR_CABEZA = 1e-3
 SUAVIZADO = float(os.environ.get("SUAVIZADO", "0"))  # r3 probo 0.1
 COSINE = os.environ.get("COSINE", "0") == "1"  # r3 probo cosine; por defecto off (receta r2)
+SOLO_CAMPO = os.environ.get("SOLO_CAMPO", "0") == "1"  # especialista de campo: solo ext2_/ext3_/ext4_
+PREFIJO = os.environ.get("PREFIJO", "")  # sufijo de salida (p. ej. "campo" -> fine_tuned_campo.pt)
 
 random.seed(SEMILLA)
 np.random.seed(SEMILLA)
@@ -43,6 +45,8 @@ def cargar_datos():
         if not carpeta.is_dir():
             continue
         for archivo in sorted(carpeta.iterdir()):
+            if SOLO_CAMPO and not archivo.name.startswith(("ext2_", "ext3_", "ext4_")):
+                continue
             if archivo.suffix.lower() in (".png", ".jpg", ".jpeg"):
                 datos.append((archivo, carpeta.name.replace("_", " ")))
     return datos
@@ -68,7 +72,11 @@ def main():
     clase_id = {c: i for i, c in enumerate(clases)}
     print(f"train {len(train)} | test {len(test)} | clases train {len(clases)}", flush=True)
 
-    modelo = CLIPVisionModel.from_pretrained(str(SALIDA / "clip_vision_hf"))
+    ruta_base = os.environ.get("MODELO_BASE", str(SALIDA / "clip_vision_hf"))
+    if "bioclip" in ruta_base.lower():
+        # BioCLIP2: exportado a onnx; se reimporta via torch desde el onnx como pesos de arquitectura
+        raise RuntimeError("para bioclip2 usar scripts/entrenar_bioclip2.py")
+    modelo = CLIPVisionModel.from_pretrained(ruta_base)
     for p in modelo.parameters():
         p.requires_grad = False
     for bloque in modelo.encoder.layers[10:]:
@@ -165,13 +173,13 @@ def main():
         cabeza.load_state_dict(mejor["cabeza"])
     metricas, total = evaluar_test()
     print(f"MEJOR (epoca {mejor['epoca']}): top-1 {metricas[1]}% top-3 {metricas[3]}% top-5 {metricas[5]}% sobre {total} fotos de prueba", flush=True)
-    (SALIDA / "fine_tuning_resultado.json").write_text(json.dumps(
+    (SALIDA / f"fine_tuning_resultado_{PREFIJO or 'base'}.json").write_text(json.dumps(
         {"mejor_epoca": mejor["epoca"], "test_top1": metricas[1], "test_top3": metricas[3],
          "test_top5": metricas[5], "test_fotos": total, "clases_train": len(clases),
          "semilla": SEMILLA}, ensure_ascii=False, indent=1), encoding="utf-8")
     torch.save({"modelo": modelo.state_dict(), "cabeza": cabeza.state_dict(),
-                "clases": clases}, str(SALIDA / "fine_tuned.pt"))
-    print("guardado modelos/fine_tuned.pt", flush=True)
+                "clases": clases}, str(SALIDA / f"fine_tuned_{PREFIJO or 'base'}.pt"))
+    print(f"guardado modelos/fine_tuned_{PREFIJO or 'base'}.pt", flush=True)
 
 if __name__ == "__main__":
     main()
