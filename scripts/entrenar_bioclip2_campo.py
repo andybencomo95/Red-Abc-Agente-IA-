@@ -97,6 +97,19 @@ def main():
         v = modelo.encode_image(px)
         return F.normalize(v.float(), dim=-1)
 
+    ckpt_prev = SALIDA / "bioclip2_campo.pt"
+    paso_global = 0
+    if ckpt_prev.exists():
+        prev = torch.load(str(ckpt_prev), map_location="cpu", weights_only=False)
+        if "paso_global" in prev:
+            paso_global = prev["paso_global"]
+            print(f"reanudando desde paso {paso_global} (epoca {prev.get('epoca', 1)})", flush=True)
+    def guardar_estado(epoca, paso, acc=None):
+        payload = {"visual": modelo.visual.state_dict(), "cabeza": cabeza.state_dict(),
+                   "clases": clases, "epoca": epoca, "paso_global": paso}
+        if acc is not None:
+            payload["test_acc"] = acc
+        torch.save(payload, str(SALIDA / "bioclip2_campo.pt"))
     for epoca in range(1, EPOCAS + 1):
         modelo.train()
         perm = torch.randperm(len(train_rutas))
@@ -115,7 +128,10 @@ def main():
             optim.zero_grad()
             perd.backward()
             optim.step()
-            perdidas.append(float(perd))
+            paso_global += 1
+            perdidas.append(float(perd.detach()))
+            if paso_global % 400 == 0:
+                guardar_estado(epoca, paso_global)
         # test interno: head accuracy (sin margen) sobre test_rutas
         modelo.eval()
         aciertos = 0
@@ -129,11 +145,11 @@ def main():
         acc = aciertos / len(test_rutas)
         print(f"epoca {epoca}/{EPOCAS} | perdida {np.mean(perdidas):.3f} | test_acc {acc:.3f} "
               f"({time.time()-t0:.0f}s)", flush=True)
+        torch.save({"visual": modelo.visual.state_dict(), "cabeza": cabeza.state_dict(),
+                    "clases": clases, "epoca": epoca, "test_acc": acc},
+                   str(SALIDA / "bioclip2_campo.pt"))
         if acc > mejor["top1"]:
             mejor.update({"top1": acc, "epoca": epoca})
-            torch.save({"visual": modelo.visual.state_dict(), "cabeza": cabeza.state_dict(),
-                        "clases": clases, "epoca": epoca},
-                       str(SALIDA / "bioclip2_campo.pt"))
     print(f"MEJOR epoca {mejor['epoca']}: test_acc {mejor['top1']:.3f} -> modelos/bioclip2_campo.pt", flush=True)
 
 

@@ -1,0 +1,17 @@
+{
+ "refs": 32834,
+ "taxones": 4093,
+ "guia": {
+  "consultas": 11332,
+  "top1": 49.0,
+  "top3": 66.7,
+  "top5": 73.8
+ },
+ "campo": {
+  "consultas": 8961,
+  "top1": 57.0,
+  "top3": 80.5,
+  "top5": 87.0
+ },
+ "tasa_declarada": 56.0
+}

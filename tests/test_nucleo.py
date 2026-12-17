@@ -191,33 +191,25 @@ def test_foto():
 
 
 def test_foto_nomariposa_y_lookalike():
-    """F-09/F-05 del banco: foto de no-mariposa abstiene; grupo lookalike responde a genero con caracter citado."""
+    """F-05 del banco: grupo lookalike responde a genero sin afirmar especie.
+
+    El gate de no-mariposa (F-09) fue DESACTIVADO tras calibracion 2026-12-16: la similitud
+    imagen-vs-prompt de BioCLIP2 no separa mariposas reales de no-mariposas con margen
+    (tiles reales: 0,000-0,024 vs prompts equivocados; oruga real 0,030 -> solapamiento 0,006),
+    y activarlo producia abstenciones FALSAS sobre mariposas reales. Queda documentado en
+    odd/notas-foto.md; la conducta honesta (candidatos + tasa declarada) cubre el caso."""
     fallos = 0
     from PIL import Image
     import agente.vision as vision
     from agente.nucleo import responder_foto
     original = vision.candidatos_por_foto
-    # caso 1: el detector de contenido dice hormiga con brecha suficiente -> abstencion
-    orig_clasif = vision.clasificar_organismo
-    vision.clasificar_organismo = lambda v: ("hormiga", 0.08, 0.06)
-    try:
-        r = responder_foto(Image.new("RGB", (10, 10)))
-    finally:
-        vision.clasificar_organismo = orig_clasif
-    if r["tipo"] != "abstencion" or "hormiga" not in r["texto"]:
-        fallos += 1
-        print("[FAIL] hormiga deberia abstener ->", r["texto"][:120])
-    else:
-        print("[PASS] foto de hormiga abstiene con explicacion")
-    # caso 2: dos Caligo en candidatos -> respuesta a nivel genero con personaje citado
-    vision.clasificar_organismo = lambda v: ("mariposa", 0.0, 0.0)
+    # dos Caligo en candidatos -> respuesta a nivel genero sin afirmar especie
     vision.candidatos_por_foto = lambda img, k=3: (None, [
         ("Caligo atreus", 0.9), ("Caligo memnon", 0.85), ("Arumecla galliena", 0.7)])
     try:
         r = responder_foto(Image.new("RGB", (10, 10)))
     finally:
         vision.candidatos_por_foto = original
-        vision.clasificar_organismo = orig_clasif
     if "género Caligo" not in r["texto"] and "genero Caligo" not in r["texto"]:
         fallos += 1
         print("[FAIL] lookalike Caligo deberia responder a genero ->", r["texto"][:160])
@@ -226,7 +218,7 @@ def test_foto_nomariposa_y_lookalike():
         print("[FAIL] falta la honestidad de genero ->", r["texto"][:160])
     else:
         print("[PASS] grupo lookalike responde a genero sin afirmar especie")
-    print(f"NO-MARIPOSA+LOOKALIKE: {2 - fallos}/2 pasan")
+    print(f"LOOKALIKE GENERO: {1 - fallos}/1 pasa")
     return fallos
 
 

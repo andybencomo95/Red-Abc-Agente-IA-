@@ -568,3 +568,24 @@ solo mide similitud prompt-imagen sin separacion estadistica comprobada es peor 
 usar `sorted()` SENSIBLE A MAYUSCULAS (las carpetas "desconocido_" con minuscula ordenan al FINAL
 del cache, no en el medio); usar `key=name.lower()` desalineo 105 filas y la tasa callo a 41%
 hasta detectarlo. Regla: al reconstruir indices, verificar el benchmark ANTES y DESPUES.
+
+## Limite de hardware medido: fine-tune ViT-L/14 en CPU congela el PC (2026-12-17)
+
+Se intento el especialista de campo afinando la torre BioCLIP2 (ViT-L/14, 427M params) con
+19.766 fotos ext (campo+museo) en CPU (8 nucleos, 15 GB RAM). Resultado: cada época tomo
+~2 h acaparando los 8 nucleos y el sistema se congelo hasta el reinicio. CANCELADO: con
+este PC no se afina una ViT-L. El fine-tuning de arquitecturas grandes queda BLOQUEADO por
+hardware (GPU), no por faltar codigo: el andamiaje (entrenador, exportador, eval) quedo
+listo y probado en scripts/. Lo que SI corre en CPU: extraccion de features (embed),
+k-NN (BLAS), tareas I/O y analisis de embeddings (Cleanlab, filtros, metricas).
+
+## Cierre del ciclo desconocido (curadoria S13 aplicada)
+
+De los 105 tiles desconocido: 9 resolubles por regla de pagina unica del indice de la
+foto-guia (propuesta en notas/propuesta_curador_desconocidos.csv) -> fusionados a sus
+taxones (Spathilepia clonius, Nerula fibrena, Parelbella macleannani, Zariaspes mys,
+Libytheana carinenta, 2 tiles c/u). Los 96 restantes quedan en pendientes_curador/ para
+curaduria humana (paginas con multiples taxones: resolverlos seria adivinar). Indice final:
+32.834 refs / 4.093 taxones, CERO clases desconocido. Benchmarks: guia 49,0/66,7,
+campo 57,0/80,5, tasa 56,0% (neutral: las 9 refs caen en clases ya cubiertas; el valor es
+la integridad S6, no la tasa).
