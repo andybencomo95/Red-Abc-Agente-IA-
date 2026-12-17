@@ -1,0 +1,1339 @@
+[
+ {
+  "carpeta": "desconocido_464",
+  "archivo": "p726_c1_r4.png",
+  "pagina": "726",
+  "mejor": "Thepytus thyrea",
+  "sim_mejor": 0.6328,
+  "segundo": "Argentostriatus tamos",
+  "sim_segundo": 0.5621,
+  "margen": 0.0707,
+  "cands": [
+   "Argentostriatus tamos",
+   "Ipidecla crepundia",
+   "Ipidecla schausi",
+   "Thepytus thyrea"
+  ]
+ },
+ {
+  "carpeta": "desconocido_459",
+  "archivo": "p726_c1_r2.png",
+  "pagina": "726",
+  "mejor": "Thepytus thyrea",
+  "sim_mejor": 0.6539,
+  "segundo": "Ipidecla schausi",
+  "sim_segundo": 0.6001,
+  "margen": 0.0538,
+  "cands": [
+   "Argentostriatus tamos",
+   "Ipidecla crepundia",
+   "Ipidecla schausi",
+   "Thepytus thyrea"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2024",
+  "archivo": "p1106_c2_r3.png",
+  "pagina": "1106",
+  "mejor": "Prepona praeneste virago",
+  "sim_mejor": 0.5621,
+  "segundo": "Prepona werneri",
+  "sim_segundo": 0.515,
+  "margen": 0.0471,
+  "cands": [
+   "Prepona praeneste virago",
+   "Prepona werneri"
+  ]
+ },
+ {
+  "carpeta": "desconocido_1074",
+  "archivo": "p777_c2_r4.png",
+  "pagina": "777",
+  "mejor": "Tmolus echion",
+  "sim_mejor": 0.6144,
+  "segundo": "Tmolus mutina",
+  "sim_segundo": 0.5731,
+  "margen": 0.0413,
+  "cands": [
+   "Chalybs hassan",
+   "Tmolus echion",
+   "Tmolus mutina",
+   "Tmolus ufentina",
+   "Tmolus venustus"
+  ]
+ },
+ {
+  "carpeta": "desconocido_29",
+  "archivo": "p252_c2_r4.png",
+  "pagina": "252",
+  "mejor": "Oenides vulpina",
+  "sim_mejor": 0.8344,
+  "segundo": "Orses cynisca",
+  "sim_segundo": 0.7934,
+  "margen": 0.0411,
+  "cands": [
+   "Oenides vulpina",
+   "Orses cynisca"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p742_c3_r1.png",
+  "pagina": "742",
+  "mejor": "Arawacus dumenilii",
+  "sim_mejor": 0.6597,
+  "segundo": "Ziegleria hesperitis",
+  "sim_segundo": 0.6189,
+  "margen": 0.0408,
+  "cands": [
+   "Arawacus aetolus",
+   "Arawacus dolylas",
+   "Arawacus dumenilii",
+   "Ziegleria hesperitis"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p1106_c3_r3.png",
+  "pagina": "1106",
+  "mejor": "Prepona praeneste virago",
+  "sim_mejor": 0.5409,
+  "segundo": "Prepona werneri",
+  "sim_segundo": 0.5005,
+  "margen": 0.0403,
+  "cands": [
+   "Prepona praeneste virago",
+   "Prepona werneri"
+  ]
+ },
+ {
+  "carpeta": "desconocido_34",
+  "archivo": "p39_c3_r1.png",
+  "pagina": "39",
+  "mejor": "Entheus telemus",
+  "sim_mejor": 0.9013,
+  "segundo": "Hyalothyrus leucomelas",
+  "sim_segundo": 0.8627,
+  "margen": 0.0387,
+  "cands": [
+   "Entheus telemus",
+   "Entheus warreni",
+   "Hyalothyrus infa",
+   "Hyalothyrus infernalis",
+   "Hyalothyrus leucomelas"
+  ]
+ },
+ {
+  "carpeta": "desconocido_32",
+  "archivo": "p39_c1_r1.png",
+  "pagina": "39",
+  "mejor": "Entheus telemus",
+  "sim_mejor": 0.8182,
+  "segundo": "Entheus warreni",
+  "sim_segundo": 0.782,
+  "margen": 0.0362,
+  "cands": [
+   "Entheus telemus",
+   "Entheus warreni",
+   "Hyalothyrus infa",
+   "Hyalothyrus infernalis",
+   "Hyalothyrus leucomelas"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2024",
+  "archivo": "p248_c2_r3.png",
+  "pagina": "248",
+  "mejor": "Ladda rosea",
+  "sim_mejor": 0.622,
+  "segundo": "Ladda seirocastnia",
+  "sim_segundo": 0.5875,
+  "margen": 0.0345,
+  "cands": [
+   "Ladda rosea",
+   "Ladda seirocastnia",
+   "Ladda simplicis"
+  ]
+ },
+ {
+  "carpeta": "desconocido_578",
+  "archivo": "p1158_c2_r1.png",
+  "pagina": "1158",
+  "mejor": "Cisandina lea",
+  "sim_mejor": 0.6147,
+  "segundo": "Pseudeuptychia herseis",
+  "sim_segundo": 0.5808,
+  "margen": 0.0339,
+  "cands": [
+   "Chloreuptychia agatha",
+   "Chloreuptychia chlorimene",
+   "Cisandina lea",
+   "Pseudeuptychia herseis",
+   "Taygetis virgilia"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p491_c3_r3.png",
+  "pagina": "491",
+  "mejor": "Pelolasia pellonia pellonia",
+  "sim_mejor": 0.5393,
+  "segundo": "Pelolasia pelor",
+  "sim_segundo": 0.5058,
+  "margen": 0.0335,
+  "cands": [
+   "Pelolasia pellonia pellonia",
+   "Pelolasia pelor"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2024",
+  "archivo": "p1065_c2_r3.png",
+  "pagina": "1065",
+  "mejor": "Telenassa delphia catenaria",
+  "sim_mejor": 0.6377,
+  "segundo": "Telenassa delphia trimaculata",
+  "sim_segundo": 0.6045,
+  "margen": 0.0332,
+  "cands": [
+   "Telenassa delphia catenaria",
+   "Telenassa delphia trimaculata",
+   "Telenassa jana"
+  ]
+ },
+ {
+  "carpeta": "desconocido_619",
+  "archivo": "p302_c2_r3.png",
+  "pagina": "302",
+  "mejor": "Falga jacta",
+  "sim_mejor": 0.6179,
+  "segundo": "Xeniades putumayo",
+  "sim_segundo": 0.5861,
+  "margen": 0.0318,
+  "cands": [
+   "Falga jacta",
+   "Xeniades orchamus",
+   "Xeniades pteras",
+   "Xeniades putumayo",
+   "Xeniades quadrata",
+   "Xeniades rinda"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p272_c3_r4.png",
+  "pagina": "272",
+  "mejor": "Vertica brasta",
+  "sim_mejor": 0.5738,
+  "segundo": "Zetka irena",
+  "sim_segundo": 0.5456,
+  "margen": 0.0282,
+  "cands": [
+   "Vertica brasta",
+   "Vertica ibis",
+   "Vertica subrufescens",
+   "Vertica verticalis grandipuncta",
+   "Zetka irena"
+  ]
+ },
+ {
+  "carpeta": "desconocido_348",
+  "archivo": "p716_c2_r4.png",
+  "pagina": "716",
+  "mejor": "Cupathecla cupentus",
+  "sim_mejor": 0.6369,
+  "segundo": "Paiwarria venulius",
+  "sim_segundo": 0.6093,
+  "margen": 0.0276,
+  "cands": [
+   "Cupathecla cupentus",
+   "Kolana lyde",
+   "Paiwarria antinous",
+   "Paiwarria telemus",
+   "Paiwarria venulius"
+  ]
+ },
+ {
+  "carpeta": "desconocido_590",
+  "archivo": "p1159_c1_r2.png",
+  "pagina": "1159",
+  "mejor": "Pseudeuptychia languida",
+  "sim_mejor": 0.5852,
+  "segundo": "Amiga arnaca",
+  "sim_segundo": 0.5583,
+  "margen": 0.0269,
+  "cands": [
+   "Amiga arnaca",
+   "Erichthodes antonina",
+   "Euptychoides albofasciata",
+   "Pseudeuptychia herseis",
+   "Pseudeuptychia languida"
+  ]
+ },
+ {
+  "carpeta": "desconocido_672",
+  "archivo": "p307_c2_r1.png",
+  "pagina": "307",
+  "mejor": "Anthoptus epictetus",
+  "sim_mejor": 0.6204,
+  "segundo": "Turesis complanula",
+  "sim_segundo": 0.5941,
+  "margen": 0.0263,
+  "cands": [
+   "Anthoptus epictetus",
+   "Turesis complanula"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p248_c3_r3.png",
+  "pagina": "248",
+  "mejor": "Ladda rosea",
+  "sim_mejor": 0.5946,
+  "segundo": "Ladda simplicis",
+  "sim_segundo": 0.5688,
+  "margen": 0.0259,
+  "cands": [
+   "Ladda rosea",
+   "Ladda seirocastnia",
+   "Ladda simplicis"
+  ]
+ },
+ {
+  "carpeta": "desconocido_31",
+  "archivo": "p253_c1_r1.png",
+  "pagina": "253",
+  "mejor": "Perichares colenda",
+  "sim_mejor": 0.8126,
+  "segundo": "Perichares adela",
+  "sim_segundo": 0.7871,
+  "margen": 0.0254,
+  "cands": [
+   "Perichares adela",
+   "Perichares butus",
+   "Perichares colenda"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p1164_c3_r4.png",
+  "pagina": "1164",
+  "mejor": "Satyrotaygetis tiessa",
+  "sim_mejor": 0.6021,
+  "segundo": "Pareuptychia ocirrhoe",
+  "sim_segundo": 0.5794,
+  "margen": 0.0227,
+  "cands": [
+   "Pareuptychia ocirrhoe",
+   "Pareuptychia summandosa",
+   "Satyrotaygetis iris",
+   "Satyrotaygetis tiessa"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p867_c3_r2.png",
+  "pagina": "867",
+  "mejor": "Veladyris pardalis aurea",
+  "sim_mejor": 0.5784,
+  "segundo": "Velamysta pupilla",
+  "sim_segundo": 0.5561,
+  "margen": 0.0224,
+  "cands": [
+   "Veladyris pardalis aurea",
+   "Velamysta pupilla"
+  ]
+ },
+ {
+  "carpeta": "desconocido_736",
+  "archivo": "p1171_c2_r3.png",
+  "pagina": "1171",
+  "mejor": "Vareuptychia similis",
+  "sim_mejor": 0.6607,
+  "segundo": "Vareuptychia themis",
+  "sim_segundo": 0.6383,
+  "margen": 0.0224,
+  "cands": [
+   "Altopedaliodes nebris",
+   "Altopedaliodes scydmaena",
+   "Altopedaliodes tena",
+   "Splendeuptychia gera",
+   "Splendeuptychia segesta",
+   "Vareuptychia similis",
+   "Vareuptychia themis"
+  ]
+ },
+ {
+  "carpeta": "desconocido_527",
+  "archivo": "p537_c2_r4.png",
+  "pagina": "537",
+  "mejor": "Pachythone conspersa",
+  "sim_mejor": 0.6066,
+  "segundo": "Stalachtis euterpe euterpe",
+  "sim_segundo": 0.5848,
+  "margen": 0.0218,
+  "cands": [
+   "Pachythone conspersa",
+   "Stalachtis calliope voltumna",
+   "Stalachtis euterpe euterpe",
+   "Stalachtis magdalena magdalena",
+   "Stalachtis phaedusa",
+   "Stalachtis phlegia phlegia"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2024",
+  "archivo": "p867_c2_r2.png",
+  "pagina": "867",
+  "mejor": "Veladyris pardalis aurea",
+  "sim_mejor": 0.6151,
+  "segundo": "Velamysta pupilla",
+  "sim_segundo": 0.5945,
+  "margen": 0.0206,
+  "cands": [
+   "Veladyris pardalis aurea",
+   "Velamysta pupilla"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p494_c3_r3.png",
+  "pagina": "494",
+  "mejor": "Teratophthalma maenades",
+  "sim_mejor": 0.6493,
+  "segundo": "Teratophthalma monocroma",
+  "sim_segundo": 0.6292,
+  "margen": 0.0201,
+  "cands": [
+   "Ectosemia erinnya",
+   "Teratophthalma maenades",
+   "Teratophthalma monocroma",
+   "Teratophthalma phelina phelina"
+  ]
+ },
+ {
+  "carpeta": "desconocido_915",
+  "archivo": "p570_c2_r3.png",
+  "pagina": "570",
+  "mejor": "Calicosama lilina",
+  "sim_mejor": 0.6457,
+  "segundo": "Uraneis ucubis",
+  "sim_segundo": 0.6256,
+  "margen": 0.0201,
+  "cands": [
+   "Calicosama lilina",
+   "Uraneis lycorias",
+   "Uraneis ucubis"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2024",
+  "archivo": "p115_c2_r3.png",
+  "pagina": "115",
+  "mejor": "Celaenorrhinus syllius",
+  "sim_mejor": 0.5774,
+  "segundo": "Celaenorrhinus suthina",
+  "sim_segundo": 0.5582,
+  "margen": 0.0192,
+  "cands": [
+   "Celaenorrhinus suthina",
+   "Celaenorrhinus syllius"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2024",
+  "archivo": "p491_c2_r3.png",
+  "pagina": "491",
+  "mejor": "Pelolasia pellonia pellonia",
+  "sim_mejor": 0.56,
+  "segundo": "Pelolasia pelor",
+  "sim_segundo": 0.5414,
+  "margen": 0.0187,
+  "cands": [
+   "Pelolasia pellonia pellonia",
+   "Pelolasia pelor"
+  ]
+ },
+ {
+  "carpeta": "desconocido_617",
+  "archivo": "p545_c1_r3.png",
+  "pagina": "545",
+  "mejor": "Theope zostera",
+  "sim_mejor": 0.608,
+  "segundo": "Catocyclotis adelina",
+  "sim_segundo": 0.5893,
+  "margen": 0.0187,
+  "cands": [
+   "Catocyclotis adelina",
+   "Catocyclotis curulis",
+   "Catocyclotis densemaculata",
+   "Theope virgilius",
+   "Theope zostera"
+  ]
+ },
+ {
+  "carpeta": "desconocido_259",
+  "archivo": "p709_c1_r2.png",
+  "pagina": "709",
+  "mejor": "Allosmaitia strophius",
+  "sim_mejor": 0.605,
+  "segundo": "Allosmaitia myrtusa",
+  "sim_segundo": 0.588,
+  "margen": 0.017,
+  "cands": [
+   "Allosmaitia myrtusa",
+   "Allosmaitia strophius",
+   "Evenus satyroides"
+  ]
+ },
+ {
+  "carpeta": "desconocido_582",
+  "archivo": "p1158_c1_r3.png",
+  "pagina": "1158",
+  "mejor": "Cisandina lea",
+  "sim_mejor": 0.5886,
+  "segundo": "Taygetis virgilia",
+  "sim_segundo": 0.5716,
+  "margen": 0.017,
+  "cands": [
+   "Chloreuptychia agatha",
+   "Chloreuptychia chlorimene",
+   "Cisandina lea",
+   "Pseudeuptychia herseis",
+   "Taygetis virgilia"
+  ]
+ },
+ {
+  "carpeta": "desconocido_535",
+  "archivo": "p538_c2_r3.png",
+  "pagina": "538",
+  "mejor": "Pseudonymphidia agave",
+  "sim_mejor": 0.6376,
+  "segundo": "Pseudotinea volcanicus",
+  "sim_segundo": 0.6208,
+  "margen": 0.0168,
+  "cands": [
+   "Pachythone conspersa",
+   "Pachythone erebia thalassina",
+   "Pachythone gigas ignifer",
+   "Pachythone xanthe",
+   "Pseudonymphidia agave",
+   "Pseudotinea volcanicus",
+   "Theope acosma"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p1141_c3_r1.png",
+  "pagina": "1141",
+  "mejor": "Cissia pompilia",
+  "sim_mejor": 0.6132,
+  "segundo": "Cissia penelope",
+  "sim_segundo": 0.5965,
+  "margen": 0.0167,
+  "cands": [
+   "Cissia penelope",
+   "Cissia pompilia",
+   "Inbio hilara"
+  ]
+ },
+ {
+  "carpeta": "desconocido_30",
+  "archivo": "p252_c3_r4.png",
+  "pagina": "252",
+  "mejor": "Orses cynisca",
+  "sim_mejor": 0.8682,
+  "segundo": "Oenides vulpina",
+  "sim_segundo": 0.8517,
+  "margen": 0.0165,
+  "cands": [
+   "Oenides vulpina",
+   "Orses cynisca"
+  ]
+ },
+ {
+  "carpeta": "desconocido_27",
+  "archivo": "p252_c3_r3.png",
+  "pagina": "252",
+  "mejor": "Oenides vulpina",
+  "sim_mejor": 0.8047,
+  "segundo": "Orses cynisca",
+  "sim_segundo": 0.7884,
+  "margen": 0.0163,
+  "cands": [
+   "Oenides vulpina",
+   "Orses cynisca"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p1029_c3_r3.png",
+  "pagina": "1029",
+  "mejor": "Marpesia tutelina",
+  "sim_mejor": 0.5672,
+  "segundo": "Marpesia zerynthia dentigera",
+  "sim_segundo": 0.551,
+  "margen": 0.0162,
+  "cands": [
+   "Marpesia tutelina",
+   "Marpesia zerynthia dentigera"
+  ]
+ },
+ {
+  "carpeta": "desconocido_33",
+  "archivo": "p39_c2_r1.png",
+  "pagina": "39",
+  "mejor": "Entheus telemus",
+  "sim_mejor": 0.8993,
+  "segundo": "Hyalothyrus leucomelas",
+  "sim_segundo": 0.8831,
+  "margen": 0.0162,
+  "cands": [
+   "Entheus telemus",
+   "Entheus warreni",
+   "Hyalothyrus infa",
+   "Hyalothyrus infernalis",
+   "Hyalothyrus leucomelas"
+  ]
+ },
+ {
+  "carpeta": "desconocido_356",
+  "archivo": "p280_c2_r3.png",
+  "pagina": "280",
+  "mejor": "Zenis minos",
+  "sim_mejor": 0.6271,
+  "segundo": "Anatrytone mella",
+  "sim_segundo": 0.6109,
+  "margen": 0.0162,
+  "cands": [
+   "Anatrytone barbara",
+   "Anatrytone mella",
+   "Zenis jebus beckeri",
+   "Zenis minos"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p414_c3_r3.png",
+  "pagina": "414",
+  "mejor": "Pseudopieris viridula",
+  "sim_mejor": 0.5764,
+  "segundo": "Pseudopieris nehemia",
+  "sim_segundo": 0.5608,
+  "margen": 0.0157,
+  "cands": [
+   "Pseudopieris nehemia",
+   "Pseudopieris viridula",
+   "Pseudopieris viridula viridula"
+  ]
+ },
+ {
+  "carpeta": "desconocido_82",
+  "archivo": "p812_c2_r3.png",
+  "pagina": "812",
+  "mejor": "Methona grandior",
+  "sim_mejor": 0.6622,
+  "segundo": "Aeria eurimedia",
+  "sim_segundo": 0.6485,
+  "margen": 0.0136,
+  "cands": [
+   "Aeria elara",
+   "Aeria eurimedia",
+   "Methona confusa psamathe",
+   "Methona curvifascia",
+   "Methona grandior",
+   "Methona megisto"
+  ]
+ },
+ {
+  "carpeta": "desconocido_686",
+  "archivo": "p551_c2_r2.png",
+  "pagina": "551",
+  "mejor": "Calliona siaka",
+  "sim_mejor": 0.5894,
+  "segundo": "Argyraspila rhesa",
+  "sim_segundo": 0.576,
+  "margen": 0.0134,
+  "cands": [
+   "Argyraspila gyges",
+   "Argyraspila pirene",
+   "Argyraspila rhesa",
+   "Calliona latona",
+   "Calliona siaka",
+   "Nymphidium onaeum",
+   "Nymphidium plinthobaphis"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2024",
+  "archivo": "p414_c2_r3.png",
+  "pagina": "414",
+  "mejor": "Pseudopieris viridula",
+  "sim_mejor": 0.5726,
+  "segundo": "Pseudopieris nehemia",
+  "sim_segundo": 0.5595,
+  "margen": 0.0131,
+  "cands": [
+   "Pseudopieris nehemia",
+   "Pseudopieris viridula",
+   "Pseudopieris viridula viridula"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p526_c3_r3.png",
+  "pagina": "526",
+  "mejor": "Eurybia unxia",
+  "sim_mejor": 0.6472,
+  "segundo": "Cremna actoris",
+  "sim_segundo": 0.6342,
+  "margen": 0.013,
+  "cands": [
+   "Cremna actoris",
+   "Eurybia rubeolata",
+   "Eurybia silaceana",
+   "Eurybia unxia"
+  ]
+ },
+ {
+  "carpeta": "desconocido_28",
+  "archivo": "p252_c1_r4.png",
+  "pagina": "252",
+  "mejor": "Orses cynisca",
+  "sim_mejor": 0.8452,
+  "segundo": "Oenides vulpina",
+  "sim_segundo": 0.8323,
+  "margen": 0.0129,
+  "cands": [
+   "Oenides vulpina",
+   "Orses cynisca"
+  ]
+ },
+ {
+  "carpeta": "desconocido_717",
+  "archivo": "p96_c2_r3.png",
+  "pagina": "96",
+  "mejor": "Ectomis auginus",
+  "sim_mejor": 0.6339,
+  "segundo": "Ectomis asine",
+  "sim_segundo": 0.6212,
+  "margen": 0.0127,
+  "cands": [
+   "Cephise aelius",
+   "Cephise malesedis",
+   "Ectomis asine",
+   "Ectomis auginus",
+   "Zeutus zeutus"
+  ]
+ },
+ {
+  "carpeta": "desconocido_609",
+  "archivo": "p857_c2_r1.png",
+  "pagina": "857",
+  "mejor": "Godyris duillia",
+  "sim_mejor": 0.6109,
+  "segundo": "Godyris dircenna",
+  "sim_segundo": 0.5984,
+  "margen": 0.0125,
+  "cands": [
+   "Brevioleria arzalia loronia",
+   "Brevioleria seba",
+   "Godyris dircenna",
+   "Godyris duillia",
+   "Pteronymia zerlina zerlina"
+  ]
+ },
+ {
+  "carpeta": "desconocido_88",
+  "archivo": "p694_c1_r4.png",
+  "pagina": "694",
+  "mejor": "Busbiina bosora",
+  "sim_mejor": 0.6493,
+  "segundo": "Salazaria sala",
+  "sim_segundo": 0.6371,
+  "margen": 0.0121,
+  "cands": [
+   "Busbiina bosora",
+   "Rhamma familiaris",
+   "Rhamma hybla",
+   "Rhamma mishma",
+   "Rhamma oxida",
+   "Salazaria sala"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p1140_c3_r4.png",
+  "pagina": "1140",
+  "mejor": "Euptychia westwoodi",
+  "sim_mejor": 0.6072,
+  "segundo": "Euptychia picea",
+  "sim_segundo": 0.5952,
+  "margen": 0.012,
+  "cands": [
+   "Euptychia picea",
+   "Euptychia rufocincta",
+   "Euptychia westwoodi"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p811_c3_r2.png",
+  "pagina": "811",
+  "mejor": "Methona confusa psamathe",
+  "sim_mejor": 0.6437,
+  "segundo": "Olyras insignis praestans",
+  "sim_segundo": 0.6319,
+  "margen": 0.0118,
+  "cands": [
+   "Melinaea mothone",
+   "Melinaea satevis maeonis",
+   "Methona confusa confusa",
+   "Methona confusa psamathe",
+   "Olyras crathis montagui",
+   "Olyras insignis praestans"
+  ]
+ },
+ {
+  "carpeta": "desconocido_435",
+  "archivo": "p72_c3_r4.png",
+  "pagina": "72",
+  "mejor": "Epargyreus spinta",
+  "sim_mejor": 0.8273,
+  "segundo": "Epargyreus spinosa",
+  "sim_segundo": 0.816,
+  "margen": 0.0113,
+  "cands": [
+   "Epargyreus spinosa",
+   "Epargyreus spinta"
+  ]
+ },
+ {
+  "carpeta": "desconocido_312",
+  "archivo": "p713_c1_r4.png",
+  "pagina": "713",
+  "mejor": "Laothus gibberosa",
+  "sim_mejor": 0.6472,
+  "segundo": "Annamaria columbia",
+  "sim_segundo": 0.636,
+  "margen": 0.0112,
+  "cands": [
+   "Annamaria columbia",
+   "Laothus gibberosa",
+   "Laothus oceia",
+   "Laothus viridicans"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p96_c3_r1.png",
+  "pagina": "96",
+  "mejor": "Ectomis auginus",
+  "sim_mejor": 0.5952,
+  "segundo": "Ectomis asine",
+  "sim_segundo": 0.5853,
+  "margen": 0.0099,
+  "cands": [
+   "Cephise aelius",
+   "Cephise malesedis",
+   "Ectomis asine",
+   "Ectomis auginus",
+   "Zeutus zeutus"
+  ]
+ },
+ {
+  "carpeta": "desconocido_48",
+  "archivo": "p691_c2_r2.png",
+  "pagina": "691",
+  "mejor": "Johnsonita auda",
+  "sim_mejor": 0.6081,
+  "segundo": "Thestius meridionalis",
+  "sim_segundo": 0.5982,
+  "margen": 0.0099,
+  "cands": [
+   "Balintus tityrus",
+   "Johnsonita auda",
+   "Thestius meridionalis"
+  ]
+ },
+ {
+  "carpeta": "desconocido_763",
+  "archivo": "p557_c2_r4.png",
+  "pagina": "557",
+  "mejor": "Setabis myrtis",
+  "sim_mejor": 0.6492,
+  "segundo": "Ariconias albinus",
+  "sim_segundo": 0.6405,
+  "margen": 0.0087,
+  "cands": [
+   "Ariconias albinus",
+   "Setabis epitus",
+   "Setabis lagus jansoni",
+   "Setabis myrtis",
+   "Setabis phaedon",
+   "Zelotaea phasma"
+  ]
+ },
+ {
+  "carpeta": "desconocido_757",
+  "archivo": "p314_c1_r2.png",
+  "pagina": "314",
+  "mejor": "Racta plasma",
+  "sim_mejor": 0.6216,
+  "segundo": "Adlerodea asema",
+  "sim_segundo": 0.613,
+  "margen": 0.0086,
+  "cands": [
+   "Adlerodea asema",
+   "Adlerodea petrovna",
+   "Alerema simplex",
+   "Racta plasma"
+  ]
+ },
+ {
+  "carpeta": "desconocido_467",
+  "archivo": "p1148_c1_r4.png",
+  "pagina": "1148",
+  "mejor": "Argentaria salvini",
+  "sim_mejor": 0.5869,
+  "segundo": "Argentaria clorimena",
+  "sim_segundo": 0.579,
+  "margen": 0.008,
+  "cands": [
+   "Argentaria clorimena",
+   "Argentaria itonis",
+   "Argentaria quadrina",
+   "Argentaria salvini",
+   "Forsterinaria anophthalma",
+   "Forsterinaria coipa"
+  ]
+ },
+ {
+  "carpeta": "desconocido_379",
+  "archivo": "p837_c1_r4.png",
+  "pagina": "837",
+  "mejor": "Napeogenes tolosa diaphanosa",
+  "sim_mejor": 0.6086,
+  "segundo": "Napeogenes sylphis corena",
+  "sim_segundo": 0.6007,
+  "margen": 0.0079,
+  "cands": [
+   "Hyposcada anchiala",
+   "Hyposcada illinissa abida",
+   "Napeogenes stella stella",
+   "Napeogenes sylphis corena",
+   "Napeogenes tolosa diaphanosa",
+   "Napeogenes zurippa"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p1065_c3_r3.png",
+  "pagina": "1065",
+  "mejor": "Telenassa delphia catenaria",
+  "sim_mejor": 0.6109,
+  "segundo": "Telenassa delphia trimaculata",
+  "sim_segundo": 0.6037,
+  "margen": 0.0072,
+  "cands": [
+   "Telenassa delphia catenaria",
+   "Telenassa delphia trimaculata",
+   "Telenassa jana"
+  ]
+ },
+ {
+  "carpeta": "desconocido_454",
+  "archivo": "p1147_c2_r3.png",
+  "pagina": "1147",
+  "mejor": "Amphidecta calliomma",
+  "sim_mejor": 0.6414,
+  "segundo": "Amphidecta pignerator pignerator",
+  "sim_segundo": 0.6343,
+  "margen": 0.0071,
+  "cands": [
+   "Amphidecta calliomma",
+   "Amphidecta pignerator pignerator",
+   "Hermeuptychia hermes",
+   "Hermeuptychia pimpla",
+   "Hermeuptychia undulata"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p825_c3_r4.png",
+  "pagina": "825",
+  "mejor": "Patricia dercyllidas",
+  "sim_mejor": 0.6258,
+  "segundo": "Patricia dercyllidas dercyllidas",
+  "sim_segundo": 0.6192,
+  "margen": 0.0066,
+  "cands": [
+   "Athesis acrisione",
+   "Athesis clearista",
+   "Athesis clearista colombiensis",
+   "Patricia dercyllidas",
+   "Patricia dercyllidas dercyllidas"
+  ]
+ },
+ {
+  "carpeta": "desconocido_227",
+  "archivo": "p824_c2_r4.png",
+  "pagina": "824",
+  "mejor": "Thyridia psidii",
+  "sim_mejor": 0.6331,
+  "segundo": "Scada zibia zibia",
+  "sim_segundo": 0.6265,
+  "margen": 0.0066,
+  "cands": [
+   "Athesis acrisione",
+   "Scada zibia xanthina",
+   "Scada zibia zibia",
+   "Thyridia psidii",
+   "Thyridia psidii aedesia"
+  ]
+ },
+ {
+  "carpeta": "desconocido_352",
+  "archivo": "p717_c1_r2.png",
+  "pagina": "717",
+  "mejor": "Apuecla upupa",
+  "sim_mejor": 0.6312,
+  "segundo": "Cupathecla cupentus",
+  "sim_segundo": 0.6246,
+  "margen": 0.0066,
+  "cands": [
+   "Apuecla upupa",
+   "Cupathecla cupentus",
+   "Dabreras teucria",
+   "Dicya carnica",
+   "Dicya dicaea"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p217_c3_r1.png",
+  "pagina": "217",
+  "mejor": "Tolius tolimus robigus",
+  "sim_mejor": 0.6044,
+  "segundo": "Clito aberrans",
+  "sim_segundo": 0.5979,
+  "margen": 0.0065,
+  "cands": [
+   "Clito aberrans",
+   "Clito mnemon",
+   "Clito zelotes",
+   "Tolius tolimus robigus"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p132_c3_r4.png",
+  "pagina": "132",
+  "mejor": "Melanopyge maculosa",
+  "sim_mejor": 0.6285,
+  "segundo": "Apyrrothrix zereda hygieia",
+  "sim_segundo": 0.6222,
+  "margen": 0.0063,
+  "cands": [
+   "Apyrrothrix zereda hygieia",
+   "Chalypyge zereda rufipectus",
+   "Creonpyge creon",
+   "Melanopyge maculosa"
+  ]
+ },
+ {
+  "carpeta": "desconocido_423",
+  "archivo": "p1144_c2_r4.png",
+  "pagina": "1144",
+  "mejor": "Yphthimoides renata",
+  "sim_mejor": 0.5896,
+  "segundo": "Yphthimoides blanquita",
+  "sim_segundo": 0.5838,
+  "margen": 0.0059,
+  "cands": [
+   "Lazulina catharina",
+   "Vanima palladia",
+   "Yphthimoides blanquita",
+   "Yphthimoides renata"
+  ]
+ },
+ {
+  "carpeta": "desconocido_279",
+  "archivo": "p274_c2_r1.png",
+  "pagina": "274",
+  "mejor": "Calpodes ethlius",
+  "sim_mejor": 0.6037,
+  "segundo": "Calpodes chocoensis",
+  "sim_segundo": 0.5981,
+  "margen": 0.0056,
+  "cands": [
+   "Apaustus radiatus",
+   "Calpodes antoninus",
+   "Calpodes chiomara",
+   "Calpodes chocoensis",
+   "Calpodes esperi",
+   "Calpodes esperi esperi",
+   "Calpodes ethlius"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p88_c3_r3.png",
+  "pagina": "88",
+  "mejor": "Aguna asander asander",
+  "sim_mejor": 0.6114,
+  "segundo": "Urbanus velinus",
+  "sim_segundo": 0.6066,
+  "margen": 0.0048,
+  "cands": [
+   "Aguna asander asander",
+   "Urbanus velinus",
+   "Urbanus viterboana"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2024",
+  "archivo": "p1029_c2_r3.png",
+  "pagina": "1029",
+  "mejor": "Marpesia tutelina",
+  "sim_mejor": 0.574,
+  "segundo": "Marpesia zerynthia dentigera",
+  "sim_segundo": 0.5693,
+  "margen": 0.0047,
+  "cands": [
+   "Marpesia tutelina",
+   "Marpesia zerynthia dentigera"
+  ]
+ },
+ {
+  "carpeta": "desconocido_9",
+  "archivo": "p251_c2_r1.png",
+  "pagina": "251",
+  "mejor": "Oenides vulpina",
+  "sim_mejor": 0.6244,
+  "segundo": "Lycas argentea",
+  "sim_segundo": 0.6199,
+  "margen": 0.0046,
+  "cands": [
+   "Lycas argentea",
+   "Lycas godart boisduvalii",
+   "Oenides vulpina",
+   "Pseudorphe pyrex"
+  ]
+ },
+ {
+  "carpeta": "desconocido_1848",
+  "archivo": "p649_c3_r4.png",
+  "pagina": "649",
+  "mejor": "Detritivora hermodora",
+  "sim_mejor": 0.9223,
+  "segundo": "Detritivora cleonus",
+  "sim_segundo": 0.918,
+  "margen": 0.0043,
+  "cands": [
+   "Detritivora cleonus",
+   "Detritivora gynaea",
+   "Detritivora hermodora"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p845_c3_r1.png",
+  "pagina": "845",
+  "mejor": "Callithomia alexirrhoe alexirrhoe",
+  "sim_mejor": 0.5777,
+  "segundo": "Callithomia hezia",
+  "sim_segundo": 0.5736,
+  "margen": 0.0041,
+  "cands": [
+   "Callithomia alexirrhoe alexirrhoe",
+   "Callithomia hezia",
+   "Callithomia lenea zelie",
+   "Ceratinia iolaia iolaia",
+   "Ceratinia iolaia rehni"
+  ]
+ },
+ {
+  "carpeta": "desconocido_417",
+  "archivo": "p179_c1_r2.png",
+  "pagina": "179",
+  "mejor": "Eburuncus unifasciata",
+  "sim_mejor": 0.6033,
+  "segundo": "Charidia pilea",
+  "sim_segundo": 0.5996,
+  "margen": 0.0037,
+  "cands": [
+   "Atarnes sallei",
+   "Charidia pilea",
+   "Eburuncus unifasciata",
+   "Spioniades libethra",
+   "Xispia quadrata"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p707_c3_r4.png",
+  "pagina": "707",
+  "mejor": "Theritas mavors",
+  "sim_mejor": 0.6057,
+  "segundo": "Theritas paupera",
+  "sim_segundo": 0.6031,
+  "margen": 0.0026,
+  "cands": [
+   "Pseudolycaena marsyas",
+   "Theritas drucei",
+   "Theritas mavors",
+   "Theritas paupera"
+  ]
+ },
+ {
+  "carpeta": "desconocido_314",
+  "archivo": "p832_c1_r2.png",
+  "pagina": "832",
+  "mejor": "Pagyris ulla",
+  "sim_mejor": 0.6408,
+  "segundo": "Pagyris ulla ulla",
+  "sim_segundo": 0.6382,
+  "margen": 0.0026,
+  "cands": [
+   "Hyalyris antea frater",
+   "Hyalyris coeno",
+   "Pagyris ulla",
+   "Pagyris ulla ulla"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p115_c3_r3.png",
+  "pagina": "115",
+  "mejor": "Celaenorrhinus syllius",
+  "sim_mejor": 0.5905,
+  "segundo": "Celaenorrhinus suthina",
+  "sim_segundo": 0.5891,
+  "margen": 0.0015,
+  "cands": [
+   "Celaenorrhinus suthina",
+   "Celaenorrhinus syllius"
+  ]
+ },
+ {
+  "carpeta": "desconocido_131",
+  "archivo": "p816_c1_r4.png",
+  "pagina": "816",
+  "mejor": "Tithorea tarricina parola",
+  "sim_mejor": 0.5914,
+  "segundo": "Tithorea tarricina hecalesina",
+  "sim_segundo": 0.5901,
+  "margen": 0.0013,
+  "cands": [
+   "Forbestra equicola equicoloides",
+   "Tithorea tarricina hecalesina",
+   "Tithorea tarricina parola",
+   "Tithorea tarricina pinthias"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p131_c3_r2.png",
+  "pagina": "131",
+  "mejor": "Apyrrothrix zereda hygieia",
+  "sim_mejor": 0.5999,
+  "segundo": "Yanguna cosyra",
+  "sim_segundo": 0.5986,
+  "margen": 0.0013,
+  "cands": [
+   "Aesculayge aesculapus",
+   "Apyrrothrix zereda hygieia",
+   "Yanguna cosyra",
+   "Yanguna spatiosa julian"
+  ]
+ },
+ {
+  "carpeta": "desconocido_247",
+  "archivo": "p139_c1_r3.png",
+  "pagina": "139",
+  "mejor": "Blubella azeta",
+  "sim_mejor": 0.6149,
+  "segundo": "Mysoria sejanus stolli",
+  "sim_segundo": 0.6137,
+  "margen": 0.0012,
+  "cands": [
+   "Blubella azeta",
+   "Blubella blanda",
+   "Blubella etna",
+   "Blubella miodesmiata",
+   "Mysoria sejanus stolli",
+   "Nosphistia zonara"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p1145_c3_r2.png",
+  "pagina": "1145",
+  "mejor": "Hermeuptychia harmonia",
+  "sim_mejor": 0.5997,
+  "segundo": "Hermeuptychia fallax",
+  "sim_segundo": 0.5992,
+  "margen": 0.0005,
+  "cands": [
+   "Hermeuptychia cucullina",
+   "Hermeuptychia fallax",
+   "Hermeuptychia harmonia",
+   "Lazulina hewitsonii",
+   "Lazulina tolumnia"
+  ]
+ },
+ {
+  "carpeta": "desconocido_506",
+  "archivo": "p536_c1_r1.png",
+  "pagina": "536",
+  "mejor": "Stalachtis calliope calliope",
+  "sim_mejor": 0.5838,
+  "segundo": "Protonymphidia senta",
+  "sim_segundo": 0.5833,
+  "margen": 0.0005,
+  "cands": [
+   "Protonymphidia senta",
+   "Stalachtis calliope",
+   "Stalachtis calliope calliope",
+   "Stalachtis calliope voltumna"
+  ]
+ },
+ {
+  "carpeta": "desconocido_835",
+  "archivo": "p757_c2_r4.png",
+  "pagina": "757",
+  "mejor": "Thereus lausus",
+  "sim_mejor": 0.6471,
+  "segundo": "Thereus lomalarga",
+  "sim_segundo": 0.6469,
+  "margen": 0.0003,
+  "cands": [
+   "Aubergina alda",
+   "Thereus lausus",
+   "Thereus lomalarga",
+   "Thereus ortalus",
+   "Thereus pedusa",
+   "Thereus praxis",
+   "Thereus timoclea"
+  ]
+ },
+ {
+  "carpeta": "desconocido_2",
+  "archivo": "p699_c3_r2.png",
+  "pagina": "699",
+  "mejor": "Timaeta werneri",
+  "sim_mejor": 0.6322,
+  "segundo": "Timaeta timaeus",
+  "sim_segundo": 0.6322,
+  "margen": 0.0001,
+  "cands": [
+   "Arcas cypria",
+   "Arcas gozmanyi",
+   "Arcas imperialis",
+   "Timaeta timaeus",
+   "Timaeta trochus",
+   "Timaeta werneri"
+  ]
+ }
+]
