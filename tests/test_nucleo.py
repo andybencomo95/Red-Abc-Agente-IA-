@@ -255,6 +255,45 @@ def test_foto_dedup():
     return fallos
 
 
+def test_foto_tres_candidatos():
+    """T3: recupera k=20 vecinos, deduplica canonico y muestra maximo 3 especies unicas."""
+    fallos = 0
+    from PIL import Image
+    import agente.vision as vision
+    from agente.nucleo import responder_foto, K_RECUPERACION_FOTO, MAX_CANDIDATOS_FOTO
+    original = vision.candidatos_por_foto
+    recibido = {}
+    def falso(img, k=3):
+        recibido["k"] = k
+        return (None, [
+            ("Abaeis arbela", 0.93), ("Eurema arbela", 0.92),
+            ("Lamprospilus orcidia", 0.90), ("Arumecla galliena", 0.88),
+            ("Siproeta stelenes", 0.85), ("Colobura dirce", 0.80),
+            ("Heliconius melpomene", 0.75)])
+    vision.candidatos_por_foto = falso
+    try:
+        r = responder_foto(Image.new("RGB", (10, 10)))
+    finally:
+        vision.candidatos_por_foto = original
+    if recibido.get("k") != K_RECUPERACION_FOTO or K_RECUPERACION_FOTO < 10:
+        fallos += 1
+        print("[FAIL] k de recuperacion ->", recibido)
+    if r["tipo"] != "clave_candidatos":
+        fallos += 1
+        print("[FAIL] tipo esperado clave_candidatos ->", r["tipo"], r["texto"][:140])
+    elif ("Eurema arbela, Lamprospilus orcidia, Arumecla galliena" not in r["texto"]):
+        fallos += 1
+        print("[FAIL] tres candidatos canonicos esperados ->", r["texto"][:180])
+    elif any(n in r["texto"] for n in ("Abaeis arbela", "Siproeta stelenes",
+                                      "Colobura dirce", "Heliconius melpomene")):
+        fallos += 1
+        print("[FAIL] sobra sinonimo o 4o candidato ->", r["texto"][:180])
+    else:
+        print("[PASS] k=20 -> 3 candidatos unicos canonicos")
+    print(f"FOTO TRES CANDIDATOS: {1 - fallos}/1 pasa")
+    return fallos
+
+
 def test_foto_sinonimos():
     """Los nombres de guia no aceptados por el checklist se canonicalizan via equivalencias
     (S6: una sola fuente); asi la respuesta nunca ofrece dos nombres de la misma especie."""
@@ -280,6 +319,8 @@ if __name__ == "__main__" and True:
         sys.exit(1 if test_integracion() else 0)
     if "fotodedup" in sys.argv:
         sys.exit(1 if test_foto_dedup() else 0)
+    if "fototres" in sys.argv:
+        sys.exit(1 if test_foto_tres_candidatos() else 0)
     if "nomariposa" in sys.argv:
         sys.exit(1 if test_foto_nomariposa_y_lookalike() else 0)
     if "fotosinonimos" in sys.argv:

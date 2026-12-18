@@ -98,12 +98,15 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   filter + dedup + ext6 fusion; measure with T1; deploy only if honest non-regression and
   improved candidate coverage, else restore v16. Checks: cache/routes/order asserts, benchmark
   before/after, production tests + banco F.
-- [ ] **T3 — Candidate retrieval + index label hygiene** — route: inline for measurement,
-  delegated/1 writer if 2+ non-trivial files change. Measure k raw neighbors -> unique
-  canonical candidates and return up to 3 unique candidates in production; audit exact
-  cross-class duplicate images and synonym canonicalization (`_nombre_checklist`); propose/
-  apply evidence-backed cleanup only. Checks: tests (`test_nucleo.py`, `test_clave.py`),
-  full-flow re-measure, declared rate update.
+- [x] **T3a — Candidate retrieval k=20 -> up to 3 unique canonical species** — route: inline
+  (one production file + tests). Applied in `agente/nucleo.py` (`K_RECUPERACION_FOTO=20`,
+  `MAX_CANDIDATOS_FOTO=3`) and covered by `test_foto_dedup` + `test_foto_tres_candidatos`.
+  Observed after production tests 13/13 and clave 9/9 green. Full-flow re-measure pending
+  T2/T3b.
+- [ ] **T3b — Index label hygiene (cross-class duplicates + synonym canonicalization)** —
+  route: inline measurement/audit; delegate writer only if 2+ files change. Audit exact
+  cross-class duplicate images and synonym canonicalization (`_nombre_checklist`); decide
+  cleanup with evidence, apply only if S6-safe and benchmarks do not regress; re-measure.
 - [ ] **T4 — Combined full-flow confirmation measurement + closeout** — route: inline
   measurement/verification + docs. Measure photo candidates x descriptor/key confirmation on
   cases with independent user evidence; report full-flow results per domain vs 90-95% target;

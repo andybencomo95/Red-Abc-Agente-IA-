@@ -37,6 +37,10 @@ def _tasa_texto():
 
 
 
+K_RECUPERACION_FOTO = 20  # raw neighbours retrieved before canonical dedup
+MAX_CANDIDATOS_FOTO = 3   # unique species offered to the user
+
+
 CANDIDATOS_FOTO = ("Estas son las especies de mi material que más se parecen a su foto: {candidatos}. "
                    + _tasa_texto() + ", así que tómelo como una pista y no como una "
                    "confirmación. Para confirmar, dígame la planta que había cerca o la región "
@@ -153,7 +157,7 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
             imagen = Image.open(io.BytesIO(ruta_o_bytes))
         except Exception:
             return {"texto": SIN_FOTO, "fuentes": [], "tipo": "abstencion"}
-    _, vecinos = candidatos_por_foto(imagen, k=3)
+    _, vecinos = candidatos_por_foto(imagen, k=K_RECUPERACION_FOTO)
     if not vecinos:
         return {"texto": SIN_FOTO, "fuentes": [], "tipo": "abstencion"}
     # gate de contenido (banco F-09) — DESACTIVADO tras calibracion 2026-12-16:
@@ -202,6 +206,9 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
     # binomio del checklist) no deben repetirse en la respuesta
     vistos = set()
     nombres_foto = [n for n in nombres_foto if not (n in vistos or vistos.add(n))]
+    # hasta 3 especies unicas; se recuperan mas vecinos crudos para que los
+    # duplicados de una misma especie no dejen la lista corta (medido T1)
+    nombres_foto = nombres_foto[:MAX_CANDIDATOS_FOTO]
     # fallback a genero en grupos lookalike registrados (banco F-05): si entre los candidatos
     # hay 2+ especies del mismo grupo parecido y el corpus no separa, se responde al genero
     # con el caracter diagnostico citado (S6) en vez de ofrecer especies sin sustento
