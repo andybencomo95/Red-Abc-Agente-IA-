@@ -1,0 +1,7 @@
+indice: 42280 refs / 4093 taxones
+  GUIA FIJA: top1=49.2% top3=66.9% top5=73.9% (11332)
+  CAMPO ext2: top1=56.9% top3=80.3% top5=87.1% (8961)
+  EXT3: top1=60.8% top3=81.0% top5=87.5% (5773)
+  WEB ext4: top1=70.0% top3=86.4% top5=91.1% (5032)
+  GBIF3 ext5: top1=74.0% top3=87.7% top5=91.5% (9446)
+tasa declarada (leave-one-out 42280): top1=60.2% top5=83.8%

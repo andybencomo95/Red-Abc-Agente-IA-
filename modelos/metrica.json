@@ -3,41 +3,47 @@
   "version": "v14",
   "modelo": "BioCLIP2 ViT-L/14 congelado (bioclip2.onnx)",
   "indice": {
-   "referencias": 32825,
+   "referencias": 42280,
    "taxones": 4093,
-   "composicion": "12.954 png guia + 936 ext_ + 8.961 ext2_ + 5.773 ext3_ + 5.032 ext4_ (auditado: 0 clases desconocido)"
+   "composicion": "12.954 png guia + 936 ext_ + 8.961 ext2_ + 5.773 ext3_ + 5.032 ext4_ + 9.446 ext5_ (GBIF profundo, museos)"
   },
-  "fecha_despliegue": "2026-12-16",
+  "fecha_despliegue": "2026-12-18",
   "tasa_declarada": {
-   "tasa_top1": 0.56,
+   "tasa_top1": 0.602,
    "texto": "6 de cada 10",
-   "protocolo": "leave-one-out sobre el indice (32.825)"
+   "protocolo": "leave-one-out sobre el indice (42.280)"
   },
   "umbral_actual": 0.6,
   "similitud_correcta_mediana": 0.95,
   "nota": "sims comprimidas (~0,95 correcto vs ~0,94 fallido): umbral 0,60 solo filtra basura; honestidad por tasa declarada y candidatos",
   "benchmark_fijo": {
-   "consultas": 11321,
-   "top1": 49.1,
-   "top3": 66.8,
-   "top5": 73.8
+   "consultas": 11332,
+   "top1": 49.2,
+   "top3": 66.9,
+   "top5": 73.9
   },
   "campo_ext2": {
    "consultas": 8961,
-   "top1": 57.1,
-   "top3": 80.4,
-   "top5": 86.9
+   "top1": 56.9,
+   "top3": 80.3,
+   "top5": 87.1
   },
   "web_ext4": {
    "consultas": 5032,
-   "top1": 69.0,
-   "top3": 85.7,
-   "top5": 90.9
+   "top1": 70.0,
+   "top3": 86.4,
+   "top5": 91.1
   },
   "auditoria_cleanlab": {
    "herramienta": "cleanlab 2.9.0",
    "hallazgo": "52 clases desconocido_N (105 refs) fuera del checklist violaban S6; retiradas a pendientes_curador/",
    "fecha": "2026-12-15"
+  },
+  "gbif3_ext5": {
+   "consultas": 9446,
+   "top1": 74.0,
+   "top3": 87.7,
+   "top5": 91.5
   }
  },
  "benchmarks_historicos": {
@@ -99,6 +105,19 @@
    "tasa_declarada": 56.1,
    "fecha": "2026-12-13",
    "nota": "incluia 105 refs de clases desconocido; reemplazado por v15 auditado"
+  },
+  "v15_indice_auditado": {
+   "guia": {
+    "top1": 49.0,
+    "top3": 66.7
+   },
+   "campo": {
+    "top1": 57.0,
+    "top3": 80.5
+   },
+   "tasa_declarada": 56.0,
+   "fecha": "2026-12-17",
+   "nota": "32.834 refs; reemplazado por v16 (ronda 12: +9.446 GBIF profundo)"
   }
  },
  "campos_historicos": {

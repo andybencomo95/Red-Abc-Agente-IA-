@@ -589,3 +589,31 @@ curaduria humana (paginas con multiples taxones: resolverlos seria adivinar). In
 32.834 refs / 4.093 taxones, CERO clases desconocido. Benchmarks: guia 49,0/66,7,
 campo 57,0/80,5, tasa 56,0% (neutral: las 9 refs caen en clases ya cubiertas; el valor es
 la integridad S6, no la tasa).
+
+## Ronda 12: GBIF PROFUNDO (paginacion a 300 por especie) — +4,2 pt tasa declarada
+
+La cosecha de las rondas 9/11 solo veia las primeras 25 ocurrencias por especie. La paginacion
+profunda (10 paginas x 30) encontro material nuevo: 10.089 fotos en 1.850 clases, de las que
+9.446 pasaron el filtro de autoconsistencia + dedup (643 descartadas: gemelos iNat/GBIF o
+inconsistentes). Indice v16: 42.280 referencias / 4.093 taxones (12.954 png + 936 ext_ +
+8.961 ext2_ + 5.773 ext3_ + 5.032 ext4_ + 9.446 ext5_).
+
+| Benchmark | v15 (32.834) | v16 (42.280) |
+| --- | --- | --- |
+| Guia fija (11.332) | 49,0 / 66,7 | 49,2 / 66,9 |
+| Campo ext2 | 57,0 / 80,5 | 56,9 / 80,3 |
+| Web ext4 | 69,0 / 85,7 | 70,0 / 86,4 |
+| GBIF3 ext5 (nuevas) | — | 74,0 / 87,7 |
+| Tasa declarada | 56,0% | 60,2% |
+
+Las referencias nuevas son material de museo (records de ocurrencia de instituciones): la
+mejor calidad del sistema. DESPLEGADO v16 y verificado (server 200, suites 13/13 + 9/9,
+banco F 9/13 honesto). Imagenes fuente liberadas (14 GB, re-descargables via
+manifiesto_gbif3.csv); embeddings cacheados en tiles_embeds_g3raw.npy.
+
+Palancas CERRADAS con medicion en este ciclo: consenso de vecindario (36,2 vs 48,6), blend
+con centroide (16,9 vs 58,6 con leave-one-out correcto — la fuga del centroide inflo +7 pt
+en la primera version), LoRA sobre BioCLIP2 (perdida estancada en nivel aleatorio, ~11 h por
+epoca con 3 hilos; el margen ArcFace divergia por la geometria comprimida del espacio:
+perdida 10,9 vs 8,3 aleatorio). Bugs propios cazados y corregidos: alineacion y_train vs perm
+(entrenaba la cabeza con etiquetas desplazadas), referencia con indices de dos matrices.

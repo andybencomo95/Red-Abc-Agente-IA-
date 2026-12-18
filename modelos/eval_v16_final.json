@@ -1,0 +1,33 @@
+{
+ "guia": {
+  "consultas": 11332,
+  "top1": 49.2,
+  "top3": 66.9,
+  "top5": 73.9
+ },
+ "campo": {
+  "consultas": 8961,
+  "top1": 56.9,
+  "top3": 80.3,
+  "top5": 87.1
+ },
+ "ext3": {
+  "consultas": 5773,
+  "top1": 60.8,
+  "top3": 81.0,
+  "top5": 87.5
+ },
+ "web": {
+  "consultas": 5032,
+  "top1": 70.0,
+  "top3": 86.4,
+  "top5": 91.1
+ },
+ "museo_nuevo": {
+  "consultas": 9446,
+  "top1": 74.0,
+  "top3": 87.7,
+  "top5": 91.5
+ },
+ "tasa_declarada": 60.2
+}

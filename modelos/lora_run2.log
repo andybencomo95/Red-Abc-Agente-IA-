@@ -1,0 +1,7 @@
+threads capados a 3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+LoRA aplicado a 18 capas | parametros entrenables: 1.2M (0.3%)
+fotos campo+museo: 19766 | clases: 4093
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+epoca 1/2 | perdida 5.407 | test_acc 0.004 | 22491s | pasos 1112

@@ -1,0 +1,15 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+embebiendo 10089 fotos gbif3...
+  [16/10089] 30s
+  [3216/10089] 5954s
+/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/.venv/lib/python3.12/site-packages/PIL/Image.py:3593: DecompressionBombWarning: Image size (101756928 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack.
+  warnings.warn(
+  [6416/10089] 9798s
+  [9616/10089] 12627s
+Traceback (most recent call last):
+  File "/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/ronda12_pipeline.py", line 187, in <module>
+    main()
+  File "/home/andypc/Desktop/Carpetas/Proyecto Agente IA Mariposas/Projecto-AGENTE-IA-REDABC/scripts/ronda12_pipeline.py", line 106, in main
+    sims = M3[reference] @ M3[i]
+              ^^^^^^^^^
+NameError: name 'reference' is not defined. Did you mean: 'referencia'?
