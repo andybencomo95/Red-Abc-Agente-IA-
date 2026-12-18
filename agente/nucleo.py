@@ -103,11 +103,12 @@ SIN_FOTO = ("Con esa foto no puedo darle candidatos confiables. Si me describe e
 
 
 _equiv_cache = None
+_aceptado_por_num = None
 
 
 def _nombre_checklist(label):
     """Guide tile label -> checklist accepted name when linked by a confirmed equivalence (S7)."""
-    global _equiv_cache
+    global _equiv_cache, _aceptado_por_num
     if _equiv_cache is None:
         _equiv_cache = {}
         try:
@@ -123,16 +124,20 @@ def _nombre_checklist(label):
     binomio = " ".join(label.split()[:2]).lower()
     numero = _equiv_cache.get(binomio)
     if numero and _get().tax:
-        # nombre aceptado del checklist para ese numero
-        try:
-            import csv as _csv
-            ruta_cl = Path(__file__).resolve().parents[2] / "agente-datos" / "data" / "checklist_2021.csv"
-            with open(ruta_cl, encoding="utf-8") as fh:
-                for row in _csv.DictReader(fh):
-                    if row["seccion"] == "especies" and row["numero"] == numero:
-                        return " ".join(row["taxon_autor_anio"].split()[:2])
-        except OSError:
-            return label
+        # nombre aceptado del checklist para ese numero (indice memoizado)
+        if _aceptado_por_num is None:
+            _aceptado_por_num = {}
+            try:
+                import csv as _csv
+                ruta_cl = Path(__file__).resolve().parents[2] / "agente-datos" / "data" / "checklist_2021.csv"
+                with open(ruta_cl, encoding="utf-8") as fh:
+                    for row in _csv.DictReader(fh):
+                        if row["seccion"] == "especies" and row.get("numero"):
+                            _aceptado_por_num[row["numero"]] = " ".join(
+                                row["taxon_autor_anio"].split()[:2])
+            except OSError:
+                _aceptado_por_num = {}
+        return _aceptado_por_num.get(numero, label)
     return label
 
 
@@ -206,9 +211,8 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
     # binomio del checklist) no deben repetirse en la respuesta
     vistos = set()
     nombres_foto = [n for n in nombres_foto if not (n in vistos or vistos.add(n))]
-    # hasta 3 especies unicas; se recuperan mas vecinos crudos para que los
-    # duplicados de una misma especie no dejen la lista corta (medido T1)
-    nombres_foto = nombres_foto[:MAX_CANDIDATOS_FOTO]
+    # el gate lookalike ve todas las especies unicas recuperadas (k=20); el tope de 3
+    # se aplica solo al mostrar candidatos para no esconder evidencia de genero # T3a
     # fallback a genero en grupos lookalike registrados (banco F-05): si entre los candidatos
     # hay 2+ especies del mismo grupo parecido y el corpus no separa, se responde al genero
     # con el caracter diagnostico citado (S6) en vez de ofrecer especies sin sustento
@@ -237,13 +241,15 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
         if sin_caracter:
             return {"texto": GENERO_LOOKALIKE.format(
                         genero=grupo,
-                        miembros=", ".join(sorted({" ".join(m.split()[:2]).capitalize() for m in lista})),
+                        miembros=", ".join(sorted({" ".join(m.split()[:2]).capitalize() for m in lista})[:MAX_CANDIDATOS_FOTO]),
                         personaje="revision por un especialista: el corpus no registra aun el caracter que separa estas especies",
                         fuente=fuente),
                     "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)",
                                 "fichas de RedABC"],
                     "tipo": "clave_candidatos"}
-    candidatos = ", ".join(nombres_foto)
+    # tope de 3 especies unicas mostradas (recuperadas con k=20 para que los duplicados
+    # de una misma especie no dejen la lista corta; medido T1)
+    candidatos = ", ".join(nombres_foto[:MAX_CANDIDATOS_FOTO])
     return {"texto": CANDIDATOS_FOTO.format(candidatos=candidatos),
             "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)"],
             "tipo": "clave_candidatos"}

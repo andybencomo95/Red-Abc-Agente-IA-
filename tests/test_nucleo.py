@@ -275,22 +275,48 @@ def test_foto_tres_candidatos():
         r = responder_foto(Image.new("RGB", (10, 10)))
     finally:
         vision.candidatos_por_foto = original
+    lista = r.get("texto", "").split("se parecen a su foto: ", 1)[-1].split(". Mi reconocimiento", 1)[0]
     if recibido.get("k") != K_RECUPERACION_FOTO or K_RECUPERACION_FOTO < 10:
         fallos += 1
         print("[FAIL] k de recuperacion ->", recibido)
+    if MAX_CANDIDATOS_FOTO != 3:
+        fallos += 1
+        print("[FAIL] tope de candidatos ->", MAX_CANDIDATOS_FOTO)
     if r["tipo"] != "clave_candidatos":
         fallos += 1
         print("[FAIL] tipo esperado clave_candidatos ->", r["tipo"], r["texto"][:140])
-    elif ("Eurema arbela, Lamprospilus orcidia, Arumecla galliena" not in r["texto"]):
+    elif lista != "Eurema arbela, Lamprospilus orcidia, Arumecla galliena":
         fallos += 1
-        print("[FAIL] tres candidatos canonicos esperados ->", r["texto"][:180])
-    elif any(n in r["texto"] for n in ("Abaeis arbela", "Siproeta stelenes",
-                                      "Colobura dirce", "Heliconius melpomene")):
-        fallos += 1
-        print("[FAIL] sobra sinonimo o 4o candidato ->", r["texto"][:180])
+        print("[FAIL] candidatos exactos ->", repr(lista))
     else:
         print("[PASS] k=20 -> 3 candidatos unicos canonicos")
     print(f"FOTO TRES CANDIDATOS: {1 - fallos}/1 pasa")
+    return fallos
+
+
+def test_foto_lookalike_cola():
+    """El gate lookalike ve las especies unicas recuperadas aunque esten despues del top-3."""
+    fallos = 0
+    from PIL import Image
+    import agente.vision as vision
+    from agente.nucleo import responder_foto
+    original = vision.candidatos_por_foto
+    vision.candidatos_por_foto = lambda img, k=3: (None, [
+        ("Lamprospilus orcidia", 0.90), ("Arumecla galliena", 0.88),
+        ("Eurema arbela", 0.85), ("Caligo atreus", 0.80), ("Caligo memnon", 0.78)])
+    try:
+        r = responder_foto(Image.new("RGB", (10, 10)))
+    finally:
+        vision.candidatos_por_foto = original
+    if "género Caligo" not in r["texto"] and "genero Caligo" not in r["texto"]:
+        fallos += 1
+        print("[FAIL] Caligo fuera del top-3 deberia activar el gate ->", r["texto"][:160])
+    elif "no le aseguro la especie" not in r["texto"]:
+        fallos += 1
+        print("[FAIL] falta la honestidad de genero ->", r["texto"][:160])
+    else:
+        print("[PASS] gate lookalike ve especies unicas mas alla del top-3")
+    print(f"FOTO LOOKALIKE COLA: {1 - fallos}/1 pasa")
     return fallos
 
 
@@ -321,6 +347,8 @@ if __name__ == "__main__" and True:
         sys.exit(1 if test_foto_dedup() else 0)
     if "fototres" in sys.argv:
         sys.exit(1 if test_foto_tres_candidatos() else 0)
+    if "lookalikecola" in sys.argv:
+        sys.exit(1 if test_foto_lookalike_cola() else 0)
     if "nomariposa" in sys.argv:
         sys.exit(1 if test_foto_nomariposa_y_lookalike() else 0)
     if "fotosinonimos" in sys.argv:

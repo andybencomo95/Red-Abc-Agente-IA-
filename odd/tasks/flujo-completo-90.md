@@ -30,22 +30,31 @@ Distinct canonical-class candidate protocol (production semantics: `_nombre_chec
 
 | Benchmark | n | top-1 | top-3 | top-5 |
 | --- | --- | --- | --- | --- |
-| Guia fija | 11,358 | 49.6 | 70.6 | 78.4 |
-| Campo ext2 | 8,961 | 63.5 | 88.2 | 92.8 |
-| Ext3 | 5,773 | 65.3 | 88.6 | 93.7 |
+| Guia fija | 11,332 | 49.6 | 70.7 | 78.5 |
+| Campo ext2 | 8,961 | 63.4 | 88.2 | 92.8 |
+| Ext3 | 5,773 | 65.2 | 88.6 | 93.7 |
 | Web ext4 | 5,032 | 71.3 | 91.2 | 95.0 |
 | Museo ext5 | 9,446 | 74.8 | 91.4 | 95.2 |
+
+Production `agent_actual` after T3a (k=20 -> cap 3 unique canonical species) equals
+`canon_distinct` top-1/top-3 on all five benchmarks (same values above), with avg unique
+candidates 2.99/2.95/2.93/2.91/2.95. Family/genus coverage of those candidates: familia
+top1/top3 95.5/99.5 (guia), 97.3/99.7 (campo), 97.3/99.7 (ext3), 97.9/99.8 (web),
+98.1/99.7 (museo); genero top1/top3 81.6/91.8, 92.4/96.9, 92.5/97.6, 92.3/97.9, 91.4/97.3.
 
 Known defects/pending state:
 - Ronda 13 ingestion stopped at class 3,600/4,093: 7,051 photos / 1,307 classes of
   neighbor-country iNat observations in `agente-datos/imagenes/externas_vecinos/`.
-- `scripts/ronda13_pipeline.py` fails at import: `MANIFIESTO = VEC / ...` (`VEC` undefined;
-  should be `WEB3` / `externas_vecinos`). Embedding cache does not exist yet.
-- Index contains 1,983 image-hash groups duplicated across class folders (4,139 rows),
-  including across distinct species folders (e.g. Abaeis arbela / Eurema arbela / Abaeis
-  gratiosa). Some are synonym labels; some are conflicting species labels.
-- Production photo route requests `k=3` raw neighbors then dedups names, so repeated
-  references of one class can occupy candidate slots.
+  `scripts/ronda13_pipeline.py` VEC bug fixed and ONNX embedding running in background
+  (cache `modelos/tiles_embeds_vecraw.npy` saved every 200; resume-safe by route).
+- Index exact-image duplicate audit (v16, 42,280 refs): 2,019 duplicate md5 groups (4,219
+  rows); 1,981 groups span >1 raw label (4,135 rows); 1,543 groups span >1 canonical label
+  under `_nombre_checklist` (3,219 rows); 438 groups (916 rows) differ only in raw label
+  and collapse to the same `_nombre_checklist` name. Many canonical conflicts are
+  trinomial/subspecies guide names (e.g. `Abaeis albula albula` vs `Eurema albula`) that
+  `_nombre_checklist` leaves unmapped because `fotoguia_indice.csv` marks them `sin_match`.
+- Production photo route requested k=3 raw neighbors -> candidates could be <3 unique (T1).
+  Fixed in T3a (k=20 -> up to 3 unique canonical).
 
 ## Constraints
 
@@ -128,3 +137,16 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   verified cos=1.000000 in ext2/ext4/ext5/png; `ronda13_pipeline.py` `VEC` bug fixed and
   embedding rewritten to production ONNX (3 threads, nice, resumable by route); background
   job started for 7,053 vecinos photos (~0.66 s/img with 3 threads).
+- L5 (T3a + evaluator follow-ups): independent T1/T3a verifications found evaluator missing
+  k=200/levels and production protocol stale, plus `_nombre_checklist` rescanning CSV per
+  hit and lookalike gate starved by early cap. Fixed: evaluator now reports k=200,
+  family/genus top1/top3, `agent_actual` (k=20 cap 3) and `agent_pre_t3a`; memoized
+  checklist name lookup (0.005 ms/call vs ~13 ms); lookalike gate sees all unique k=20
+  candidates while display caps at 3; tightened exact-candidate test + added
+  `lookalikecola` test. Evaluator re-run on v16 in 44.5 s; tests: 13/13, 9/9, focused
+  dedup/tres/lookalikecola/nomariposa/sinonimos all pass. Commits: T1 `91d7607`, T3a
+  `5de1326`, follow-up commit for these fixes.
+- L6 (T3b audit): md5 audit found 2,019 duplicate groups / 4,219 rows; 1,543 groups
+  (3,219 rows) span conflicting canonical labels under current `_nombre_checklist`,
+  largely unmapped trinomial/subspecies guide labels vs checklist species. Investigate
+  evidence-backed canonicalization/cleanup and measure effect before touching index.

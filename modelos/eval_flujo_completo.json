@@ -7,7 +7,7 @@
   "K": 256,
   "embedding_dim": 768
  },
- "protocol": "leave-one-out; self similarity=-10; canonical dedup via _nombre_checklist",
+ "protocol": "leave-one-out; self similarity=-10; canonical dedup via _nombre_checklist; agent_actual k=20 -> max 3; levels via checklist",
  "benchmarks": {
   "guia": {
    "n": 11332,
@@ -21,7 +21,23 @@
     "top3": 70.7,
     "top5": 78.5
    },
-   "agent_k3": {
+   "niveles": {
+    "familia_top1": 95.5,
+    "familia_top3": 99.5,
+    "genero_top1": 81.6,
+    "genero_top3": 91.8,
+    "n_familia_valida": 10547,
+    "n_genero_valida": 10547
+   },
+   "agent_actual": {
+    "k_recuperacion": 20,
+    "max_candidatos": 3,
+    "top1": 49.6,
+    "top3": 70.7,
+    "avg_unique_candidates": 2.99
+   },
+   "agent_pre_t3a": {
+    "k": 3,
     "top1": 49.6,
     "top3": 67.2,
     "avg_unique_candidates": 2.27
@@ -56,6 +72,12 @@
      "top3": 70.7,
      "top5": 78.5,
      "avg_unique_shown": 3.0
+    },
+    "200": {
+     "top1": 49.6,
+     "top3": 70.7,
+     "top5": 78.5,
+     "avg_unique_shown": 3.0
     }
    }
   },
@@ -71,7 +93,23 @@
     "top3": 88.2,
     "top5": 92.8
    },
-   "agent_k3": {
+   "niveles": {
+    "familia_top1": 97.3,
+    "familia_top3": 99.7,
+    "genero_top1": 92.4,
+    "genero_top3": 96.9,
+    "n_familia_valida": 8551,
+    "n_genero_valida": 8551
+   },
+   "agent_actual": {
+    "k_recuperacion": 20,
+    "max_candidatos": 3,
+    "top1": 63.4,
+    "top3": 88.2,
+    "avg_unique_candidates": 2.95
+   },
+   "agent_pre_t3a": {
+    "k": 3,
     "top1": 63.4,
     "top3": 83.0,
     "avg_unique_candidates": 1.78
@@ -106,6 +144,12 @@
      "top3": 88.2,
      "top5": 92.8,
      "avg_unique_shown": 3.0
+    },
+    "200": {
+     "top1": 63.4,
+     "top3": 88.2,
+     "top5": 92.8,
+     "avg_unique_shown": 3.0
     }
    }
   },
@@ -121,7 +165,23 @@
     "top3": 88.6,
     "top5": 93.7
    },
-   "agent_k3": {
+   "niveles": {
+    "familia_top1": 97.3,
+    "familia_top3": 99.7,
+    "genero_top1": 92.5,
+    "genero_top3": 97.6,
+    "n_familia_valida": 5576,
+    "n_genero_valida": 5576
+   },
+   "agent_actual": {
+    "k_recuperacion": 20,
+    "max_candidatos": 3,
+    "top1": 65.2,
+    "top3": 88.6,
+    "avg_unique_candidates": 2.93
+   },
+   "agent_pre_t3a": {
+    "k": 3,
     "top1": 65.2,
     "top3": 82.8,
     "avg_unique_candidates": 1.75
@@ -156,6 +216,12 @@
      "top3": 88.6,
      "top5": 93.7,
      "avg_unique_shown": 3.0
+    },
+    "200": {
+     "top1": 65.2,
+     "top3": 88.6,
+     "top5": 93.7,
+     "avg_unique_shown": 3.0
     }
    }
   },
@@ -171,7 +237,23 @@
     "top3": 91.2,
     "top5": 95.0
    },
-   "agent_k3": {
+   "niveles": {
+    "familia_top1": 97.9,
+    "familia_top3": 99.8,
+    "genero_top1": 92.3,
+    "genero_top3": 97.9,
+    "n_familia_valida": 4910,
+    "n_genero_valida": 4910
+   },
+   "agent_actual": {
+    "k_recuperacion": 20,
+    "max_candidatos": 3,
+    "top1": 71.3,
+    "top3": 91.2,
+    "avg_unique_candidates": 2.91
+   },
+   "agent_pre_t3a": {
+    "k": 3,
     "top1": 71.3,
     "top3": 86.9,
     "avg_unique_candidates": 1.67
@@ -206,6 +288,12 @@
      "top3": 91.2,
      "top5": 95.0,
      "avg_unique_shown": 3.0
+    },
+    "200": {
+     "top1": 71.3,
+     "top3": 91.2,
+     "top5": 95.0,
+     "avg_unique_shown": 3.0
     }
    }
   },
@@ -221,7 +309,23 @@
     "top3": 91.4,
     "top5": 95.2
    },
-   "agent_k3": {
+   "niveles": {
+    "familia_top1": 98.1,
+    "familia_top3": 99.7,
+    "genero_top1": 91.4,
+    "genero_top3": 97.3,
+    "n_familia_valida": 9086,
+    "n_genero_valida": 9086
+   },
+   "agent_actual": {
+    "k_recuperacion": 20,
+    "max_candidatos": 3,
+    "top1": 74.8,
+    "top3": 91.4,
+    "avg_unique_candidates": 2.95
+   },
+   "agent_pre_t3a": {
+    "k": 3,
     "top1": 74.8,
     "top3": 87.9,
     "avg_unique_candidates": 1.73
@@ -256,9 +360,15 @@
      "top3": 91.4,
      "top5": 95.2,
      "avg_unique_shown": 3.0
+    },
+    "200": {
+     "top1": 74.8,
+     "top3": 91.4,
+     "top5": 95.2,
+     "avg_unique_shown": 3.0
     }
    }
   }
  },
- "elapsed_s": 18.5
+ "elapsed_s": 44.5
 }
