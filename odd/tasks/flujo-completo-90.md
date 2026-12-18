@@ -130,9 +130,12 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   Observed after production tests 13/13 and clave 9/9 green. Full-flow re-measure pending
   T2/T3b.
 - [ ] **T3b — Index label hygiene (cross-class duplicates + synonym canonicalization)** —
-  route: inline measurement/audit; delegate writer only if 2+ files change. Audit exact
-  cross-class duplicate images and synonym canonicalization (`_nombre_checklist`); decide
-  cleanup with evidence, apply only if S6-safe and benchmarks do not regress; re-measure.
+  route: delegated audit evidence (new script + measurement; no index mutation). Species
+  canonicalization (trinomial -> binomial) done in `eb57b52`; exact-duplicate audit
+  (`scripts/auditar_duplicados.py`) => 1,317 same-species groups (2,725 rows) + 702
+  conflicting groups (1,494 rows). Cleanup NOT applied: conflicting exact images come from
+  contradictory source labels (GBIF/iNat duplicated records or unmapped guide genera), and
+  S6 corpus cannot decide truth. Revisit only with an authoritative source.
 - [ ] **T4 — Combined full-flow confirmation measurement + closeout** — route: inline
   measurement/verification + docs. Measure photo candidates x descriptor/key confirmation on
   cases with independent user evidence; report full-flow results per domain vs 90-95% target;
@@ -167,3 +170,19 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   (3,219 rows) span conflicting canonical labels under current `_nombre_checklist`,
   largely unmapped trinomial/subspecies guide labels vs checklist species. Investigate
   evidence-backed canonicalization/cleanup and measure effect before touching index.
+- L7 (T3b species collapse + audit): production collapses `_nombre_checklist` output to
+  species binomial (first two tokens) before dedup; commit `eb57b52` adds focused test and
+  species-level evaluator table (guia 55.4/75.9/82.5, campo 77.9/91.7/94.7, ext3
+  77.4/91.7/95.4, web 76.6/92.8/95.9, museo 77.5/92.5/95.9 top1/3/5; every benchmark rises
+  over 3,925-label canon). Independent verification PASS (13/13, 9/9, focused tests;
+  fresh evaluator matches JSON modulo elapsed; only minor protocol string fixed in script,
+  JSON rerun pending). Regenerated audit under species rule: 2,019 dup groups (4,219
+  rows) = 1,317 same-species groups (2,725 rows) + 702 conflicts (1,494 rows); no index
+  mutation (exact label truth not derivable from corpus). T2 defect found/fixed in
+  `ingestar_vecinos.py`: files <=10 KB were left on disk without manifest row (2 files:
+  `Charidia lucaria/v_5.jpg`, `Euselasia extensa/v_3.jpg`); excluded before fuse.
+- L8 (T4 evidence map): no independent user-labelled confirmation set exists; banco F
+  has 14 cases / 13 executable (9 pass, 3 limitation, 1 partial); `prueba_campo_resultados.jsonl`
+  has 9,620 old-query rows but images are absent; host-plant evidence covers 7/2,285 true
+  classes, regional rows 415/2,285 (18.2%), regional characters 187/2,285 (8.2%). 90-95%
+  cannot be claimed as user-confirmed accuracy; report candidate ceiling and evidence gap.

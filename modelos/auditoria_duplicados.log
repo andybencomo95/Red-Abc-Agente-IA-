@@ -1,0 +1,29 @@
+refs=42280 hashes_unicos=40080 grupos=2019 filas=4219
+grupos por categoria: {'conflicto_especies': 702, 'misma_especie': 1317}
+filas por categoria: {'conflicto_especies': 1494, 'misma_especie': 2725}
+filas por prefijo: {'ext2': 2086, 'ext3': 943, 'ext4': 527, 'ext5': 599, 'otro': 46, 'png': 18}
+  CONFLICTO c87f227a (2 filas)
+    Abaeis_albula_albula/ext2_v2_01.jpg | Abaeis albula albula | canon=Abaeis albula | checklist=None
+    Eurema_albula/ext2_v2_01.jpg | Eurema albula | canon=Eurema albula | checklist=Eurema albula
+  CONFLICTO 35d1240d (2 filas)
+    Abaeis_albula_albula/ext2_v2_02.jpg | Abaeis albula albula | canon=Abaeis albula | checklist=None
+    Eurema_albula/ext2_v2_02.jpg | Eurema albula | canon=Eurema albula | checklist=Eurema albula
+  CONFLICTO 16fc8cd4 (2 filas)
+    Abaeis_albula_albula/ext2_v2_03.jpg | Abaeis albula albula | canon=Abaeis albula | checklist=None
+    Eurema_albula/ext2_v2_03.jpg | Eurema albula | canon=Eurema albula | checklist=Eurema albula
+  CONFLICTO 875faaa1 (2 filas)
+    Abaeis_albula_albula/ext2_v2_04.jpg | Abaeis albula albula | canon=Abaeis albula | checklist=None
+    Eurema_albula/ext3_v3_04.jpg | Eurema albula | canon=Eurema albula | checklist=Eurema albula
+  CONFLICTO 366c5ac1 (2 filas)
+    Abaeis_albula_albula/ext3_v3_07.jpg | Abaeis albula albula | canon=Abaeis albula | checklist=None
+    Eurema_albula/ext3_v3_07.jpg | Eurema albula | canon=Eurema albula | checklist=Eurema albula
+  CONFLICTO 9a50562e (2 filas)
+    Abaeis_albula_albula/ext3_v3_08.jpg | Abaeis albula albula | canon=Abaeis albula | checklist=None
+    Eurema_albula/ext2_v2_04.jpg | Eurema albula | canon=Eurema albula | checklist=Eurema albula
+  CONFLICTO d852c581 (3 filas)
+    Abaeis_arbela/ext2_v2_01.jpg | Abaeis arbela | canon=Eurema arbela | checklist=Eurema arbela
+    Abaeis_gratiosa/ext2_v2_01.jpg | Abaeis gratiosa | canon=Abaeis gratiosa | checklist=None
+    Eurema_arbela/ext2_v2_02.jpg | Eurema arbela | canon=Eurema arbela | checklist=Eurema arbela
+  CONFLICTO 278788a2 (2 filas)
+    Abaeis_arbela/ext3_v3_07.jpg | Abaeis arbela | canon=Eurema arbela | checklist=Eurema arbela
+    Abaeis_gratiosa/ext3_v3_02.jpg | Abaeis gratiosa | canon=Abaeis gratiosa | checklist=None
