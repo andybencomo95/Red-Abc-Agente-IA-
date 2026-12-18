@@ -205,7 +205,9 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
                     "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)",
                                 "catálogos regionales del corpus y fichas de RedABC"],
                     "tipo": "informativa"}
-    nombres_foto = [_nombre_checklist(n) for n in nombres_foto]
+    # nombre de especie (binomio): un trinomio de subespecie se colapsa a su
+    # especie para no ofrecer dos variantes de la misma especie como candidatas
+    nombres_foto = [" ".join(_nombre_checklist(n).split()[:2]) for n in nombres_foto]
     # candidatos unicos conservando el orden por similitud: varias referencias
     # de una misma especie (o dos nombres de la foto-guia que mapean al mismo
     # binomio del checklist) no deben repetirse en la respuesta

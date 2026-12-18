@@ -36,25 +36,42 @@ Distinct canonical-class candidate protocol (production semantics: `_nombre_chec
 | Web ext4 | 5,032 | 71.3 | 91.2 | 95.0 |
 | Museo ext5 | 9,446 | 74.8 | 91.4 | 95.2 |
 
-Production `agent_actual` after T3a (k=20 -> cap 3 unique canonical species) equals
-`canon_distinct` top-1/top-3 on all five benchmarks (same values above), with avg unique
-candidates 2.99/2.95/2.93/2.91/2.95. Family/genus coverage of those candidates: familia
-top1/top3 95.5/99.5 (guia), 97.3/99.7 (campo), 97.3/99.7 (ext3), 97.9/99.8 (web),
-98.1/99.7 (museo); genero top1/top3 81.6/91.8, 92.4/96.9, 92.5/97.6, 92.3/97.9, 91.4/97.3.
+Production `agent_actual` with the original `_nombre_checklist` dedup (T3a, k=20 -> cap 3
+unique labels) gave 70.7 / 88.2 / 88.6 / 91.2 / 91.4 top-3, matching the table above.
+
+### Species-level canonical protocol (T3b, T3a-compatible)
+
+`_nombre_checklist` leaves trinomial subspecies labels (`Actinote anteas anteas`) distinct
+from their species binomial (`Actinote anteas`); production now collapses any mapped label to
+its species binomial (first two tokens) before dedup, and the evaluator applies the same
+rule. Index labels collapse 4,093 -> 3,366 species (2,842 binomials + 1,251 trinomials).
+
+| Benchmark | n | top-1 | top-3 | top-5 | actual top-3 |
+| --- | --- | --- | --- | --- | --- |
+| Guia fija | 11,332 | 55.4 | 75.9 | 82.5 | 75.9 |
+| Campo ext2 | 8,961 | 77.9 | 91.7 | 94.7 | 91.6 |
+| Ext3 | 5,773 | 77.4 | 91.7 | 95.4 | 91.7 |
+| Web ext4 | 5,032 | 76.6 | 92.8 | 95.9 | 92.7 |
+| Museo ext5 | 9,446 | 77.5 | 92.5 | 95.9 | 92.5 |
+
+Family/genus coverage of production candidates (top1/top3): familia 95.5/99.5 (guia),
+97.3/99.7 (campo), 97.3/99.7 (ext3), 97.9/99.8 (web), 98.1/99.8 (museo); genero 81.6/92.0,
+92.4/97.1, 92.5/97.6, 92.3/97.9, 91.4/97.4.
 
 Known defects/pending state:
 - Ronda 13 ingestion stopped at class 3,600/4,093: 7,051 photos / 1,307 classes of
   neighbor-country iNat observations in `agente-datos/imagenes/externas_vecinos/`.
   `scripts/ronda13_pipeline.py` VEC bug fixed and ONNX embedding running in background
   (cache `modelos/tiles_embeds_vecraw.npy` saved every 200; resume-safe by route).
-- Index exact-image duplicate audit (v16, 42,280 refs): 2,019 duplicate md5 groups (4,219
-  rows); 1,981 groups span >1 raw label (4,135 rows); 1,543 groups span >1 canonical label
-  under `_nombre_checklist` (3,219 rows); 438 groups (916 rows) differ only in raw label
-  and collapse to the same `_nombre_checklist` name. Many canonical conflicts are
-  trinomial/subspecies guide names (e.g. `Abaeis albula albula` vs `Eurema albula`) that
-  `_nombre_checklist` leaves unmapped because `fotoguia_indice.csv` marks them `sin_match`.
+- Index exact-image duplicate audit (`scripts/auditar_duplicados.py`, v16, 42,280 refs):
+  2,019 duplicate md5 groups (4,219 rows); under current species-level canonicalization
+  1,317 groups (2,725 rows) are same-species and 702 groups (1,494 rows) conflict between
+  distinct species names. Conflicting groups are mostly GBIF/iNat records fetched under two
+  taxon names (e.g. `Anastrus neaeris narva` vs `Anastrus obscurus`, same `fuente_id`) and
+  guide genera not mapped by `fotoguia_indice.csv` (`Abaeis albula` vs `Eurema albula`).
+  No index mutation applied: exact-label truth cannot be resolved from the corpus alone.
 - Production photo route requested k=3 raw neighbors -> candidates could be <3 unique (T1).
-  Fixed in T3a (k=20 -> up to 3 unique canonical).
+  Fixed in T3a (k=20 -> up to 3 unique canonical); subspecies collapse fixed in T3b.
 
 ## Constraints
 

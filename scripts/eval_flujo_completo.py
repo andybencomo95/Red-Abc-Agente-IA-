@@ -7,8 +7,9 @@ Protocols reported per benchmark:
 - raw: top-k nearest reference labels compared with the exact query label
   (historical README/metica protocol, kept for comparability);
 - canon_distinct: unique checklist-canonical species ordered by first neighbor
-  appearance (`_nombre_checklist`, the same canonicalization production applies
-  before deduplicating candidates);
+  appearance. Production maps with `_nombre_checklist` and then collapses any
+  trinomial subspecies to its species binomial (first two tokens), so a
+  subspecies label and its species label are one candidate;
 - niveles: family/genus top-1 and top-3 coverage over the current production
   candidates (S6 checklist taxonomy);
 - agent_actual: what production returns today (k=K_RECUPERACION_FOTO raw
@@ -81,6 +82,11 @@ def benchmarks(orden, etiquetas):
 
 def pct(x, n):
     return round(100.0 * x / max(1, n), 1)
+
+
+def _nombre_especie(label):
+    """Production photo-label canonicalization: checklist name, then species binomial."""
+    return " ".join(_nombre_checklist(label).split()[:2])
 
 
 def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can):
@@ -212,8 +218,8 @@ def main():
         f"desalineado: orden={len(orden)} labels={len(etiquetas)} embeds={len(matriz)}")
     etiquetas_scan = [a.parent.name.replace("_", " ") for a in orden]
     assert etiquetas_scan == etiquetas, "escaneo de tiles desalineado con tiles_labels.json"
-    # canonical names use the same mapping production applies before dedup
-    canon_por_label = {l: _nombre_checklist(l) for l in set(etiquetas)}
+    # canonical species names use the same mapping production applies before dedup
+    canon_por_label = {l: _nombre_especie(l) for l in set(etiquetas)}
     canon_labels = [canon_por_label[l] for l in etiquetas]
     raw_id = {l: i for i, l in enumerate(sorted(set(etiquetas)))}
     can_id = {l: i for i, l in enumerate(sorted(set(canon_labels)))}

@@ -320,6 +320,34 @@ def test_foto_lookalike_cola():
     return fallos
 
 
+def test_foto_subespecies():
+    """Un trinomio de subespecie y su binomio de especie son un solo candidato (S12/S6)."""
+    fallos = 0
+    from PIL import Image
+    import agente.vision as vision
+    from agente.nucleo import responder_foto
+    original = vision.candidatos_por_foto
+    vision.candidatos_por_foto = lambda img, k=3: (None, [
+        ("Actinote anteas anteas", 0.93), ("Actinote anteas", 0.90),
+        ("Abaeis arbela", 0.85), ("Eurema arbela", 0.80),
+        ("Lamprospilus orcidia", 0.75)])
+    try:
+        r = responder_foto(Image.new("RGB", (10, 10)))
+    finally:
+        vision.candidatos_por_foto = original
+    lista = r.get("texto", "").split("se parecen a su foto: ", 1)[-1].split(". Mi reconocimiento", 1)[0]
+    if r["tipo"] != "clave_candidatos":
+        fallos += 1
+        print("[FAIL] tipo esperado clave_candidatos ->", r["tipo"], r["texto"][:140])
+    elif lista != "Actinote anteas, Eurema arbela, Lamprospilus orcidia":
+        fallos += 1
+        print("[FAIL] subespecies colapsadas ->", repr(lista))
+    else:
+        print("[PASS] trinomio y binomio de la misma especie se deduplican")
+    print(f"FOTO SUBESPECIES: {1 - fallos}/1 pasa")
+    return fallos
+
+
 def test_foto_sinonimos():
     """Los nombres de guia no aceptados por el checklist se canonicalizan via equivalencias
     (S6: una sola fuente); asi la respuesta nunca ofrece dos nombres de la misma especie."""
@@ -349,6 +377,8 @@ if __name__ == "__main__" and True:
         sys.exit(1 if test_foto_tres_candidatos() else 0)
     if "lookalikecola" in sys.argv:
         sys.exit(1 if test_foto_lookalike_cola() else 0)
+    if "fotosubespecie" in sys.argv:
+        sys.exit(1 if test_foto_subespecies() else 0)
     if "nomariposa" in sys.argv:
         sys.exit(1 if test_foto_nomariposa_y_lookalike() else 0)
     if "fotosinonimos" in sys.argv:
