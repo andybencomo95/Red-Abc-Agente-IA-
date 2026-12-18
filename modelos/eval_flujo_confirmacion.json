@@ -1,0 +1,155 @@
+{
+ "protocol": "candidate coverage from leave-one-out benchmarks (top-1 = no confirmation; top-3 = ideal-confirmation ceiling, not a measured confirmation rate); stored query bank re-scored with species canonicalization; corpus confirmation-evidence coverage; banco F",
+ "full_flow_candidate_ceiling": {
+  "benchmarks": {
+   "guia": {
+    "n": 11332,
+    "agent_top1": 55.4,
+    "agent_top3": 75.9,
+    "avg_unique_candidates": 2.99,
+    "familia_top1": 95.5,
+    "familia_top3": 99.5,
+    "genero_top1": 81.6,
+    "genero_top3": 92.0
+   },
+   "campo_ext2": {
+    "n": 8961,
+    "agent_top1": 77.9,
+    "agent_top3": 91.6,
+    "avg_unique_candidates": 2.89,
+    "familia_top1": 97.3,
+    "familia_top3": 99.7,
+    "genero_top1": 92.4,
+    "genero_top3": 97.1
+   },
+   "ext3": {
+    "n": 5773,
+    "agent_top1": 77.4,
+    "agent_top3": 91.7,
+    "avg_unique_candidates": 2.86,
+    "familia_top1": 97.3,
+    "familia_top3": 99.7,
+    "genero_top1": 92.5,
+    "genero_top3": 97.6
+   },
+   "web_ext4": {
+    "n": 5032,
+    "agent_top1": 76.6,
+    "agent_top3": 92.7,
+    "avg_unique_candidates": 2.83,
+    "familia_top1": 97.9,
+    "familia_top3": 99.8,
+    "genero_top1": 92.3,
+    "genero_top3": 97.9
+   },
+   "museo_ext5": {
+    "n": 9446,
+    "agent_top1": 77.5,
+    "agent_top3": 92.5,
+    "avg_unique_candidates": 2.9,
+    "familia_top1": 98.1,
+    "familia_top3": 99.8,
+    "genero_top1": 91.4,
+    "genero_top3": 97.4
+   }
+  },
+  "pooled": {
+   "n": 40544,
+   "agent_top1": 71.3,
+   "agent_top3": 87.6,
+   "candidate_ceiling_top3": 87.6
+  },
+  "pooled_field_like": {
+   "benchmarks": [
+    "campo_ext2",
+    "ext3",
+    "web_ext4",
+    "museo_ext5"
+   ],
+   "n": 29212,
+   "agent_top1": 77.4,
+   "agent_top3": 92.1
+  }
+ },
+ "historical_query_bank": {
+  "source": "modelos/prueba_campo_resultados.jsonl",
+  "note": "stored top-3 came from old k=3 retrieval; images no longer on disk; re-scored with current species canonicalization = historical lower bound",
+  "by_domain": {
+   "commons": {
+    "n": 1408,
+    "stored_ok1": 6.7,
+    "stored_ok3": 10.0,
+    "canon_ok1": 6.7,
+    "canon_ok3": 10.0,
+    "avg_unique_candidates": 1.92
+   },
+   "consultas_inat": {
+    "n": 620,
+    "stored_ok1": 55.8,
+    "stored_ok3": 69.2,
+    "canon_ok1": 59.8,
+    "canon_ok3": 73.4,
+    "avg_unique_candidates": 1.75
+   },
+   "gbif": {
+    "n": 7591,
+    "stored_ok1": 73.6,
+    "stored_ok3": 82.5,
+    "canon_ok1": 73.6,
+    "canon_ok3": 82.5,
+    "avg_unique_candidates": 1.66
+   },
+   "all": {
+    "n": 9619,
+    "stored_ok1": 62.7,
+    "stored_ok3": 71.1,
+    "canon_ok1": 62.9,
+    "canon_ok3": 71.3,
+    "avg_unique_candidates": 1.71
+   },
+   "sin_commons": {
+    "n": 8211,
+    "stored_ok1": 72.3,
+    "stored_ok3": 81.5,
+    "canon_ok1": 72.6,
+    "canon_ok3": 81.9,
+    "avg_unique_candidates": 1.67
+   }
+  }
+ },
+ "confirmation_evidence": {
+  "unique_true_classes": 2285,
+  "with_host_plant_record": 7,
+  "with_host_plant_pct": 0.3,
+  "with_regional_row": 415,
+  "with_regional_row_pct": 18.2,
+  "with_regional_characters": 187,
+  "with_regional_characters_pct": 8.2,
+  "host_plant_species_in_corpus": 8,
+  "regional_taxa_in_corpus": 488
+ },
+ "banco_f": {
+  "available": true,
+  "PASA": 9,
+  "LIMITACION": 3,
+  "PARCIAL": 1,
+  "NO-EJECUTABLE": 1,
+  "total_cases": 14
+ },
+ "target_90_95": {
+  "benchmarks_at_or_above_90_top3": [
+   "campo_ext2",
+   "ext3",
+   "web_ext4",
+   "museo_ext5"
+  ],
+  "benchmarks_below_90_top3": [
+   "guia"
+  ],
+  "pooled_agent_top3": 87.6,
+  "pooled_field_like_top3": 92.1,
+  "independent_user_confirmation_set": false,
+  "can_claim_90_95_user_confirmed": false,
+  "summary": "Candidate ceiling reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5 (top-3 91.6-92.7); guia below 90; pooled top-3 87.6 (field-like pooled 92.1). No independent labelled confirmation set exists; confirmation evidence in corpus is sparse (host plant 0.3%, regional rows 18.2%, regional characters 8.2% of true classes). 90-95% full-flow cannot be claimed as user-confirmed accuracy."
+ }
+}

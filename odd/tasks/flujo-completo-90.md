@@ -136,11 +136,15 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   conflicting groups (1,494 rows). Cleanup NOT applied: conflicting exact images come from
   contradictory source labels (GBIF/iNat duplicated records or unmapped guide genera), and
   S6 corpus cannot decide truth. Revisit only with an authoritative source.
-- [ ] **T4 — Combined full-flow confirmation measurement + closeout** — route: inline
-  measurement/verification + docs. Measure photo candidates x descriptor/key confirmation on
-  cases with independent user evidence; report full-flow results per domain vs 90-95% target;
-  update `modelos/metrica.json`, README evidence, notes; run 13/13 + 9/9 + banco F honest;
-  work-unit commits, RDD assessment per commit.
+- [ ] **T4 — Combined full-flow confirmation measurement + closeout** — route: delegated
+  evidence map + inline measurement script (new file) + docs. Baseline on v16 measured with
+  `scripts/eval_flujo_confirmacion.py`: LOO candidate ceiling (ideal confirmation) top-3 =
+  75.9 (guia), 91.6/91.7/92.7/92.5 (campo/ext3/web/museo), pooled 87.6, field-like pooled
+  92.1; no independent user-confirmation set exists, confirmation evidence sparse (host
+  plant 0.3%, regional rows 18.2%, characters 8.2% of 2,285 true classes); banco F 9/13
+  executable; historical JSONL re-scored 62.9/71.3 (sin Commons 72.6/81.9). Conclusion:
+  90-95% NOT claimable as user-confirmed accuracy. `metrica.json` + README + `odd/notas-foto.md`
+  updated. Final re-measure + closeout pending ronda 13 (T2).
 
 ## Progress log
 
@@ -186,3 +190,8 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   has 9,620 old-query rows but images are absent; host-plant evidence covers 7/2,285 true
   classes, regional rows 415/2,285 (18.2%), regional characters 187/2,285 (8.2%). 90-95%
   cannot be claimed as user-confirmed accuracy; report candidate ceiling and evidence gap.
+- L9 (T4 baseline + docs): `scripts/eval_flujo_confirmacion.py` ran; `modelos/eval_flujo_completo.json`
+  refreshed with corrected protocol string; `modelos/eval_flujo_confirmacion.json/.log`
+  written; README updated to v16 (42,280 refs, 3,366 canonical species, candidate table,
+  honest full-flow section, 22 checks); `modelos/metrica.json` production v16 + `flujo_completo`
+  block; `odd/notas-foto.md` section added.

@@ -1,0 +1,16 @@
+LOO agent candidates (top1/top3):
+  guia: n=11332 top1=55.4 top3=75.9 fam=95.5/99.5 gen=81.6/92.0
+  campo_ext2: n=8961 top1=77.9 top3=91.6 fam=97.3/99.7 gen=92.4/97.1
+  ext3: n=5773 top1=77.4 top3=91.7 fam=97.3/99.7 gen=92.5/97.6
+  web_ext4: n=5032 top1=76.6 top3=92.7 fam=97.9/99.8 gen=92.3/97.9
+  museo_ext5: n=9446 top1=77.5 top3=92.5 fam=98.1/99.8 gen=91.4/97.4
+pooled: {'n': 40544, 'agent_top1': 71.3, 'agent_top3': 87.6, 'candidate_ceiling_top3': 87.6} field-like: {'benchmarks': ['campo_ext2', 'ext3', 'web_ext4', 'museo_ext5'], 'n': 29212, 'agent_top1': 77.4, 'agent_top3': 92.1}
+historico jsonl:
+  commons: n=1408 stored=6.7/10.0 canon=6.7/10.0 uniq=1.92
+  consultas_inat: n=620 stored=55.8/69.2 canon=59.8/73.4 uniq=1.75
+  gbif: n=7591 stored=73.6/82.5 canon=73.6/82.5 uniq=1.66
+  all: n=9619 stored=62.7/71.1 canon=62.9/71.3 uniq=1.71
+  sin_commons: n=8211 stored=72.3/81.5 canon=72.6/81.9 uniq=1.67
+confirmacion: {'unique_true_classes': 2285, 'with_host_plant_record': 7, 'with_host_plant_pct': 0.3, 'with_regional_row': 415, 'with_regional_row_pct': 18.2, 'with_regional_characters': 187, 'with_regional_characters_pct': 8.2, 'host_plant_species_in_corpus': 8, 'regional_taxa_in_corpus': 488}
+banco F: {'available': True, 'PASA': 9, 'LIMITACION': 3, 'PARCIAL': 1, 'NO-EJECUTABLE': 1, 'total_cases': 14}
+target: Candidate ceiling reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5 (top-3 91.6-92.7); guia below 90; pooled top-3 87.6 (field-like pooled 92.1). No independent labelled confirmation set exists; confirmation evidence in corpus is sparse (host plant 0.3%, regional rows 18.2%, regional characters 8.2% of true classes). 90-95% full-flow cannot be claimed as user-confirmed accuracy.

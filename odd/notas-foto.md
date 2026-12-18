@@ -617,3 +617,46 @@ en la primera version), LoRA sobre BioCLIP2 (perdida estancada en nivel aleatori
 epoca con 3 hilos; el margen ArcFace divergia por la geometria comprimida del espacio:
 perdida 10,9 vs 8,3 aleatorio). Bugs propios cazados y corregidos: alineacion y_train vs perm
 (entrenaba la cabeza con etiquetas desplazadas), referencia con indices de dos matrices.
+
+## T3a/T3b/T4 (corte 2026-12-18, antes de fusionar ronda 13)
+
+**Candidatos de foto en produccion.** `responder_foto` recupera k=20 vecinos crudos,
+canonicaliza con `_nombre_checklist` + binomio de especie (un trinomio de subespecie y su
+especie son un solo candidato) y muestra hasta 3 especies unicas; el gate lookalike ve todas
+las especies unicas recuperadas. `_nombre_checklist` memoizado (0,005 ms/llamada vs ~13 ms).
+Commits `5de1326`, `1572a60`, `eb57b52`; tests 13/13 + 9/9 + enfocados fotodedup, fototres,
+lookalikecola, fotosubespecie, fotosinonimos.
+
+| Benchmark (LOO v16) | crudo top1/3 | canon `_nombre_checklist` top1/3 | especie top1/3/5 |
+| --- | --- | --- | --- |
+| Guia fija (11.332) | 49,2 / 66,9 | 49,6 / 70,7 | 55,4 / 75,9 / 82,5 |
+| Campo ext2 (8.961) | 56,9 / 80,3 | 63,4 / 88,2 | 77,9 / 91,6 / 94,7 |
+| Ext3 (5.773) | 60,8 / 81,0 | 65,2 / 88,6 | 77,4 / 91,7 / 95,4 |
+| Web ext4 (5.032) | 70,0 / 86,4 | 71,3 / 91,2 | 76,6 / 92,7 / 95,9 |
+| Museo ext5 (9.446) | 74,0 / 87,7 | 74,8 / 91,4 | 77,5 / 92,5 / 95,9 |
+
+Las 4.093 etiquetas del indice colapsan a 3.366 especies canonicas. Cobertura de familia
+(top1/top3) 95,5/99,5 a 98,1/99,8; genero 81,6/92,0 a 92,5/97,6.
+
+**Higiene de duplicados exactos (md5, read-only, `scripts/auditar_duplicados.py`).** 2.019
+grupos duplicados / 4.219 filas: 1.317 grupos misma-especie (2.725 filas) y 702 grupos con
+conflicto de especie (1.494 filas). Los conflictos vienen de etiquetas fuente contradictorias
+(ej. `Abaeis albula` vs `Eurema albula`; `Anastrus neaeris narva` vs `Anastrus obscurus`,
+mismo `fuente_id`) y el corpus no permite decidir la verdad: NO se muto el indice.
+
+**Flujo completo (honesto).** No existe un conjunto independiente de confirmaciones
+etiquetadas de usuario. Con confirmacion ideal (elegir la verdad si esta en el top-3), el
+techo de candidatos es 91,6-92,7% en campo/ext3/web/museo; guia 75,9%; ponderado 40.544 =
+87,6% (ponderado sin guia 92,1%). Evidencia de confirmacion en el corpus sobre 2.285 clases
+verdaderas del banco historico: planta hospedera 0,3%, fila regional 18,2%, caracteres
+regionales 8,2%. Banco F 9/13 ejecutables (3 limitacion, 1 parcial, 1 no ejecutable). El
+banco historico de 9.620 filas re-puntuado con canon actual da 62,9/71,3% (sin Commons
+72,6/81,9%), con recuperacion vieja k=3 y sin imagenes locales. Conclusion: 90-95% no puede
+declararse como acierto confirmado por usuario; es techo de candidatos. Evidencia en
+`modelos/eval_flujo_confirmacion.json`.
+
+**Ronda 13 en curso.** `ingestar_vecinos.py` dejo 7.051 fotos / 1.307 clases en
+`externas_vecinos/`; la ingesta se detuvo en la clase 3.600/4.093. Se corrigio un bug:
+archivos <=10 KB quedaban en disco sin fila de manifiesto (2 archivos: `Charidia lucaria/v_5.jpg`,
+`Euselasia extensa/v_3.jpg`); se excluiran antes de fusionar. Embebido ONNX (3 hilos, nice)
+en curso ~0,9 img/s sobre 7.053 rutas (cache reanudable).

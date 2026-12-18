@@ -7,7 +7,7 @@
   "K": 256,
   "embedding_dim": 768
  },
- "protocol": "leave-one-out; self similarity=-10; canonical dedup via _nombre_checklist; agent_actual k=20 -> max 3; levels via checklist",
+ "protocol": "leave-one-out; self similarity=-10; _nombre_checklist then species binomial (first two tokens) dedup; agent_actual k=20 -> max 3; levels via checklist",
  "benchmarks": {
   "guia": {
    "n": 11332,
@@ -370,5 +370,5 @@
    }
   }
  },
- "elapsed_s": 45.3
+ "elapsed_s": 71.2
 }

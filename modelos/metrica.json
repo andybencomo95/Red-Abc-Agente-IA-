@@ -1,10 +1,11 @@
 {
  "produccion": {
-  "version": "v14",
+  "version": "v16",
   "modelo": "BioCLIP2 ViT-L/14 congelado (bioclip2.onnx)",
   "indice": {
    "referencias": 42280,
    "taxones": 4093,
+   "especies_canonicas": 3366,
    "composicion": "12.954 png guia + 936 ext_ + 8.961 ext2_ + 5.773 ext3_ + 5.032 ext4_ + 9.446 ext5_ (GBIF profundo, museos)"
   },
   "fecha_despliegue": "2026-12-18",
@@ -44,6 +45,27 @@
    "top1": 74.0,
    "top3": 87.7,
    "top5": 91.5
+  },
+  "flujo_completo": {
+   "fecha": "2026-12-18",
+   "protocolo": "foto: k=20 vecinos -> _nombre_checklist + binomio de especie -> max 3 candidatos unicos (leave-one-out); confirmacion ideal = elegir la especie correcta si esta entre los candidatos",
+   "candidatos_por_benchmark": {
+    "guia": {"n": 11332, "top1": 55.4, "top3": 75.9, "top5": 82.5, "familia_top1": 95.5, "familia_top3": 99.5, "genero_top1": 81.6, "genero_top3": 92.0},
+    "campo_ext2": {"n": 8961, "top1": 77.9, "top3": 91.6, "top5": 94.7, "familia_top1": 97.3, "familia_top3": 99.7, "genero_top1": 92.4, "genero_top3": 97.1},
+    "ext3": {"n": 5773, "top1": 77.4, "top3": 91.7, "top5": 95.4, "familia_top1": 97.3, "familia_top3": 99.7, "genero_top1": 92.5, "genero_top3": 97.6},
+    "web_ext4": {"n": 5032, "top1": 76.6, "top3": 92.7, "top5": 95.9, "familia_top1": 97.9, "familia_top3": 99.8, "genero_top1": 92.3, "genero_top3": 97.9},
+    "museo_ext5": {"n": 9446, "top1": 77.5, "top3": 92.5, "top5": 95.9, "familia_top1": 98.1, "familia_top3": 99.8, "genero_top1": 91.4, "genero_top3": 97.4}
+   },
+   "ponderado": {"n": 40544, "top1": 71.3, "top3": 87.6},
+   "ponderado_sin_guia": {"n": 29212, "top1": 77.4, "top3": 92.1},
+   "confirmacion_usuario": {
+    "medible": false,
+    "motivo": "no existe conjunto independiente de confirmaciones etiquetadas; evidencia en corpus escasa",
+    "cobertura_clases_verdaderas_banco_historico": {"clases": 2285, "con_planta_hospedera": 7, "con_fila_regional": 415, "con_caracteres_regionales": 187}
+   },
+   "banco_f": {"total": 14, "ejecutables": 13, "pasan": 9, "limitacion": 3, "parcial": 1, "no_ejecutable": 1},
+   "fuentes": ["modelos/eval_flujo_completo.json", "modelos/eval_flujo_confirmacion.json"],
+   "conclusion": "techo de candidatos 91,6-92,7% en campo/ext3/web/museo; guia 75,9%; ponderado 87,6%. No se declara 90-95% como acierto confirmado por usuario."
   }
  },
  "benchmarks_historicos": {

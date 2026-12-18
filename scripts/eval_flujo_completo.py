@@ -242,8 +242,9 @@ def main():
                   "canonical_species": len(can_id),
                   "collapsed_labels": len(raw_id) - len(can_id),
                   "K": K, "embedding_dim": int(matriz.shape[1])},
-        "protocol": ("leave-one-out; self similarity=-10; canonical dedup via "
-                     "_nombre_checklist; agent_actual k=20 -> max 3; levels via checklist"),
+        "protocol": ("leave-one-out; self similarity=-10; _nombre_checklist then species "
+                     "binomial (first two tokens) dedup; agent_actual k=20 -> max 3; "
+                     "levels via checklist"),
         "benchmarks": {},
     }
     for nombre, consultas in benchmarks(orden, etiquetas).items():
