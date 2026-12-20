@@ -130,10 +130,11 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   fixed: `ecdeff9` manifest-only routes + zero-row resume + drop vectors; `2363608` restore
   ext5_ branch (its 9,446 rows had fallen into sequential bio). Integrity: ext6 rows match
   cache (0 mismatch); 42,280 non-ext6 rows byte-identical to backup v16. Benchmarks
-  v16→v17 (canon top1/3): guia 55.4/75.9→55.5/76.2; campo 77.9/91.6→78.1/91.9; ext3
-  77.4/91.7→77.8/91.6; web 76.6/92.7→76.4/92.9; museo 77.5/92.5→77.1/92.5; vecinos new
+  v16→v17 (canon top1/3): guia 55.4/75.9→55.5/76.2; campo 77.9/91.7→78.1/91.9; ext3
+  77.4/91.7→77.8/91.6; web 76.6/92.8→76.4/92.9; museo 77.5/92.5→77.1/92.5; vecinos new
   72.6/89.4; same-5 pooled 71.3/87.6→71.3/87.7; 6-benchmark pooled 71.5/87.9. Deployed v17
-  (backup v16 kept); declared raw top-1 60.2% unchanged (48,904 LOO). Tests 13/13 + 9/9;
+  (backup v16 kept); declared raw top-1 60.2% unchanged (48,904 LOO; 60.1-60.2% tie-sensitive
+  float32/float64, 1,893 rows with <1e-7 ties). Tests 13/13 + 9/9;
   banco F re-run real against server: 9/13.
 - [x] **T3a — Candidate retrieval k=20 -> up to 3 unique canonical species** — route: inline
   (one production file + tests). Applied in `agente/nucleo.py` (`K_RECUPERACION_FOTO=20`,

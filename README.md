@@ -27,22 +27,23 @@ familia/género de esos candidatos:
 | GBIF3 ext5 | 9.446 | 77,1% | 92,5% | 95,8% | 97,9 / 99,8 | 91,2 / 97,4 |
 | Vecinos ext6 | 6.624 | 72,6% | 89,4% | 94,1% | 97,1 / 99,7 | 90,5 / 97,4 |
 
-Tasa declarada al usuario: **60,2%** top-1 crudo LOO del índice completo ("6 de cada 10").
+Tasa declarada al usuario: **60,2%** top-1 crudo LOO del índice completo ("6 de cada 10";
+60,1-60,2% según desempate float32/float64 en 1.893 filas casi empatadas).
 Etiqueta cruda top-1/3 en los mismos benchmarks: guía 49,3/67,2 · campo 57,0/80,6 · ext3
 61,0/81,1 · ext4 69,4/86,2 · ext5 73,5/87,7 · vecinos 60,2/79,6.
 
 ### Flujo completo (candidatos + confirmación)
 
 El 90-95% que interesa es el flujo completo, no top-1 especie. **Techo medido de candidatos**:
-si la especie correcta está entre los 3 candidatos y una confirmación ideal la elige, acierta
-91,6-92,9% en campo/ext3/ext4/ext5; vecinos ext6 queda en 89,4%; guía fija en 76,2%;
-ponderado total 87,9% (47.168 consultas) y ponderado sin guía 91,6% (35.836). **No existe
-todavía un conjunto independiente de confirmaciones etiquetadas**, y la evidencia de
-confirmación en el corpus es escasa (planta hospedera 0,3% de las clases verdaderas del
-banco histórico; fila regional 18,2%; caracteres regionales 8,2%). Por eso **no se declara
-90-95% como acierto confirmado por usuario**: es techo de candidatos con confirmación ideal,
-no una tasa de confirmación medida. Detalle reproducible en
-`modelos/eval_flujo_confirmacion.json`.
+si la especie correcta está entre los 3 candidatos que devuelve producción y una confirmación
+ideal la elige, acierta 91,5-92,9% en campo/ext3/ext4/ext5 (top-3 canónico 91,6-92,9%);
+vecinos ext6 queda en 89,4%; guía fija en 76,2%; ponderado total 87,9% (47.168 consultas) y
+ponderado sin guía 91,6% (35.836). **No existe todavía un conjunto independiente de
+confirmaciones etiquetadas**, y la evidencia de confirmación en el corpus es escasa (planta
+hospedera 0,3% de las clases verdaderas del banco histórico; fila regional 18,2%; caracteres
+regionales 8,2%). Por eso **no se declara 90-95% como acierto confirmado por usuario**: es
+techo de candidatos con confirmación ideal, no una tasa de confirmación medida. Detalle
+reproducible en `modelos/eval_flujo_confirmacion.json`.
 
 | Métrica | Benchmark | Consultas | Protocolo | Resultado | Fecha |
 | --- | --- | --- | --- | --- | --- |

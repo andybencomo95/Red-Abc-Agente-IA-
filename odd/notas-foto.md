@@ -631,9 +631,9 @@ lookalikecola, fotosubespecie, fotosinonimos.
 | Benchmark (LOO v16) | crudo top1/3 | canon `_nombre_checklist` top1/3 | especie top1/3/5 |
 | --- | --- | --- | --- |
 | Guia fija (11.332) | 49,2 / 66,9 | 49,6 / 70,7 | 55,4 / 75,9 / 82,5 |
-| Campo ext2 (8.961) | 56,9 / 80,3 | 63,4 / 88,2 | 77,9 / 91,6 / 94,7 |
+| Campo ext2 (8.961) | 56,9 / 80,3 | 63,4 / 88,2 | 77,9 / 91,7 / 94,7 |
 | Ext3 (5.773) | 60,8 / 81,0 | 65,2 / 88,6 | 77,4 / 91,7 / 95,4 |
-| Web ext4 (5.032) | 70,0 / 86,4 | 71,3 / 91,2 | 76,6 / 92,7 / 95,9 |
+| Web ext4 (5.032) | 70,0 / 86,4 | 71,3 / 91,2 | 76,6 / 92,8 / 95,9 |
 | Museo ext5 (9.446) | 74,0 / 87,7 | 74,8 / 91,4 | 77,5 / 92,5 / 95,9 |
 
 Las 4.093 etiquetas del indice colapsan a 3.366 especies canonicas. Cobertura de familia
@@ -683,9 +683,9 @@ normas 1, sin NaN ni ceros.
 | Benchmark (LOO, canon top1/3/5) | v16 (42.280) | v17 (48.904) |
 | --- | --- | --- |
 | Guia fija (11.332) | 55,4 / 75,9 / 82,5 | 55,5 / 76,2 / 82,7 |
-| Campo ext2 (8.961) | 77,9 / 91,6 / 94,7 | 78,1 / 91,9 / 94,9 |
+| Campo ext2 (8.961) | 77,9 / 91,7 / 94,7 | 78,1 / 91,9 / 94,9 |
 | Ext3 (5.773) | 77,4 / 91,7 / 95,4 | 77,8 / 91,6 / 95,3 |
-| Web ext4 (5.032) | 76,6 / 92,7 / 95,9 | 76,4 / 92,9 / 95,9 |
+| Web ext4 (5.032) | 76,6 / 92,8 / 95,9 | 76,4 / 92,9 / 95,9 |
 | Museo ext5 (9.446) | 77,5 / 92,5 / 95,9 | 77,1 / 92,5 / 95,8 |
 | Vecinos ext6 (6.624) | — | 72,6 / 89,4 / 94,1 |
 | Ponderado mismos 5 (40.544) | 71,3 / 87,6 / 91,8 | 71,3 / 87,7 / 91,9 |
@@ -696,8 +696,11 @@ Hay caidas pequenas por benchmark en top-1 (museo -0,4, web -0,2; ext3 top-3 -0,
 agregado de los 5 benchmarks previos no retrocede (+0,1 top-3) y se anade un dominio nuevo
 de 6.624 fotos de campo de paises vecinos con 72,6/89,4. Decision: **desplegado v17** (backup
 v16 conservado en `modelos/backup_v16/`). Tasa declarada global LOO crudo: **60,2%**
-(29.450/48.904, igual que v16; top-5 84,3%, mediana sim correcta 0,953). Flujo completo
-honesto: techo top-3 canon 91,6-92,9% en campo/ext3/web/museo, 89,4% vecinos, 76,2% guia,
-87,9% total; sigue sin existir conjunto independiente de confirmaciones etiquetadas, asi que
-90-95% no se declara como acierto confirmado. Banco F re-ejecutado real contra el servidor:
-9/13 ejecutables (3 limitacion, 1 parcial, 1 no ejecutable). Tests: 13/13 nucleo + 9/9 clave.
+(29.450/48.904, igual que v16; top-5 84,3%, mediana sim correcta 0,953). Nota de precision:
+en float64 con `argmax` da 60,22% (29.450); con float32/`argpartition` hay 1.893 filas con
+empate <1e-7 y da 60,1-60,2%, asi que la cifra honesta es 60,1-60,2% tie-sensitive.
+Flujo completo honesto: techo top-3 canon 91,6-92,9% (agent_actual con max 3: 91,5-92,9%)
+en campo/ext3/web/museo, 89,4% vecinos, 76,2% guia, 87,9% total; sigue sin existir conjunto
+independiente de confirmaciones etiquetadas, asi que 90-95% no se declara como acierto
+confirmado. Banco F re-ejecutado real contra el servidor: 9/13 ejecutables (3 limitacion,
+1 parcial, 1 no ejecutable). Tests: 13/13 nucleo + 9/9 clave.

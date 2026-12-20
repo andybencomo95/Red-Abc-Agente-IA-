@@ -12,7 +12,8 @@
   "tasa_declarada": {
    "tasa_top1": 0.602,
    "texto": "6 de cada 10",
-   "protocolo": "leave-one-out sobre el indice (48.904)"
+   "protocolo": "leave-one-out sobre el indice (48.904)",
+   "nota_precision": "60,22% en float64+argmax (29.450/48.904); 1.893 filas con empate <1e-7 dan 60,1-60,2% segun precision/desempate float32"
   },
   "umbral_actual": 0.6,
   "similitud_correcta_mediana": 0.953,
@@ -79,7 +80,7 @@
    },
    "banco_f": {"total": 14, "ejecutables": 13, "pasan": 9, "limitacion": 3, "parcial": 1, "no_ejecutable": 1},
    "fuentes": ["modelos/eval_flujo_completo.json", "modelos/eval_flujo_confirmacion.json"],
-   "conclusion": "techo de candidatos 91,6-92,9% en campo/ext3/web/museo; guia 76,2%; vecinos 89,4%; ponderado 87,9% (sin guia 91,6%). No se declara 90-95% como acierto confirmado por usuario."
+   "conclusion": "techo de candidatos (agent_actual max 3) 91,5-92,9% en campo/ext3/web/museo (top-3 canonico 91,6-92,9%); guia 76,2%; vecinos 89,4%; ponderado 87,9% (sin guia 91,6%). No se declara 90-95% como acierto confirmado por usuario."
   }
  },
  "benchmarks_historicos": {
