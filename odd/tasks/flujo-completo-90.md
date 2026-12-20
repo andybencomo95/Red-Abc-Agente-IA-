@@ -195,3 +195,10 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   written; README updated to v16 (42,280 refs, 3,366 canonical species, candidate table,
   honest full-flow section, 22 checks); `modelos/metrica.json` production v16 + `flujo_completo`
   block; `odd/notas-foto.md` section added.
+- L10 (T2 resume after server restart): job was cancelled at 3.200/7.053 embedded (cache
+  had 7.053 rows, 3.200 nonzero). Resuming exposed two pipeline bugs: `cargar_g3` treated
+  zero cache rows as valid (would have fused zero vectors) and route scan globbed the 2
+  unlisted tiny files. Fixed: routes come only from `manifiesto_vecinos.csv` (7.051, asserts
+  file exists, no duplicates), zero/non-finite cache rows count as pending, and any route
+  still without vector after embedding is excluded. Restarted job: 3.851 pending at ~0,8
+  img/s (~80 min).
