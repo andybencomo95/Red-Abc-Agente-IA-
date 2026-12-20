@@ -231,3 +231,10 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   v16 retained). Global raw LOO top1 60.2% (29,450/48,904), top5 84.3%, median correct sim
   0.953. metrica.json v17 (also corrected v16 composition 12,954→12,132 png), README,
   notas and this doc updated; tests 13/13 + 9/9; banco F re-run real against server 9/13.
+- L12 (vecinos ingest resume decision, 2026-12-20): NOT resumed in this cycle. Evidence:
+  ingest stopped at class 3,600/4,093 with downloads flat at 7,051 since class 2,800
+  (`modelos/vecinos13.log`: 2800..3600 all "7051"); 1,064 of 4,093 classes reach 6 valid
+  photos, 3,029 have <6. Caveat: `consultar()` swallows API errors and returns [], so the
+  flat tail could hide transient failures. If a ronda 14 revisits it, first distinguish
+  no-data from API errors, then re-embed new rows (cache resumes by route), re-filter and
+  re-fuse; current deployed v17 remains valid for the 7,051 manifest photos fused.
