@@ -595,8 +595,9 @@ la integridad S6, no la tasa).
 La cosecha de las rondas 9/11 solo veia las primeras 25 ocurrencias por especie. La paginacion
 profunda (10 paginas x 30) encontro material nuevo: 10.089 fotos en 1.850 clases, de las que
 9.446 pasaron el filtro de autoconsistencia + dedup (643 descartadas: gemelos iNat/GBIF o
-inconsistentes). Indice v16: 42.280 referencias / 4.093 taxones (12.954 png + 936 ext_ +
-8.961 ext2_ + 5.773 ext3_ + 5.032 ext4_ + 9.446 ext5_).
+inconsistentes). Indice v16: 42.280 referencias / 4.093 taxones (12.132 png + 936 ext_ +
+8.961 ext2_ + 5.773 ext3_ + 5.032 ext4_ + 9.446 ext5_). (Correccion 2026-12-20: el conteo
+de png guia anotado entonces era 12.954; el real es 12.132, que suma 42.280.)
 
 | Benchmark | v15 (32.834) | v16 (42.280) |
 | --- | --- | --- |
@@ -660,3 +661,43 @@ declararse como acierto confirmado por usuario; es techo de candidatos. Evidenci
 archivos <=10 KB quedaban en disco sin fila de manifiesto (2 archivos: `Charidia lucaria/v_5.jpg`,
 `Euselasia extensa/v_3.jpg`); se excluiran antes de fusionar. Embebido ONNX (3 hilos, nice)
 en curso ~0,9 img/s sobre 7.053 rutas (cache reanudable).
+
+## Ronda 13: vecinos de paises vecinos (iNat) — v17 DESPLEGADO (2026-12-20)
+
+Ingesta detenida en la clase 3.600/4.093 con 7.051 fotos de manifiesto (las 2 files <=10 KB
+quedaron excluidas tras el fix de `ingestar_vecinos.py`, commit `6911eb1`). El embebido ONNX
+se reanudo tras el reinicio del servidor y completo **7.051/7.051** (3.851 nuevos, 3.235 s a
+~1,2 img/s con 3 hilos y nice); cache `modelos/tiles_embeds_vecraw.npy` + `vec_rutas.json`.
+Filtro: **6.624 guardadas / 427 descartadas** (dedup >0,9995 + autoconsistencia).
+
+Dos bugs del pipeline corregidos en el camino: (1) `ecdeff9` — rutas solo desde
+`manifiesto_vecinos.csv` (7.051, asserts de existencia/unicidad), filas en ceros o no finitas
+de la cache cuentan como pendientes y toda ruta sin vector se excluye antes de fusionar;
+(2) `2363608` — al anadir `ext6_` se perdio la rama `ext5_` y sus 9.446 filas cayeron al
+consumo secuencial de `bio` (22.125 filas), agotandolo; se restauro `ext5_` desde la cache g3
+(`tiles_embeds_g3raw.npy` + `g3_rutas.json`). Verificacion de integridad: **48.904 refs /
+4.093 taxones / 3.366 especies canonicas**; las 6.624 filas `ext6_` coinciden con la cache
+vecinos (0 mismatch); las 42.280 filas no-`ext6_` son identicas byte a byte al backup v16;
+normas 1, sin NaN ni ceros.
+
+| Benchmark (LOO, canon top1/3/5) | v16 (42.280) | v17 (48.904) |
+| --- | --- | --- |
+| Guia fija (11.332) | 55,4 / 75,9 / 82,5 | 55,5 / 76,2 / 82,7 |
+| Campo ext2 (8.961) | 77,9 / 91,6 / 94,7 | 78,1 / 91,9 / 94,9 |
+| Ext3 (5.773) | 77,4 / 91,7 / 95,4 | 77,8 / 91,6 / 95,3 |
+| Web ext4 (5.032) | 76,6 / 92,7 / 95,9 | 76,4 / 92,9 / 95,9 |
+| Museo ext5 (9.446) | 77,5 / 92,5 / 95,9 | 77,1 / 92,5 / 95,8 |
+| Vecinos ext6 (6.624) | — | 72,6 / 89,4 / 94,1 |
+| Ponderado mismos 5 (40.544) | 71,3 / 87,6 / 91,8 | 71,3 / 87,7 / 91,9 |
+| Ponderado 6 benchmarks (47.168) | — | 71,5 / 87,9 / 92,2 |
+| Ponderado sin guia (35.836) | — | 76,5 / 91,6 |
+
+Hay caidas pequenas por benchmark en top-1 (museo -0,4, web -0,2; ext3 top-3 -0,1), pero el
+agregado de los 5 benchmarks previos no retrocede (+0,1 top-3) y se anade un dominio nuevo
+de 6.624 fotos de campo de paises vecinos con 72,6/89,4. Decision: **desplegado v17** (backup
+v16 conservado en `modelos/backup_v16/`). Tasa declarada global LOO crudo: **60,2%**
+(29.450/48.904, igual que v16; top-5 84,3%, mediana sim correcta 0,953). Flujo completo
+honesto: techo top-3 canon 91,6-92,9% en campo/ext3/web/museo, 89,4% vecinos, 76,2% guia,
+87,9% total; sigue sin existir conjunto independiente de confirmaciones etiquetadas, asi que
+90-95% no se declara como acierto confirmado. Banco F re-ejecutado real contra el servidor:
+9/13 ejecutables (3 limitacion, 1 parcial, 1 no ejecutable). Tests: 13/13 nucleo + 9/9 clave.

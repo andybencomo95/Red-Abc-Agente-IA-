@@ -9,7 +9,8 @@ confirmation) toward 90-95% using only this CPU-only PC (i5-1135G7, 15 GiB RAM, 
 - The user selected "flujo completo (candidatos + confirmacion)" as the target definition.
 - Production v16 (deployed 2026-12-18): BioCLIP2 frozen ONNX + k-NN 42,280 refs / 4,093
   label taxa; declared top-1 60.2%. README states the reachable 90-95% is the full flow,
-  not top-1 species.
+  not top-1 species. **Update 2026-12-20: production v17 deployed with ronda 13 (48,904
+  refs / 4,093 taxa; +6,624 neighbor-country refs; declared top-1 60.2%).**
 - Prior levers are closed by measurement (centroid, RRF r2+BioCLIP2, TTA, DINOv2, geo-prior,
   ArcFace +0.8, LoRA, ViT-L fine-tune freezes the PC). Remaining work is data diversity,
   candidate-retrieval correctness, label hygiene, and measuring the combined flow.
@@ -117,26 +118,36 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   (k=3,5,10,20,50,200) for guia/campo/ext3/web/museo; by level (family/genus/species).
   Save `modelos/eval_flujo_completo.json` + log. Checks: alignment asserts; baseline numbers
   match those recorded above.
-- [ ] **T2 — Complete ronda 13 (neighbor-country field refs)** — route: inline edit (1-3
+- [x] **T2 — Complete ronda 13 (neighbor-country field refs)** — route: inline edit (1-3
   lines) + background ingest/embed jobs with <=3 threads. Fix `VEC` bug in
   `scripts/ronda13_pipeline.py`; resume `ingestar_vecinos.py`; embed all vecinos photos with
   BioCLIP2 ONNX into `tiles_embeds_vecraw.npy` + `vec_rutas.json`; run autoconsistency
   filter + dedup + ext6 fusion; measure with T1; deploy only if honest non-regression and
   improved candidate coverage, else restore v16. Checks: cache/routes/order asserts, benchmark
   before/after, production tests + banco F.
+  Result (2026-12-20): 7,051/7,051 embedded (cache + vec_rutas), filter 6,624 saved / 427
+  discarded, fuse 6,624 ext6 → 48,904 refs / 4,093 taxa / 3,366 canonical species. Bugs
+  fixed: `ecdeff9` manifest-only routes + zero-row resume + drop vectors; `2363608` restore
+  ext5_ branch (its 9,446 rows had fallen into sequential bio). Integrity: ext6 rows match
+  cache (0 mismatch); 42,280 non-ext6 rows byte-identical to backup v16. Benchmarks
+  v16→v17 (canon top1/3): guia 55.4/75.9→55.5/76.2; campo 77.9/91.6→78.1/91.9; ext3
+  77.4/91.7→77.8/91.6; web 76.6/92.7→76.4/92.9; museo 77.5/92.5→77.1/92.5; vecinos new
+  72.6/89.4; same-5 pooled 71.3/87.6→71.3/87.7; 6-benchmark pooled 71.5/87.9. Deployed v17
+  (backup v16 kept); declared raw top-1 60.2% unchanged (48,904 LOO). Tests 13/13 + 9/9;
+  banco F re-run real against server: 9/13.
 - [x] **T3a — Candidate retrieval k=20 -> up to 3 unique canonical species** — route: inline
   (one production file + tests). Applied in `agente/nucleo.py` (`K_RECUPERACION_FOTO=20`,
   `MAX_CANDIDATOS_FOTO=3`) and covered by `test_foto_dedup` + `test_foto_tres_candidatos`.
   Observed after production tests 13/13 and clave 9/9 green. Full-flow re-measure pending
   T2/T3b.
-- [ ] **T3b — Index label hygiene (cross-class duplicates + synonym canonicalization)** —
+- [x] **T3b — Index label hygiene (cross-class duplicates + synonym canonicalization)** —
   route: delegated audit evidence (new script + measurement; no index mutation). Species
   canonicalization (trinomial -> binomial) done in `eb57b52`; exact-duplicate audit
   (`scripts/auditar_duplicados.py`) => 1,317 same-species groups (2,725 rows) + 702
   conflicting groups (1,494 rows). Cleanup NOT applied: conflicting exact images come from
   contradictory source labels (GBIF/iNat duplicated records or unmapped guide genera), and
   S6 corpus cannot decide truth. Revisit only with an authoritative source.
-- [ ] **T4 — Combined full-flow confirmation measurement + closeout** — route: delegated
+- [x] **T4 — Combined full-flow confirmation measurement + closeout** — route: delegated
   evidence map + inline measurement script (new file) + docs. Baseline on v16 measured with
   `scripts/eval_flujo_confirmacion.py`: LOO candidate ceiling (ideal confirmation) top-3 =
   75.9 (guia), 91.6/91.7/92.7/92.5 (campo/ext3/web/museo), pooled 87.6, field-like pooled
@@ -144,7 +155,11 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   plant 0.3%, regional rows 18.2%, characters 8.2% of 2,285 true classes); banco F 9/13
   executable; historical JSONL re-scored 62.9/71.3 (sin Commons 72.6/81.9). Conclusion:
   90-95% NOT claimable as user-confirmed accuracy. `metrica.json` + README + `odd/notas-foto.md`
-  updated. Final re-measure + closeout pending ronda 13 (T2).
+  updated. Final re-measure + closeout after ronda 13 (2026-12-20, v17): top-3 ceiling
+  76.2 guia, 91.9/91.6/92.9/92.5 campo/ext3/web/museo, 89.4 vecinos; pooled 87.9 (47,168),
+  field-like 91.6 (35,836); confirmation set still absent, evidence coverage unchanged;
+  banco F re-run real 9/13; declared top-1 60.2%. 90-95% remains a candidate ceiling, not
+  user-confirmed accuracy. `metrica.json`, README, notas and this doc closed.
 
 ## Progress log
 
@@ -202,3 +217,17 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   file exists, no duplicates), zero/non-finite cache rows count as pending, and any route
   still without vector after embedding is excluded. Restarted job: 3.851 pending at ~0,8
   img/s (~80 min).
+- L11 (T2 complete, v17 deployed + T4 closeout 2026-12-20): embedding completed
+  7,051/7,051 (3,851 new, 3,235 s at ~1.2 img/s); filter 6,624 saved / 427 discarded. First
+  fusion crashed: the `ext5_` branch had been renamed to `ext6_`, so its 9,446 rows fell
+  into sequential `bio` consumption and exhausted the 22,125-row array (IndexError). Fixed
+  in `2363608` (ext5_ from g3 cache, ext6_ from vecinos cache) and rebuilt: 48,904 refs /
+  4,093 labels / 3,366 canonical species; 6,624 ext6 rows match cache; the 42,280 non-ext6
+  rows are byte-identical to backup v16. Evaluators (canon top1/3/5): guia 55.5/76.2/82.7,
+  campo 78.1/91.9/94.9, ext3 77.8/91.6/95.3, web 76.4/92.9/95.9, museo 77.1/92.5/95.8,
+  vecinos 72.6/89.4/94.1; same-5 pooled 71.3/87.7/91.9 (top3 +0.1); 6-benchmark pooled
+  71.5/87.9/92.2; field-like 76.5/91.6. Small per-benchmark top1 dips (museo -0.4, web
+  -0.2) disclosed; aggregate non-regressive and new domain covered → deployed v17 (backup
+  v16 retained). Global raw LOO top1 60.2% (29,450/48,904), top5 84.3%, median correct sim
+  0.953. metrica.json v17 (also corrected v16 composition 12,954→12,132 png), README,
+  notas and this doc updated; tests 13/13 + 9/9; banco F re-run real against server 9/13.
