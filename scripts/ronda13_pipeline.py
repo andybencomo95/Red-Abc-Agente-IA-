@@ -196,10 +196,16 @@ def main():
         for r in csv.DictReader(f):
             if r["fuente"] == "gbif":
                 pos4[(r["clase"].replace(" ", "_"), f"ext4_{r['archivo']}")] = len(pos4)
-    pos5 = {}
+    # ext5_ viene de la ronda 12 (cache g3); ext6_ de esta ronda (cache vecinos).
+    # Sin la rama ext5_ sus 9.446 filas caen al consumo secuencial de bio y lo agotan.
+    g3 = np.load(RAIZ / "modelos" / "tiles_embeds_g3raw.npy")
+    rutas_g3 = json.loads((RAIZ / "modelos" / "g3_rutas.json").read_text(encoding="utf-8"))
+    pos5 = {(r.split("/")[0].replace(" ", "_"), f"ext5_{Path(r).name}"): i
+            for i, r in enumerate(rutas_g3)}
+    pos6 = {}
     for i in aprobadas:
         r = rutas3[i]
-        pos5[(r.split("/")[0].replace(" ", "_"), f"ext6_{Path(r).name}")] = i
+        pos6[(r.split("/")[0].replace(" ", "_"), f"ext6_{Path(r).name}")] = i
     # las 9 copias del curador son PNG dentro de class folders: su vector sale de
     # curador_vecs.json, NO del consumo secuencial de bio (si no, desalinean).
     curador = json.loads((RAIZ / "modelos" / "curador_vecs.json").read_text(encoding="utf-8"))
@@ -218,9 +224,13 @@ def main():
         if clave_c in curador and not n.startswith("ext"):
             vecs.append(np.array(curador[clave_c], dtype=np.float32))
         elif n.startswith("ext6_"):
-            i = pos5.get(clave)
+            i = pos6.get(clave)
             assert i is not None, f"ext6 sin cache: {a}"
             vecs.append(M3[i])
+        elif n.startswith("ext5_"):
+            i = pos5.get(clave)
+            assert i is not None, f"ext5 sin cache: {a}"
+            vecs.append(g3[i])
         elif n.startswith("ext4_"):
             i = pos4.get(clave)
             assert i is not None, f"ext4 sin cache: {a}"
