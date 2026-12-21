@@ -1,11 +1,11 @@
-LOO agent candidates (top1/top3):
-  guia: n=11332 top1=56.6 top3=76.7 fam=95.8/99.6 gen=82.4/92.0
-  campo_ext2: n=8961 top1=78.2 top3=92.1 fam=97.6/99.7 gen=92.5/97.2
-  ext3: n=5773 top1=78.0 top3=92.0 fam=97.6/99.7 gen=93.1/97.6
-  web_ext4: n=5032 top1=77.6 top3=93.2 fam=97.9/99.8 gen=92.5/97.9
-  museo_ext5: n=9446 top1=77.9 top3=92.8 fam=98.2/99.7 gen=91.4/97.4
-  vecinos_ext6: n=6624 top1=72.8 top3=89.7 fam=97.5/99.7 gen=90.9/97.4
-pooled: {'n': 47168, 'agent_top1': 72.1, 'agent_top3': 88.3, 'candidate_ceiling_top3': 88.3} field-like: {'benchmarks': ['campo_ext2', 'ext3', 'web_ext4', 'museo_ext5', 'vecinos_ext6'], 'n': 35836, 'agent_top1': 77.0, 'agent_top3': 92.0}
+LOO agent candidates (top1/top3/top5):
+  guia: n=11332 top1=56.6 top3=76.7 top5=83.4 fam=95.8/99.6 gen=82.4/92.0
+  campo_ext2: n=8961 top1=78.2 top3=92.1 top5=94.9 fam=97.6/99.7 gen=92.5/97.2
+  ext3: n=5773 top1=78.0 top3=92.0 top5=95.8 fam=97.6/99.7 gen=93.1/97.6
+  web_ext4: n=5032 top1=77.6 top3=93.2 top5=96.0 fam=97.9/99.8 gen=92.5/97.9
+  museo_ext5: n=9446 top1=77.9 top3=92.8 top5=96.1 fam=98.2/99.7 gen=91.4/97.4
+  vecinos_ext6: n=6624 top1=72.8 top3=89.7 top5=94.3 fam=97.5/99.7 gen=90.9/97.4
+pooled: {'n': 47168, 'agent_top1': 72.1, 'agent_top3': 88.3, 'agent_top5': 92.5, 'candidate_ceiling_top3': 88.3, 'candidate_ceiling_top5': 92.5} field-like: {'benchmarks': ['campo_ext2', 'ext3', 'web_ext4', 'museo_ext5', 'vecinos_ext6'], 'n': 35836, 'agent_top1': 77.0, 'agent_top3': 92.0, 'agent_top5': 95.4}
 historico jsonl:
   commons: n=1408 stored=6.7/10.0 canon=6.7/10.0 uniq=1.92
   consultas_inat: n=620 stored=55.8/69.2 canon=59.8/73.4 uniq=1.75
@@ -14,4 +14,4 @@ historico jsonl:
   sin_commons: n=8211 stored=72.3/81.5 canon=72.6/81.9 uniq=1.67
 confirmacion: {'unique_true_classes': 2285, 'with_host_plant_record': 7, 'with_host_plant_pct': 0.3, 'with_regional_row': 415, 'with_regional_row_pct': 18.2, 'with_regional_characters': 187, 'with_regional_characters_pct': 8.2, 'host_plant_species_in_corpus': 8, 'regional_taxa_in_corpus': 488}
 banco F: {'available': True, 'PASA': 9, 'LIMITACION': 3, 'PARCIAL': 1, 'NO-EJECUTABLE': 1, 'total_cases': 14}
-target: Candidate ceiling reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5 (top-3 92.0-93.2); guia, vecinos_ext6 below 90; pooled top-3 88.3 (field-like pooled 92.0). No independent labelled confirmation set exists; confirmation evidence in corpus is sparse (host plant 0.3%, regional rows 18.2%, regional characters 8.2% of true classes). 90-95% full-flow cannot be claimed as user-confirmed accuracy.
+target: Candidate ceiling with production top-5: reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5, vecinos_ext6 (top-5 94.3-96.1); guia below 90; pooled top-5 92.5 (field-like pooled 95.4). With the old top-3 cap: reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5 (top-3 92.0-93.2); guia, vecinos_ext6 below 90; pooled top-3 88.3 (field-like pooled 92.0). No independent labelled confirmation set exists; confirmation evidence in corpus is sparse (host plant 0.3%, regional rows 18.2%, regional characters 8.2% of true classes). 90-95% full-flow cannot be claimed as user-confirmed accuracy.

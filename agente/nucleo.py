@@ -39,7 +39,7 @@ def _tasa_texto():
 
 
 K_RECUPERACION_FOTO = 50  # raw neighbours retrieved for the weighted species vote (T5)
-MAX_CANDIDATOS_FOTO = 3   # unique species offered to the user
+MAX_CANDIDATOS_FOTO = 5   # unique species offered to the user (T7: cap 3 -> 5)
 TEMPERATURA_VOTO_FOTO = 0.01  # soft-vote temperature: weight exp((s - s_top) / T)
 
 
@@ -228,8 +228,9 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
                     "tipo": "informativa"}
     # especies_por_voto already returns canonical unique species (no repeat subspecies
     # or two guide names mapping to the same checklist binomial), ordered by vote
-    # el gate lookalike ve todas las especies unicas votadas (k=50); el tope de 3
-    # se aplica solo al mostrar candidatos para no esconder evidencia de genero # T3a
+    # el gate lookalike ve todas las especies unicas votadas (k=50); el tope de
+    # MAX_CANDIDATOS_FOTO se aplica solo al mostrar candidatos para no esconder
+    # evidencia de genero # T3a
     # fallback a genero en grupos lookalike registrados (banco F-05): si entre los candidatos
     # hay 2+ especies del mismo grupo parecido y el corpus no separa, se responde al genero
     # con el caracter diagnostico citado (S6) en vez de ofrecer especies sin sustento
@@ -247,7 +248,10 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
         if len(registrados) < 2 and len(mismos) < 2:
             continue
         lista = mismos if len(mismos) >= 2 else miembros
-        top = lista[0]
+        # el caracter/fuente sale de una especie registrada del grupo: puede haber
+        # miembros del genero votados que no estan en el CSV lookalike
+        top = next((m for m in lista if " ".join(m.split()[:2]).lower() in grupos),
+                   miembros[0])
         _g, personaje, fuente = grupos[" ".join(top.split()[:2]).lower()]
         # el fallback a genero solo cuando el corpus NO registra un caracter separador
         # usable (personaje vacio o codigo de banco como "HN-PE"); si el caracter existe
@@ -264,8 +268,8 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
                     "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)",
                                 "fichas de RedABC"],
                     "tipo": "clave_candidatos"}
-    # tope de 3 especies unicas mostradas (el voto sobre k=50 ya dejo la lista canonica
-    # y unica; medido T5: voto ponderado T=0.01)
+    # tope de MAX_CANDIDATOS_FOTO especies unicas mostradas (el voto sobre k=50 ya dejo
+    # la lista canonica y unica; medido T5: voto ponderado T=0.01; T7: hasta 5)
     candidatos = ", ".join(nombres_foto[:MAX_CANDIDATOS_FOTO])
     return {"texto": CANDIDATOS_FOTO.format(candidatos=candidatos),
             "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)"],

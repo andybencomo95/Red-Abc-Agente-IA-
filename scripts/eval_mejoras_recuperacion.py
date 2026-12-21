@@ -25,8 +25,10 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "scripts"))
-from agente.nucleo import MAX_CANDIDATOS_FOTO, _nombre_checklist  # noqa: E402
+from agente.nucleo import _nombre_checklist  # noqa: E402
 from eval_flujo_completo import archivos_indice, benchmarks, pct  # noqa: E402
+
+CAP_BASELINE_V17 = 3  # pre-T5 production baseline showed at most 3 candidates
 
 EMBEDS = RAIZ / "modelos" / "tiles_embeds.npy"
 ETIQUETAS = RAIZ / "modelos" / "tiles_labels.json"
@@ -132,8 +134,8 @@ def evaluate_top(top_idx, ranges, q_tc_py, y_can_py):
                     visto2.add(c)
                     up.append(c)
             a1 += int(bool(up) and up[0] == tc)
-            a3 += int(tc in up[:MAX_CANDIDATOS_FOTO])
-            uniq += min(MAX_CANDIDATOS_FOTO, len(up))
+            a3 += int(tc in up[:CAP_BASELINE_V17])
+            uniq += min(CAP_BASELINE_V17, len(up))
         n = fin - ini
         out[name] = {"n": n, "top1": c1, "top3": c3, "top5": c5,
                      "actual_top1": a1, "actual_top3": a3, "uniq": uniq}

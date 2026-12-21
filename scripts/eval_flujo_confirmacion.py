@@ -121,6 +121,7 @@ def evaluar_loo():
             "n": v["n"],
             "agent_top1": a["top1"],
             "agent_top3": a["top3"],
+            "agent_top5": a.get("top5", a["top3"]),
             "avg_unique_candidates": a["avg_unique_candidates"],
             "familia_top1": v["niveles"]["familia_top1"],
             "familia_top3": v["niveles"]["familia_top3"],
@@ -134,7 +135,11 @@ def evaluar_loo():
                                 for v in ev["benchmarks"].values()) / tot, 1),
         "agent_top3": round(sum(v["n"] * v["agent_actual"]["top3"]
                                 for v in ev["benchmarks"].values()) / tot, 1),
+        "agent_top5": round(sum(v["n"] * v["agent_actual"].get("top5", v["agent_actual"]["top3"])
+                                for v in ev["benchmarks"].values()) / tot, 1),
         "candidate_ceiling_top3": round(sum(v["n"] * v["agent_actual"]["top3"]
+                                            for v in ev["benchmarks"].values()) / tot, 1),
+        "candidate_ceiling_top5": round(sum(v["n"] * v["agent_actual"].get("top5", v["agent_actual"]["top3"])
                                             for v in ev["benchmarks"].values()) / tot, 1),
     }
     campo = [b for b in ev["benchmarks"] if b != "guia"]
@@ -146,6 +151,9 @@ def evaluar_loo():
                                 for b in campo) / n2, 1),
         "agent_top3": round(sum(ev["benchmarks"][b]["n"] * ev["benchmarks"][b]["agent_actual"]["top3"]
                                 for b in campo) / n2, 1),
+        "agent_top5": round(sum(ev["benchmarks"][b]["n"] * ev["benchmarks"][b]["agent_actual"].get(
+            "top5", ev["benchmarks"][b]["agent_actual"]["top3"])
+            for b in campo) / n2, 1),
     }
     return out
 
@@ -168,8 +176,16 @@ def main():
     bench = loo["benchmarks"]
     arriba = [b for b, v in bench.items() if v["agent_top3"] >= 90.0]
     abajo = [b for b, v in bench.items() if v["agent_top3"] < 90.0]
+    arriba5 = [b for b, v in bench.items() if v["agent_top5"] >= 90.0]
+    abajo5 = [b for b, v in bench.items() if v["agent_top5"] < 90.0]
     resumen = (
-        f"Candidate ceiling reaches 90-95% in {', '.join(arriba) or 'none'} "
+        f"Candidate ceiling with production top-5: reaches 90-95% in "
+        f"{', '.join(arriba5) or 'none'} (top-5 "
+        f"{min((bench[b]['agent_top5'] for b in arriba5), default=0)}-"
+        f"{max((bench[b]['agent_top5'] for b in arriba5), default=0)}); "
+        f"{', '.join(abajo5) or 'none'} below 90; pooled top-5 {loo['pooled']['agent_top5']} "
+        f"(field-like pooled {loo['pooled_field_like']['agent_top5']}). "
+        f"With the old top-3 cap: reaches 90-95% in {', '.join(arriba) or 'none'} "
         f"(top-3 {min((bench[b]['agent_top3'] for b in arriba), default=0)}-"
         f"{max((bench[b]['agent_top3'] for b in arriba), default=0)}); "
         f"{', '.join(abajo) or 'none'} below 90; pooled top-3 {loo['pooled']['agent_top3']} "
@@ -199,15 +215,20 @@ def main():
             "benchmarks_below_90_top3": abajo,
             "pooled_agent_top3": loo["pooled"]["agent_top3"],
             "pooled_field_like_top3": loo["pooled_field_like"]["agent_top3"],
+            "benchmarks_at_or_above_90_top5": arriba5,
+            "benchmarks_below_90_top5": abajo5,
+            "pooled_agent_top5": loo["pooled"]["agent_top5"],
+            "pooled_field_like_top5": loo["pooled_field_like"]["agent_top5"],
             "independent_user_confirmation_set": False,
             "can_claim_90_95_user_confirmed": False,
             "summary": resumen,
         },
     }
     SALIDA.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("LOO agent candidates (top1/top3):")
+    print("LOO agent candidates (top1/top3/top5):")
     for b, v in bench.items():
         print(f"  {b}: n={v['n']} top1={v['agent_top1']} top3={v['agent_top3']} "
+              f"top5={v['agent_top5']} "
               f"fam={v['familia_top1']}/{v['familia_top3']} gen={v['genero_top1']}/{v['genero_top3']}")
     print("pooled:", loo["pooled"], "field-like:", loo["pooled_field_like"])
     print("historico jsonl:")

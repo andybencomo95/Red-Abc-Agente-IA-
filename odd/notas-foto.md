@@ -790,3 +790,40 @@ filas 7.052-9.559 del manifiesto + caches en `agente-datos` (no versionado), y
 `ronda13_pipeline.py` las re-fusionaria salvo que se recorte el manifiesto o se filtre.
 Conclusion honesta: anadir referencias a clases pobres no mueve el techo global; el cuello
 sigue en confirmacion/cobertura y 90-95% sigue sin ser acierto confirmado por usuario.
+
+## T7: hasta 5 candidatos mostrados — techo de flujo completo en 90-95% (2026-12-21)
+
+Motivo (evidencia T5): con `MAX_CANDIDATOS_FOTO=3` el techo de candidatos de produccion
+(voto ponderado, k=50, T=0,01) era 92,0-93,2% top-3 en campo/ext3/web/museo, 89,7% en
+vecinos, 76,7% en guia, 88,3% ponderado (47.168) y 92,0% sin guia; el ranking de voto ya
+tenia top-5 en 94,3-96,1% (campo/ext3/web/museo/vecinos), 83,4% guia, 92,5% ponderado y
+95,4% sin guia.
+
+Cambio: `MAX_CANDIDATOS_FOTO = 5` en `agente/nucleo.py`; el gate lookalike sigue viendo
+todas las especies unicas votadas y el tope solo recorta la lista mostrada. Evaluadores:
+`eval_flujo_completo.py` reporta `agent_actual.top1/top3/top5` con `max_candidatos=5` y
+`avg_unique_candidates` (~4,9-5,0); `eval_flujo_confirmacion.py` agrega techo top-5;
+`eval_mejoras_recuperacion.py` conserva explicito el cap 3 historico de su baseline; test
+`foto_tres_candidatos` actualizado a 5.
+
+Medicion fresca (v17, 48.904 refs, LOO): top-1/top-3 identicos a antes (cambio puramente
+aditivo): guia 56,6/76,7/83,4; campo 78,2/92,1/94,9; ext3 78,0/92,0/95,8; web
+77,6/93,2/96,0; museo 77,9/92,8/96,1; vecinos 72,8/89,7/94,3 (top-1/3/5). Ponderado 47.168:
+72,1/88,3/92,5; sin guia 35.836: 77,0/92,0/95,4. Con top-5 los 5 benchmarks de campo/GBIF/
+vecinos quedan en 94,3-96,1% (todos >=90); solo guia queda en 83,4%. Tasa declarada cruda
+sin cambios (60,2%). Tests: test_nucleo 13/13, test_clave 9/9, votofoto 6/6, focalizados de
+foto verdes. Banco F re-ejecutado real contra el servidor: 9/13 (sin cambios).
+
+Honestidad: sigue siendo techo de candidatos con confirmacion ideal, NO una tasa de
+confirmacion medida por usuario; no existe aun conjunto independiente etiquetado, y la
+evidencia de confirmacion en el corpus sigue siendo escasa (planta 0,3%, fila regional
+18,2%, caracteres regionales 8,2%). Mostrar 5 candidatos amplia el techo y baja la
+especificidad por candidato a cambio; por eso no se declara acierto confirmado del 90-95%.
+
+Bug encontrado al ejecutar el banco F real con T7 (pre-existente, expuesto por el voto
+k=50): el gate lookalike buscaba el caracter/fuente con `grupos[primer_miembro_del_genero]`;
+si el voto ponia primero un miembro del genero ausente del CSV (p. ej. `Caligo telamonius`
+en la foto de polilla), lanzaba `KeyError` -> HTTP 500 en `/api/foto`. Corregido para
+elegir el primer miembro registrado del grupo (fallback `miembros[0]`); test TDD nuevo
+`test_foto_lookalike_genero_no_registrado` (`lookalikegenero`) y banco F re-ejecutado:
+9/13 pasan, sin caida (F-10 ahora responde genero Caligo; F-11 candidatos Danaus).

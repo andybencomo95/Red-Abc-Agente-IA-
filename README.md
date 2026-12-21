@@ -16,10 +16,10 @@ canónicas** al deduplicar candidatos de foto. Fecha de despliegue: 2026-12-20.
 
 `responder_foto` recupera k=50 vecinos crudos, canonicaliza con `_nombre_checklist` +
 binomio de especie, suma votos ponderados `exp((s-s0)/0,01)` por especie (T5) y muestra
-hasta 3 especies únicas. Top-1/3 de producción por voto; top-5 es el ranking de voto de
-referencia (el agente muestra máximo 3) y la cobertura de familia/género de esos candidatos:
+hasta 5 especies únicas (T7). Top-1/3/5 de producción por voto; la cobertura de
+familia/género se mide sobre los 3 primeros candidatos:
 
-| Benchmark | n | top-1 | top-3 | top-5 voto (ref.) | familia top-1/3 | género top-1/3 |
+| Benchmark | n | top-1 | top-3 | top-5 | familia top-1/3 | género top-1/3 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Guía fija | 11.332 | 56,6% | 76,7% | 83,4% | 95,8 / 99,6 | 82,4 / 92,0 |
 | Campo ext2 | 8.961 | 78,2% | 92,1% | 94,9% | 97,6 / 99,7 | 92,5 / 97,2 |
@@ -36,10 +36,12 @@ Etiqueta cruda top-1/3 en los mismos benchmarks: guía 49,3/67,2 · campo 57,0/8
 ### Flujo completo (candidatos + confirmación)
 
 El 90-95% que interesa es el flujo completo, no top-1 especie. **Techo medido de candidatos**
-(voto T5): si la especie correcta está entre los 3 candidatos que devuelve producción y una
-confirmación ideal la elige, acierta 92,0-93,2% en campo/ext3/ext4/ext5; vecinos ext6 queda
-en 89,7%; guía fija en 76,7%; ponderado total 88,3% (47.168 consultas) y ponderado sin guía
-92,0% (35.836). **No existe todavía un conjunto independiente de
+(voto T5, producción muestra hasta 5 candidatos, T7): si la especie correcta está entre los
+5 candidatos que devuelve producción y una confirmación ideal la elige, acierta 94,3-96,1% en
+campo/ext3/ext4/ext5/vecinos; guía fija queda en 83,4%; ponderado total 92,5% (47.168
+consultas) y ponderado sin guía 95,4% (35.836). Con el tope anterior de 3 candidatos era
+92,0-93,2% en campo/ext3/ext4/ext5 (vecinos 89,7%, guía 76,7%, total 88,3% y sin guía
+92,0%); el cambio T7 es aditivo: top-1 y top-3 no cambiaron. **No existe todavía un conjunto independiente de
 confirmaciones etiquetadas**, y la evidencia de confirmación en el corpus es escasa (planta
 hospedera 0,3% de las clases verdaderas del banco histórico; fila regional 18,2%; caracteres
 regionales 8,2%). Por eso **no se declara 90-95% como acierto confirmado por usuario**: es
@@ -49,8 +51,8 @@ reproducible en `modelos/eval_flujo_confirmacion.json`.
 | Métrica | Benchmark | Consultas | Protocolo | Resultado | Fecha |
 | --- | --- | --- | --- | --- | --- |
 | Foto top-1 declarada ("6 de cada 10") | leave-one-out índice completo | 48.904 | etiqueta cruda | 60,2% | 2026-12-20 |
-| Foto top-1/3/5 candidatos producción | seis benchmarks LOO | 47.168 | k=50 → voto ponderado por especie → máx 3 | tabla superior; ponderado 72,1 / 88,3 / 92,5 | 2026-12-21 |
-| Flujo completo (techo de candidatos) | campo/ext3/ext4/ext5 | 29.212 | top-3 producción (voto T5) | 92,5%; guía 76,7%; vecinos 89,7%; total 88,3% | 2026-12-21 |
+| Foto top-1/3/5 candidatos producción | seis benchmarks LOO | 47.168 | k=50 → voto ponderado por especie → máx 5 | tabla superior; ponderado 72,1 / 88,3 / 92,5 | 2026-12-21 |
+| Flujo completo (techo de candidatos) | campo/ext3/ext4/ext5/vecinos | 35.836 | top-5 producción (voto T5, T7) | 94,3-96,1%; guía 83,4%; total 92,5% | 2026-12-21 |
 | Barrido T5 de retrieval (17 variantes + baseline raw) | seis benchmarks LOO | 47.168 | baseline v17 exacto + transforms | voto top-50 T=0,01: +0,3 pooled top-3, +0,4 same-5, +0,6 top-1, sin regresiones; centering/whitening/PCA/QE/DBA pierden | 2026-12-20 |
 | Flujo completo con confirmación de usuario | — | — | sin conjunto etiquetado | NO MEDIBLE aún | 2026-12-21 |
 | Banco histórico re-puntuado | 9.620 filas (imágenes ya no locales) | 9.619 | top-3 almacenado + canon actual | 62,9 / 71,3% (sin Commons 72,6 / 81,9%) | 2026-12-18 |
@@ -77,7 +79,7 @@ registros y especies nuevas siguen publicándose (p. ej. *Lymanopoda chysquyco*,
 base (2021); actualizarla a la lista 2022+ requiere decisión del cliente (S11) y re-mapeo del
 índice — documentado en `modelos/metrica.json → cifra_taxonomica`.
 
-Honestidad por diseño: el agente **nunca afirma especie por foto** — ofrece hasta 3
+Honestidad por diseño: el agente **nunca afirma especie por foto** — ofrece hasta 5
 candidatos, declara su tasa medida y pide confirmación (planta/región). Abstenerse es
 comportamiento correcto, no falla.
 

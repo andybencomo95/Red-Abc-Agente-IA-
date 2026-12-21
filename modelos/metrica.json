@@ -61,7 +61,7 @@
   },
   "flujo_completo": {
    "fecha": "2026-12-21",
-   "protocolo": "foto: k=50 vecinos -> _nombre_checklist + binomio de especie -> voto ponderado exp((s-s0)/0.01) por especie unica -> max 3 candidatos (leave-one-out); confirmacion ideal = elegir la especie correcta si esta entre los candidatos",
+   "protocolo": "foto: k=50 vecinos -> _nombre_checklist + binomio de especie -> voto ponderado exp((s-s0)/0.01) por especie unica -> max 5 candidatos mostrados (T7; leave-one-out); top-5 es la cobertura de produccion; top-1/3 se conservan para comparacion; confirmacion ideal = elegir la especie correcta si esta entre los candidatos",
    "candidatos_por_benchmark": {
     "guia": {
      "n": 11332,
@@ -168,7 +168,7 @@
     "modelos/eval_flujo_confirmacion.json",
     "modelos/eval_mejoras_recuperacion.json"
    ],
-   "conclusion": "techo de candidatos (agent_actual max 3, voto T5) 92,0-93,2% en campo/ext3/web/museo; guia 76,7%; vecinos 89,7%; ponderado 88,3% (sin guia 92,0%). No se declara 90-95% como acierto confirmado por usuario.",
+   "conclusion": "techo de candidatos (agent_actual max 5, voto T5/T7): top-5 94,3-96,1% en campo/ext3/web/museo/vecinos; guia 83,4%; ponderado 92,5% (sin guia 95,4%). Con el tope anterior de 3: 92,0-93,2% en campo/ext3/web/museo, vecinos 89,7%, guia 76,7%, ponderado 88,3% (sin guia 92,0%). No se declara 90-95% como acierto confirmado por usuario.",
    "t5_vs_v17": {
     "variante": "vote_m50_T0.01: voto ponderado exp((s-s0)/0.01) sobre top-50 vecinos por especie canonica",
     "fecha": "2026-12-21",
@@ -182,6 +182,27 @@
     "min_bench_top1_delta": 0.1,
     "regresiones": "ninguna: los 6 benchmarks suben top-1 y top-3",
     "evidencia": "modelos/eval_mejoras_recuperacion.json"
+   },
+   "max_candidatos": 5,
+   "t7_top5": {
+    "fecha": "2026-12-21",
+    "cambio": "MAX_CANDIDATOS_FOTO 3 -> 5 (aditivo: top-1 y top-3 sin cambios)",
+    "top5_por_benchmark": {
+     "guia": 83.4,
+     "campo_ext2": 94.9,
+     "ext3": 95.8,
+     "web_ext4": 96.0,
+     "museo_ext5": 96.1,
+     "vecinos_ext6": 94.3
+    },
+    "ponderado6_top5": 92.5,
+    "ponderado_sin_guia_top5": 95.4,
+    "avg_unique_candidates": "4,9-5,0 por benchmark",
+    "evidencia": [
+     "modelos/eval_flujo_completo.json",
+     "modelos/eval_flujo_confirmacion.json"
+    ],
+    "honestidad": "techo de candidatos con confirmacion ideal, no tasa de confirmacion de usuario; 90-95% sigue sin conjunto independiente etiquetado"
    }
   }
  },

@@ -1,16 +1,16 @@
 [PASA] F-01: candidatos=['morpho sulkowskyi']
-[PASA] F-02: candidatos=['morpho helenor', 'morpho achilles', 'morpho menelaus']
+[PASA] F-02: candidatos=['morpho helenor', 'morpho achilles', 'morpho menelaus', 'morpho deidamia', 'morpho cisseis']
 [PASA] F-04: candidatos=['caligo atreus']
 [PASA] F-05: candidatos=['caligo']
 [PASA] F-06: candidatos=['siproeta epaphus']
 [PASA] F-07: candidatos=['colobura dirce']
 [PASA] F-08: candidatos=['hamadryas amphinome']
-[LIMITACION] F-09: propone ['Enos thara', 'Memphis aureola'] con encuadre honesto de pista; gate desactivado por falta de margen
+[LIMITACION] F-09: propone ['Memphis aureola', 'Memphis catinka'] con encuadre honesto de pista; gate desactivado por falta de margen
 [PARCIAL] F-13: propuso ['Chorinea octauius', 'Anteros allectus'] con foto destruida (umbrales a revisar)
 [PASA] F-14: pide region/planta para confirmar
 [PASA] F-15: ficha con familia y fuente
-[LIMITACION] F-10: propone ['Archaeoprepona amphimachus', 'Adelpha naxia']; gate desactivado por falta de margen (ver notas)
-[LIMITACION] F-11: propone ['Danaus plexippus']; gate desactivado
+[LIMITACION] F-10: propone ['Caligo']; gate desactivado por falta de margen (ver notas)
+[LIMITACION] F-11: propone ['Danaus plexippus', 'Danaus gilippus']; gate desactivado
 [NO-EJECUTABLE] F-12: sin fotos de especies foraneas con etiqueta verificada
 
 BANCO F: 9/13 pasan (1 no ejecutables)

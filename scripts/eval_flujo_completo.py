@@ -14,7 +14,7 @@ Protocols reported per benchmark:
   candidates (S6 checklist taxonomy);
 - agent_actual: what production returns today (k=K_RECUPERACION_FOTO raw
   neighbours -> similarity-weighted canonical species vote exp((s-s0)/T) -> at most
-  MAX_CANDIDATOS_FOTO species);
+  MAX_CANDIDATOS_FOTO species); top1/top3/top5 are positions of that ranking;
 - agent_pre_t3a: the previous k=3 raw -> canonical-dedup behaviour, kept for
   before/after comparison;
 - k_sensitivity: unique candidates after retrieving k raw neighbours, for
@@ -98,7 +98,7 @@ def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can,
     n = len(consultas)
     raw = {"top1": 0, "top3": 0, "top5": 0}
     can = {"top1": 0, "top3": 0, "top5": 0}
-    prod = {"top1": 0, "top3": 0, "unicos": 0}
+    prod = {"top1": 0, "top3": 0, "top5": 0, "unicos": 0}
     pre = {"top1": 0, "top3": 0, "unicos": 0}
     niv = {"fam1": 0, "fam3": 0, "gen1": 0, "gen3": 0, "val_f": 0, "val_g": 0}
     ksens = {k: {"top1": 0, "top3": 0, "top5": 0, "unicos": 0} for k in KS}
@@ -141,15 +141,16 @@ def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can,
             u3 = primeros(3)
             pre["top1"] += bool(u3 and u3[0] == tc)
             pre["top3"] += bool(tc in u3[:3])
-            pre["unicos"] += min(MAX_CANDIDATOS_FOTO, len(u3))
+            pre["unicos"] += min(3, len(u3))
 
-            # current production (T5): k=50 raw neighbours -> similarity-weighted
-            # canonical species vote (same helper as production) -> cap 3
+            # current production (T5/T7): k=50 raw neighbours -> similarity-weighted
+            # canonical species vote (same helper as production) -> cap MAX_CANDIDATOS_FOTO
             vecinos = [(etiquetas[j], float(top_s[r][k]))
                        for k, j in enumerate(neigh[:K_RECUPERACION_FOTO])]
             up = [can_id[n] for n in especies_por_voto(vecinos)]
             prod["top1"] += bool(up and up[0] == tc)
-            prod["top3"] += bool(tc in up[:MAX_CANDIDATOS_FOTO])
+            prod["top3"] += bool(tc in up[:3])
+            prod["top5"] += bool(tc in up[:5])
             prod["unicos"] += min(MAX_CANDIDATOS_FOTO, len(up))
 
             # family/genus coverage of the current production candidates
@@ -160,14 +161,14 @@ def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can,
                     gp = gen_can[up[0]]
                     niv["gen1"] += bool(gp and gp == gc)
                 niv["gen3"] += any(gen_can[c] and gen_can[c] == gc
-                                   for c in up[:MAX_CANDIDATOS_FOTO])
+                                   for c in up[:3])
             if fc:
                 niv["val_f"] += 1
                 if up:
                     fp = fam_can[up[0]]
                     niv["fam1"] += bool(fp and fp == fc)
                 niv["fam3"] += any(fam_can[c] and fam_can[c] == fc
-                                   for c in up[:MAX_CANDIDATOS_FOTO])
+                                   for c in up[:3])
 
             for k in KS:
                 uk = primeros(k)
@@ -194,6 +195,7 @@ def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can,
             "metodo": "voto ponderado por similitud",
             "top1": pct(prod["top1"], n),
             "top3": pct(prod["top3"], n),
+            "top5": pct(prod["top5"], n),
             "avg_unique_candidates": round(prod["unicos"] / max(1, n), 2),
         },
         "agent_pre_t3a": {

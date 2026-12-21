@@ -294,7 +294,7 @@ def test_voto_foto():
 
 
 def test_foto_tres_candidatos():
-    """T5: recupera k=50 vecinos crudos, vota por especie canonica y muestra maximo 3."""
+    """T7: recupera k=50 vecinos crudos, vota por especie canonica y muestra maximo 5."""
     fallos = 0
     from PIL import Image
     import agente.vision as vision
@@ -317,17 +317,18 @@ def test_foto_tres_candidatos():
     if recibido.get("k") != K_RECUPERACION_FOTO or K_RECUPERACION_FOTO < 10:
         fallos += 1
         print("[FAIL] k de recuperacion ->", recibido)
-    if MAX_CANDIDATOS_FOTO != 3:
+    if MAX_CANDIDATOS_FOTO != 5:
         fallos += 1
         print("[FAIL] tope de candidatos ->", MAX_CANDIDATOS_FOTO)
     if r["tipo"] != "clave_candidatos":
         fallos += 1
         print("[FAIL] tipo esperado clave_candidatos ->", r["tipo"], r["texto"][:140])
-    elif lista != "Eurema arbela, Lamprospilus orcidia, Arumecla galliena":
+    elif lista != ("Eurema arbela, Lamprospilus orcidia, Arumecla galliena, "
+                   "Siproeta stelenes, Colobura dirce"):
         fallos += 1
         print("[FAIL] candidatos exactos ->", repr(lista))
     else:
-        print("[PASS] k=50 -> voto por especie -> 3 candidatos unicos canonicos")
+        print("[PASS] k=50 -> voto por especie -> 5 candidatos unicos canonicos")
     print(f"FOTO TRES CANDIDATOS: {1 - fallos}/1 pasa")
     return fallos
 
@@ -355,6 +356,32 @@ def test_foto_lookalike_cola():
     else:
         print("[PASS] gate lookalike ve especies unicas mas alla del top-3")
     print(f"FOTO LOOKALIKE COLA: {1 - fallos}/1 pasa")
+    return fallos
+
+
+def test_foto_lookalike_genero_no_registrado():
+    """Un Caligo votado fuera del CSV lookalike antes de los registrados no rompe el gate."""
+    fallos = 0
+    from PIL import Image
+    import agente.vision as vision
+    from agente.nucleo import responder_foto
+    original = vision.candidatos_por_foto
+    vision.candidatos_por_foto = lambda img, k=3: (None, [
+        ("Caligo telamonius", 0.90), ("Caligo atreus", 0.88),
+        ("Caligo memnon", 0.86), ("Lamprospilus orcidia", 0.80)])
+    try:
+        r = responder_foto(Image.new("RGB", (10, 10)))
+    finally:
+        vision.candidatos_por_foto = original
+    if "género Caligo" not in r["texto"] and "genero Caligo" not in r["texto"]:
+        fallos += 1
+        print("[FAIL] Caligo no registrado deberia responder a genero ->", r["texto"][:160])
+    elif "no le aseguro la especie" not in r["texto"]:
+        fallos += 1
+        print("[FAIL] falta la honestidad de genero ->", r["texto"][:160])
+    else:
+        print("[PASS] genero lookalike con miembro no registrado primero no rompe")
+    print(f"FOTO LOOKALIKE GENERO NO REGISTRADO: {1 - fallos}/1 pasa")
     return fallos
 
 
@@ -415,6 +442,8 @@ if __name__ == "__main__" and True:
         sys.exit(1 if test_foto_tres_candidatos() else 0)
     if "lookalikecola" in sys.argv:
         sys.exit(1 if test_foto_lookalike_cola() else 0)
+    if "lookalikegenero" in sys.argv:
+        sys.exit(1 if test_foto_lookalike_genero_no_registrado() else 0)
     if "fotosubespecie" in sys.argv:
         sys.exit(1 if test_foto_subespecies() else 0)
     if "nomariposa" in sys.argv:

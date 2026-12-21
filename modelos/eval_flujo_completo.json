@@ -31,12 +31,13 @@
    },
    "agent_actual": {
     "k_recuperacion": 50,
-    "max_candidatos": 3,
+    "max_candidatos": 5,
     "temperatura_voto": 0.01,
     "metodo": "voto ponderado por similitud",
     "top1": 56.6,
     "top3": 76.7,
-    "avg_unique_candidates": 3.0
+    "top5": 83.4,
+    "avg_unique_candidates": 4.99
    },
    "agent_pre_t3a": {
     "k": 3,
@@ -55,31 +56,31 @@
      "top1": 55.5,
      "top3": 75.3,
      "top5": 78.7,
-     "avg_unique_shown": 2.62
+     "avg_unique_shown": 3.2
     },
     "10": {
      "top1": 55.5,
      "top3": 76.1,
      "top5": 82.3,
-     "avg_unique_shown": 2.91
+     "avg_unique_shown": 4.41
     },
     "20": {
      "top1": 55.5,
      "top3": 76.2,
      "top5": 82.7,
-     "avg_unique_shown": 2.98
+     "avg_unique_shown": 4.88
     },
     "50": {
      "top1": 55.5,
      "top3": 76.2,
      "top5": 82.7,
-     "avg_unique_shown": 3.0
+     "avg_unique_shown": 4.99
     },
     "200": {
      "top1": 55.5,
      "top3": 76.2,
      "top5": 82.7,
-     "avg_unique_shown": 3.0
+     "avg_unique_shown": 5.0
     }
    }
   },
@@ -105,12 +106,13 @@
    },
    "agent_actual": {
     "k_recuperacion": 50,
-    "max_candidatos": 3,
+    "max_candidatos": 5,
     "temperatura_voto": 0.01,
     "metodo": "voto ponderado por similitud",
     "top1": 78.2,
     "top3": 92.1,
-    "avg_unique_candidates": 2.99
+    "top5": 94.9,
+    "avg_unique_candidates": 4.94
    },
    "agent_pre_t3a": {
     "k": 3,
@@ -129,31 +131,31 @@
      "top1": 78.1,
      "top3": 90.7,
      "top5": 91.7,
-     "avg_unique_shown": 1.99
+     "avg_unique_shown": 2.15
     },
     "10": {
      "top1": 78.1,
      "top3": 91.6,
      "top5": 94.0,
-     "avg_unique_shown": 2.51
+     "avg_unique_shown": 3.22
     },
     "20": {
      "top1": 78.1,
      "top3": 91.8,
      "top5": 94.8,
-     "avg_unique_shown": 2.87
+     "avg_unique_shown": 4.29
     },
     "50": {
      "top1": 78.1,
      "top3": 91.9,
      "top5": 94.9,
-     "avg_unique_shown": 2.99
+     "avg_unique_shown": 4.94
     },
     "200": {
      "top1": 78.1,
      "top3": 91.9,
      "top5": 94.9,
-     "avg_unique_shown": 3.0
+     "avg_unique_shown": 5.0
     }
    }
   },
@@ -179,12 +181,13 @@
    },
    "agent_actual": {
     "k_recuperacion": 50,
-    "max_candidatos": 3,
+    "max_candidatos": 5,
     "temperatura_voto": 0.01,
     "metodo": "voto ponderado por similitud",
     "top1": 78.0,
     "top3": 92.0,
-    "avg_unique_candidates": 2.99
+    "top5": 95.8,
+    "avg_unique_candidates": 4.92
    },
    "agent_pre_t3a": {
     "k": 3,
@@ -203,31 +206,31 @@
      "top1": 77.8,
      "top3": 90.2,
      "top5": 91.3,
-     "avg_unique_shown": 1.97
+     "avg_unique_shown": 2.12
     },
     "10": {
      "top1": 77.8,
      "top3": 91.4,
      "top5": 94.4,
-     "avg_unique_shown": 2.45
+     "avg_unique_shown": 3.12
     },
     "20": {
      "top1": 77.8,
      "top3": 91.5,
      "top5": 95.1,
-     "avg_unique_shown": 2.82
+     "avg_unique_shown": 4.17
     },
     "50": {
      "top1": 77.8,
      "top3": 91.6,
      "top5": 95.3,
-     "avg_unique_shown": 2.99
+     "avg_unique_shown": 4.92
     },
     "200": {
      "top1": 77.8,
      "top3": 91.6,
      "top5": 95.3,
-     "avg_unique_shown": 3.0
+     "avg_unique_shown": 5.0
     }
    }
   },
@@ -253,12 +256,13 @@
    },
    "agent_actual": {
     "k_recuperacion": 50,
-    "max_candidatos": 3,
+    "max_candidatos": 5,
     "temperatura_voto": 0.01,
     "metodo": "voto ponderado por similitud",
     "top1": 77.6,
     "top3": 93.2,
-    "avg_unique_candidates": 2.99
+    "top5": 96.0,
+    "avg_unique_candidates": 4.9
    },
    "agent_pre_t3a": {
     "k": 3,
@@ -277,31 +281,31 @@
      "top1": 76.4,
      "top3": 91.6,
      "top5": 92.4,
-     "avg_unique_shown": 1.91
+     "avg_unique_shown": 2.04
     },
     "10": {
      "top1": 76.4,
      "top3": 92.7,
      "top5": 95.1,
-     "avg_unique_shown": 2.38
+     "avg_unique_shown": 2.97
     },
     "20": {
      "top1": 76.4,
      "top3": 92.9,
      "top5": 95.8,
-     "avg_unique_shown": 2.81
+     "avg_unique_shown": 4.08
     },
     "50": {
      "top1": 76.4,
      "top3": 92.9,
      "top5": 95.9,
-     "avg_unique_shown": 2.99
+     "avg_unique_shown": 4.9
     },
     "200": {
      "top1": 76.4,
      "top3": 92.9,
      "top5": 95.9,
-     "avg_unique_shown": 3.0
+     "avg_unique_shown": 5.0
     }
    }
   },
@@ -327,12 +331,13 @@
    },
    "agent_actual": {
     "k_recuperacion": 50,
-    "max_candidatos": 3,
+    "max_candidatos": 5,
     "temperatura_voto": 0.01,
     "metodo": "voto ponderado por similitud",
     "top1": 77.9,
     "top3": 92.8,
-    "avg_unique_candidates": 2.99
+    "top5": 96.1,
+    "avg_unique_candidates": 4.93
    },
    "agent_pre_t3a": {
     "k": 3,
@@ -351,31 +356,31 @@
      "top1": 77.1,
      "top3": 91.4,
      "top5": 92.5,
-     "avg_unique_shown": 2.07
+     "avg_unique_shown": 2.24
     },
     "10": {
      "top1": 77.1,
      "top3": 92.3,
      "top5": 95.2,
-     "avg_unique_shown": 2.58
+     "avg_unique_shown": 3.38
     },
     "20": {
      "top1": 77.1,
      "top3": 92.5,
      "top5": 95.7,
-     "avg_unique_shown": 2.88
+     "avg_unique_shown": 4.36
     },
     "50": {
      "top1": 77.1,
      "top3": 92.5,
      "top5": 95.8,
-     "avg_unique_shown": 2.99
+     "avg_unique_shown": 4.93
     },
     "200": {
      "top1": 77.1,
      "top3": 92.5,
      "top5": 95.8,
-     "avg_unique_shown": 3.0
+     "avg_unique_shown": 5.0
     }
    }
   },
@@ -401,12 +406,13 @@
    },
    "agent_actual": {
     "k_recuperacion": 50,
-    "max_candidatos": 3,
+    "max_candidatos": 5,
     "temperatura_voto": 0.01,
     "metodo": "voto ponderado por similitud",
     "top1": 72.8,
     "top3": 89.7,
-    "avg_unique_candidates": 3.0
+    "top5": 94.3,
+    "avg_unique_candidates": 4.93
    },
    "agent_pre_t3a": {
     "k": 3,
@@ -425,34 +431,34 @@
      "top1": 72.6,
      "top3": 87.7,
      "top5": 89.0,
-     "avg_unique_shown": 2.11
+     "avg_unique_shown": 2.3
     },
     "10": {
      "top1": 72.6,
      "top3": 89.2,
      "top5": 92.9,
-     "avg_unique_shown": 2.58
+     "avg_unique_shown": 3.35
     },
     "20": {
      "top1": 72.6,
      "top3": 89.4,
      "top5": 94.0,
-     "avg_unique_shown": 2.87
+     "avg_unique_shown": 4.28
     },
     "50": {
      "top1": 72.6,
      "top3": 89.4,
      "top5": 94.1,
-     "avg_unique_shown": 3.0
+     "avg_unique_shown": 4.93
     },
     "200": {
      "top1": 72.6,
      "top3": 89.4,
      "top5": 94.1,
-     "avg_unique_shown": 3.0
+     "avg_unique_shown": 5.0
     }
    }
   }
  },
- "elapsed_s": 29.1
+ "elapsed_s": 29.4
 }

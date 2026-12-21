@@ -234,6 +234,32 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   the manifest now includes ronda 14 rows, so re-running `ronda13_pipeline.py` re-fuses
   them unless trimmed or filtered; reproducing v17 requires `modelos/backup_v17/`.
 
+- [x] **T7 — Mostrar hasta 5 candidatos (techo de flujo completo 90-95%)** —
+  route: inline (constant + evaluator/test/doc updates; small mechanical change, no
+  subagent). Rationale from T5/T6 evidence: production (`MAX_CANDIDATOS_FOTO=3`) yields
+  candidate ceiling pooled 88.3% top-3 / field-like 92.0%, while the same vote ranking's
+  top-5 reaches pooled 92.5% / field-like 95.4% (guia 83.4, campo 94.9, ext3 95.8, web
+  96.0, museo 96.1, vecinos 94.3). Widening the displayed list to 5 does not change top-1
+  or top-3 ordering (purely additive; lookalike gate already sees all voted species).
+  Changes: `agente/nucleo.py` `MAX_CANDIDATOS_FOTO = 5` and comments; `scripts/
+  eval_flujo_completo.py` agent_actual keeps explicit top-3 semantics plus `top5` and
+  `max_candidatos=5`; `scripts/eval_mejoras_recuperacion.py` keeps historical cap-3
+  explicit; `tests/test_nucleo.py` foto candidates test expects 5; `scripts/
+  eval_flujo_confirmacion.py` reports top-5 ceiling too; README, metrica.json, notas and
+  task doc updated. Honesty: top-5 is still candidate ceiling with ideal confirmation,
+  NOT a measured user-confirmation rate; 90-95% remains unconfirmed by user. Checks:
+  test_nucleo (13), test_clave (9), votofoto (6), fresh eval_flujo_completo /
+  eval_flujo_confirmacion, banco F if index unchanged; RDD assessment; commit.
+  Result: deployed cap 5; fresh LOO eval confirms top-1/top-3 unchanged and top-5
+  94.3-96.1% on the five field-like benchmarks (guia 83.4; pooled 92.5, field-like 95.4).
+  The real Banco F run exposed a pre-existing crash: `responder_foto` lookalike lookup
+  indexed `grupos` with the first genus member in the vote list (e.g. `Caligo telamonius`,
+  not in the CSV), raising KeyError and HTTP 500; fixed to pick the first registered group
+  member (fallback `miembros[0]`), TDD test `lookalikegenero` added. Banco F re-run:
+  9/13 pass, no crash (F-10 now responds genus Caligo, F-11 candidates). Tests: test_nucleo
+  13/13, test_clave 9/9, votofoto 6/6, idea/focalizados verdes, test_ronda14 OK. RDD:
+  `high`/`unassessable` (OpenCode not eligible), no disable.
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.
