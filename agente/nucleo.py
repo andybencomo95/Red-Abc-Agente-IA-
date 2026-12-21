@@ -1,4 +1,5 @@
 """Facade: the one entry point the widget and the training harness call."""
+import math
 import re
 from pathlib import Path
 
@@ -37,8 +38,9 @@ def _tasa_texto():
 
 
 
-K_RECUPERACION_FOTO = 20  # raw neighbours retrieved before canonical dedup
+K_RECUPERACION_FOTO = 50  # raw neighbours retrieved for the weighted species vote (T5)
 MAX_CANDIDATOS_FOTO = 3   # unique species offered to the user
+TEMPERATURA_VOTO_FOTO = 0.01  # soft-vote temperature: weight exp((s - s_top) / T)
 
 
 CANDIDATOS_FOTO = ("Estas son las especies de mi material que más se parecen a su foto: {candidatos}. "
@@ -141,6 +143,24 @@ def _nombre_checklist(label):
     return label
 
 
+def especies_por_voto(vecinos, temperatura=TEMPERATURA_VOTO_FOTO):
+    """T5: canonical unique species ranked by soft-voting over raw neighbours.
+
+    Weight exp((s - s_top) / temperatura); species canonicalized with
+    _nombre_checklist + species binomial; sibling references sum; ties keep
+    insertion order (first raw-neighbour appearance).
+    """
+    if not vecinos:
+        return []
+    s0 = float(vecinos[0][1])
+    votos = {}
+    for etiqueta, sim in vecinos:
+        especie = " ".join(_nombre_checklist(etiqueta).split()[:2])
+        peso = math.exp((float(sim) - s0) / temperatura)
+        votos[especie] = votos.get(especie, 0.0) + peso
+    return [e for e, _ in sorted(votos.items(), key=lambda kv: -kv[1])]
+
+
 def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> dict:
     """Photo route (S3c): local CLIP neighbours over labeled tiles -> candidates.
 
@@ -173,7 +193,8 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
     # ante un organismo no-mariposa. El encuadre honesto (candidatos + tasa declarada +
     # "pista, no confirmacion") cubre el caso sin rechazar fotos validas. Medicion:
     # modelos/metricas_gate_calibracion.log. Queda como limitacion documentada del banco F.
-    nombres_foto = [t for t, _ in vecinos]
+    # T5: k=50 raw neighbours -> canonical species ranked by similarity-weighted vote
+    nombres_foto = especies_por_voto(vecinos)
     if pista and pista.strip():
         binomios = lambda n: " ".join(n.lower().split()[:2])
         foto_b = {binomios(n) for n in nombres_foto}
@@ -205,15 +226,9 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
                     "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)",
                                 "catálogos regionales del corpus y fichas de RedABC"],
                     "tipo": "informativa"}
-    # nombre de especie (binomio): un trinomio de subespecie se colapsa a su
-    # especie para no ofrecer dos variantes de la misma especie como candidatas
-    nombres_foto = [" ".join(_nombre_checklist(n).split()[:2]) for n in nombres_foto]
-    # candidatos unicos conservando el orden por similitud: varias referencias
-    # de una misma especie (o dos nombres de la foto-guia que mapean al mismo
-    # binomio del checklist) no deben repetirse en la respuesta
-    vistos = set()
-    nombres_foto = [n for n in nombres_foto if not (n in vistos or vistos.add(n))]
-    # el gate lookalike ve todas las especies unicas recuperadas (k=20); el tope de 3
+    # especies_por_voto already returns canonical unique species (no repeat subspecies
+    # or two guide names mapping to the same checklist binomial), ordered by vote
+    # el gate lookalike ve todas las especies unicas votadas (k=50); el tope de 3
     # se aplica solo al mostrar candidatos para no esconder evidencia de genero # T3a
     # fallback a genero en grupos lookalike registrados (banco F-05): si entre los candidatos
     # hay 2+ especies del mismo grupo parecido y el corpus no separa, se responde al genero
@@ -249,8 +264,8 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
                     "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)",
                                 "fichas de RedABC"],
                     "tipo": "clave_candidatos"}
-    # tope de 3 especies unicas mostradas (recuperadas con k=20 para que los duplicados
-    # de una misma especie no dejen la lista corta; medido T1)
+    # tope de 3 especies unicas mostradas (el voto sobre k=50 ya dejo la lista canonica
+    # y unica; medido T5: voto ponderado T=0.01)
     candidatos = ", ".join(nombres_foto[:MAX_CANDIDATOS_FOTO])
     return {"texto": CANDIDATOS_FOTO.format(candidatos=candidatos),
             "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)"],

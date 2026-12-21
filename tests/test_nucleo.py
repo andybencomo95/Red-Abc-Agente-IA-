@@ -255,8 +255,46 @@ def test_foto_dedup():
     return fallos
 
 
+def test_voto_foto():
+    """T5: el voto ponderado por similitud agrega especies y supera a la etiqueta top-1."""
+    fallos = 0
+    from agente.nucleo import especies_por_voto, TEMPERATURA_VOTO_FOTO
+    if TEMPERATURA_VOTO_FOTO != 0.01:
+        fallos += 1
+        print("[FAIL] temperatura de voto ->", TEMPERATURA_VOTO_FOTO)
+    # dos referencias de una especie suman peso y superan a la etiqueta top-1 aislada
+    vecinos = [("Abaeis arbela", 0.930), ("Lamprospilus orcidia", 0.929),
+               ("Lamprospilus orcidia", 0.928)]
+    orden = especies_por_voto(vecinos)
+    if orden[:2] != ["Lamprospilus orcidia", "Eurema arbela"]:
+        fallos += 1
+        print("[FAIL] voto agrega especies ->", orden)
+    else:
+        print("[PASS] dos referencias de una especie superan a la etiqueta top-1")
+    if "Eurema arbela" not in orden:
+        fallos += 1
+        print("[FAIL] canonicalizacion Abaeis arbela -> Eurema arbela ->", orden)
+    if especies_por_voto(vecinos) != orden:
+        fallos += 1
+        print("[FAIL] voto no determinista")
+    if especies_por_voto([]) != []:
+        fallos += 1
+        print("[FAIL] lista vacia ->", especies_por_voto([]))
+    # peso exp((s-s0)/T): 0,10 de diferencia da e^-10; la misma especie colapsa
+    pesos = especies_por_voto([("Lamprospilus orcidia", 0.90),
+                               ("Arumecla galliena", 0.80),
+                               ("Arumecla galliena", 0.79)])
+    if pesos != ["Lamprospilus orcidia", "Arumecla galliena"]:
+        fallos += 1
+        print("[FAIL] orden/peso del voto ->", pesos)
+    else:
+        print("[PASS] peso exp((s-s0)/T) ordena y colapsa la misma especie")
+    print(f"VOTO FOTO: {6 - fallos}/6 pasan")
+    return fallos
+
+
 def test_foto_tres_candidatos():
-    """T3: recupera k=20 vecinos, deduplica canonico y muestra maximo 3 especies unicas."""
+    """T5: recupera k=50 vecinos crudos, vota por especie canonica y muestra maximo 3."""
     fallos = 0
     from PIL import Image
     import agente.vision as vision
@@ -289,7 +327,7 @@ def test_foto_tres_candidatos():
         fallos += 1
         print("[FAIL] candidatos exactos ->", repr(lista))
     else:
-        print("[PASS] k=20 -> 3 candidatos unicos canonicos")
+        print("[PASS] k=50 -> voto por especie -> 3 candidatos unicos canonicos")
     print(f"FOTO TRES CANDIDATOS: {1 - fallos}/1 pasa")
     return fallos
 
@@ -383,6 +421,8 @@ if __name__ == "__main__" and True:
         sys.exit(1 if test_foto_nomariposa_y_lookalike() else 0)
     if "fotosinonimos" in sys.argv:
         sys.exit(1 if test_foto_sinonimos() else 0)
+    if "votofoto" in sys.argv:
+        sys.exit(1 if test_voto_foto() else 0)
     if "foto" in sys.argv:
         sys.exit(1 if test_foto() else 0)
 

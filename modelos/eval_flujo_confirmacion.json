@@ -4,70 +4,70 @@
   "benchmarks": {
    "guia": {
     "n": 11332,
-    "agent_top1": 55.5,
-    "agent_top3": 76.2,
-    "avg_unique_candidates": 2.98,
-    "familia_top1": 95.5,
-    "familia_top3": 99.5,
-    "genero_top1": 81.7,
-    "genero_top3": 92.1
+    "agent_top1": 56.6,
+    "agent_top3": 76.7,
+    "avg_unique_candidates": 3.0,
+    "familia_top1": 95.8,
+    "familia_top3": 99.6,
+    "genero_top1": 82.4,
+    "genero_top3": 92.0
    },
    "campo_ext2": {
     "n": 8961,
-    "agent_top1": 78.1,
-    "agent_top3": 91.8,
-    "avg_unique_candidates": 2.87,
-    "familia_top1": 97.4,
-    "familia_top3": 99.8,
+    "agent_top1": 78.2,
+    "agent_top3": 92.1,
+    "avg_unique_candidates": 2.99,
+    "familia_top1": 97.6,
+    "familia_top3": 99.7,
     "genero_top1": 92.5,
-    "genero_top3": 97.1
+    "genero_top3": 97.2
    },
    "ext3": {
     "n": 5773,
-    "agent_top1": 77.8,
-    "agent_top3": 91.5,
-    "avg_unique_candidates": 2.82,
-    "familia_top1": 97.3,
+    "agent_top1": 78.0,
+    "agent_top3": 92.0,
+    "avg_unique_candidates": 2.99,
+    "familia_top1": 97.6,
     "familia_top3": 99.7,
-    "genero_top1": 92.5,
-    "genero_top3": 97.7
+    "genero_top1": 93.1,
+    "genero_top3": 97.6
    },
    "web_ext4": {
     "n": 5032,
-    "agent_top1": 76.4,
-    "agent_top3": 92.9,
-    "avg_unique_candidates": 2.81,
+    "agent_top1": 77.6,
+    "agent_top3": 93.2,
+    "avg_unique_candidates": 2.99,
     "familia_top1": 97.9,
     "familia_top3": 99.8,
-    "genero_top1": 92.3,
+    "genero_top1": 92.5,
     "genero_top3": 97.9
    },
    "museo_ext5": {
     "n": 9446,
-    "agent_top1": 77.1,
-    "agent_top3": 92.5,
-    "avg_unique_candidates": 2.88,
-    "familia_top1": 97.9,
-    "familia_top3": 99.8,
-    "genero_top1": 91.2,
+    "agent_top1": 77.9,
+    "agent_top3": 92.8,
+    "avg_unique_candidates": 2.99,
+    "familia_top1": 98.2,
+    "familia_top3": 99.7,
+    "genero_top1": 91.4,
     "genero_top3": 97.4
    },
    "vecinos_ext6": {
     "n": 6624,
-    "agent_top1": 72.6,
-    "agent_top3": 89.4,
-    "avg_unique_candidates": 2.87,
-    "familia_top1": 97.1,
+    "agent_top1": 72.8,
+    "agent_top3": 89.7,
+    "avg_unique_candidates": 3.0,
+    "familia_top1": 97.5,
     "familia_top3": 99.7,
-    "genero_top1": 90.5,
+    "genero_top1": 90.9,
     "genero_top3": 97.4
    }
   },
   "pooled": {
    "n": 47168,
-   "agent_top1": 71.5,
-   "agent_top3": 87.9,
-   "candidate_ceiling_top3": 87.9
+   "agent_top1": 72.1,
+   "agent_top3": 88.3,
+   "candidate_ceiling_top3": 88.3
   },
   "pooled_field_like": {
    "benchmarks": [
@@ -78,8 +78,8 @@
     "vecinos_ext6"
    ],
    "n": 35836,
-   "agent_top1": 76.5,
-   "agent_top3": 91.6
+   "agent_top1": 77.0,
+   "agent_top3": 92.0
   }
  },
  "historical_query_bank": {
@@ -158,10 +158,10 @@
    "guia",
    "vecinos_ext6"
   ],
-  "pooled_agent_top3": 87.9,
-  "pooled_field_like_top3": 91.6,
+  "pooled_agent_top3": 88.3,
+  "pooled_field_like_top3": 92.0,
   "independent_user_confirmation_set": false,
   "can_claim_90_95_user_confirmed": false,
-  "summary": "Candidate ceiling reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5 (top-3 91.5-92.9); guia, vecinos_ext6 below 90; pooled top-3 87.9 (field-like pooled 91.6). No independent labelled confirmation set exists; confirmation evidence in corpus is sparse (host plant 0.3%, regional rows 18.2%, regional characters 8.2% of true classes). 90-95% full-flow cannot be claimed as user-confirmed accuracy."
+  "summary": "Candidate ceiling reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5 (top-3 92.0-93.2); guia, vecinos_ext6 below 90; pooled top-3 88.3 (field-like pooled 92.0). No independent labelled confirmation set exists; confirmation evidence in corpus is sparse (host plant 0.3%, regional rows 18.2%, regional characters 8.2% of true classes). 90-95% full-flow cannot be claimed as user-confirmed accuracy."
  }
 }

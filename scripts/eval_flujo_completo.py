@@ -13,7 +13,8 @@ Protocols reported per benchmark:
 - niveles: family/genus top-1 and top-3 coverage over the current production
   candidates (S6 checklist taxonomy);
 - agent_actual: what production returns today (k=K_RECUPERACION_FOTO raw
-  neighbours -> canonical unique -> at most MAX_CANDIDATOS_FOTO species);
+  neighbours -> similarity-weighted canonical species vote exp((s-s0)/T) -> at most
+  MAX_CANDIDATOS_FOTO species);
 - agent_pre_t3a: the previous k=3 raw -> canonical-dedup behaviour, kept for
   before/after comparison;
 - k_sensitivity: unique candidates after retrieving k raw neighbours, for
@@ -31,7 +32,8 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 from agente.nucleo import (  # noqa: E402
-    K_RECUPERACION_FOTO, MAX_CANDIDATOS_FOTO, _nombre_checklist,
+    K_RECUPERACION_FOTO, MAX_CANDIDATOS_FOTO, TEMPERATURA_VOTO_FOTO,
+    _nombre_checklist, especies_por_voto,
 )
 
 TILES = RAIZ.parent / "agente-datos" / "imagenes" / "tiles"
@@ -89,7 +91,8 @@ def _nombre_especie(label):
     return " ".join(_nombre_checklist(label).split()[:2])
 
 
-def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can):
+def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can,
+            etiquetas, can_id):
     """y_raw/y_can are int ids for every index row; gen/fam are per canonical id."""
     Q = matriz[consultas]
     n = len(consultas)
@@ -108,6 +111,7 @@ def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can):
         vals = np.take_along_axis(S, topk, axis=1)
         ordr = np.argsort(-vals, axis=1)
         top = np.take_along_axis(topk, ordr, axis=1)
+        top_s = np.take_along_axis(vals, ordr, axis=1)
         for r in range(fin - ini):
             iq = consultas[ini + r]
             tr, tc = y_raw[iq], y_can[iq]
@@ -139,8 +143,11 @@ def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can):
             pre["top3"] += bool(tc in u3[:3])
             pre["unicos"] += min(MAX_CANDIDATOS_FOTO, len(u3))
 
-            # current production: k=K_RECUPERACION_FOTO -> canonical dedup -> cap 3
-            up = primeros(K_RECUPERACION_FOTO)
+            # current production (T5): k=50 raw neighbours -> similarity-weighted
+            # canonical species vote (same helper as production) -> cap 3
+            vecinos = [(etiquetas[j], float(top_s[r][k]))
+                       for k, j in enumerate(neigh[:K_RECUPERACION_FOTO])]
+            up = [can_id[n] for n in especies_por_voto(vecinos)]
             prod["top1"] += bool(up and up[0] == tc)
             prod["top3"] += bool(tc in up[:MAX_CANDIDATOS_FOTO])
             prod["unicos"] += min(MAX_CANDIDATOS_FOTO, len(up))
@@ -183,6 +190,8 @@ def evaluar(matriz, consultas, y_raw, y_can, K, nombre, gen_can, fam_can):
         "agent_actual": {
             "k_recuperacion": K_RECUPERACION_FOTO,
             "max_candidatos": MAX_CANDIDATOS_FOTO,
+            "temperatura_voto": TEMPERATURA_VOTO_FOTO,
+            "metodo": "voto ponderado por similitud",
             "top1": pct(prod["top1"], n),
             "top3": pct(prod["top3"], n),
             "avg_unique_candidates": round(prod["unicos"] / max(1, n), 2),
@@ -236,20 +245,22 @@ def main():
     K = min(len(etiquetas), max(256, max_class + 5))
     print(f"indice: {len(etiquetas)} refs / {len(raw_id)} labels / {len(can_id)} canon "
           f"(colapsados {len(raw_id)-len(can_id)}); max refs/clase={max_class}; K={K}; "
-          f"produccion k={K_RECUPERACION_FOTO} cap={MAX_CANDIDATOS_FOTO}", flush=True)
+          f"produccion k={K_RECUPERACION_FOTO} voto T={TEMPERATURA_VOTO_FOTO} "
+          f"cap={MAX_CANDIDATOS_FOTO}", flush=True)
     res = {
         "index": {"refs": len(etiquetas), "labels": len(raw_id),
                   "canonical_species": len(can_id),
                   "collapsed_labels": len(raw_id) - len(can_id),
                   "K": K, "embedding_dim": int(matriz.shape[1])},
         "protocol": ("leave-one-out; self similarity=-10; _nombre_checklist then species "
-                     "binomial (first two tokens) dedup; agent_actual k=20 -> max 3; "
+                     "binomial (first two tokens); canon_distinct=first neighbour appearance; "
+                     "agent_actual k=50 -> weighted species vote exp((s-s0)/0.01) -> max 3; "
                      "levels via checklist"),
         "benchmarks": {},
     }
     for nombre, consultas in benchmarks(orden, etiquetas).items():
         res["benchmarks"][nombre] = evaluar(matriz, consultas, y_raw, y_can, K,
-                                            nombre, gen_can, fam_can)
+                                            nombre, gen_can, fam_can, etiquetas, can_id)
     res["elapsed_s"] = round(time.time() - t0, 1)
     SALIDA_JSON.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     lineas = [f"indice: {res['index']}"]

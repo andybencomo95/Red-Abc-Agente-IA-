@@ -704,3 +704,36 @@ en campo/ext3/web/museo, 89,4% vecinos, 76,2% guia, 87,9% total; sigue sin exist
 independiente de confirmaciones etiquetadas, asi que 90-95% no se declara como acierto
 confirmado. Banco F re-ejecutado real contra el servidor: 9/13 ejecutables (3 limitacion,
 1 parcial, 1 no ejecutable). Tests: 13/13 nucleo + 9/9 clave.
+
+## T5: barrido de retrieval sobre v17 — voto ponderado DESPLEGADO (2026-12-21)
+
+Script `scripts/eval_mejoras_recuperacion.py` (3 hilos + nice, 458,9 s) midio 17 variantes + baseline raw en
+el espacio de recuperacion de v17 con el protocolo canonico exacto (LOO, self=-10,
+`_nombre_checklist` + binomio de especie) y reprodujo el baseline raw contra
+`modelos/eval_flujo_completo.json` con `max_abs_diff = 0.0`. Evidencia:
+`modelos/eval_mejoras_recuperacion.json/.log`.
+
+Resultados negativos (pooled6 top-3 vs raw 88,0): mean-centering -0,1; quitar top-1/3 PCs
+-0,1/0,0; whitening eps 0,1/1,0 -0,6/-0,1; PCA-256 -0,1; alpha-QE k=3/5/10/pure
+-0,5/-1,7/-4,8/-2,8; DBA k=3/5 -0,3/-0,5 (caveat transductivo). CSLS k=10 suma +0,3 pooled
+pero cae 0,4 en web top-3 (k=5 cae 0,7 de minimo por benchmark). Nada de eso se despliega.
+
+Ganadora: `vote_m50_T0.01` = voto ponderado `exp((s-s0)/0,01)` por especie canonica sobre los
+top-50 vecinos crudos. Pooled6 (47.168): 72,1 / 88,3 / 92,5 top-1/3/5 (raw 71,5 / 88,0 /
+92,2); mismos-5 (40.544): top-3 88,1 (raw 87,7); delta pooled top-3 +0,3, top-1 +0,6,
+same-5 top-3 +0,4, minimo por benchmark top-3 +0,2 y top-1 +0,1. Los 6 benchmarks suben
+top-1 y top-3: guia 56,6/76,7, campo 78,2/92,1, ext3 78,0/92,0, web 77,6/93,2, museo
+77,9/92,8, vecinos 72,8/89,7. Despliegue: `K_RECUPERACION_FOTO=50`,
+`TEMPERATURA_VOTO_FOTO=0,01`, helper `especies_por_voto` compartido por produccion y
+evaluador; el gate lookalike sigue viendo todas las especies unicas votadas y el tope de 3
+solo recorta la respuesta. Re-medicion fresca: `eval_flujo_completo.json` coincide exacto
+con el barrido en top-1/3 por benchmark; `eval_flujo_confirmacion.json` da pooled 72,1/88,3
+y field-like (sin guia, 35.836) 77,0/92,0. Tasa declarada cruda global sin cambios
+(60,2%). Tests: 13/13 nucleo + 9/9 clave + focalizados de foto/voto.
+
+Honestidad: el techo de candidatos queda en 92,0-93,2% en campo/ext3/web/museo, pero guia
+(76,7%), vecinos (89,7%) y el pooled (88,3%) siguen por debajo de 90-95; el barrido muestra
+que las transformaciones baratas de retrieval estan agotadas. El siguiente salto debe venir
+de datos/dominio (mas referencias para clases con pocas fotos, p. ej. guia con 1.296
+consultas en clases con <=5 refs totales) y/o de un conjunto independiente de confirmaciones
+etiquetadas, que sigue sin existir: 90-95% no se declara como acierto confirmado.

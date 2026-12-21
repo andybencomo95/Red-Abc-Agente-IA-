@@ -1,0 +1,19 @@
+raw: pooled6 71.5/88.0/92.2 same5_top3 87.7 | guia:55.5/76.2 campo_ext2:78.1/91.9 ext3:77.8/91.6 web_ext4:76.4/92.9 museo_ext5:77.1/92.5 vecinos_ext6:72.6/89.4
+vote_m20_T0.01: pooled6 72.1/88.2/92.3 same5_top3 88.0 | guia:56.5/76.6 campo_ext2:78.2/92.0 ext3:78.1/91.8 web_ext4:77.7/93.0 museo_ext5:77.9/92.9 vecinos_ext6:72.9/89.7 | d6_top3 +0.2 same5_top3 +0.3 min_bench_top3 +0.1
+vote_m20_T0.02: pooled6 70.9/88.1/92.3 same5_top3 87.9 | guia:55.9/76.3 campo_ext2:76.9/91.9 ext3:76.9/92.1 web_ext4:77.7/93.1 museo_ext5:76.4/92.6 vecinos_ext6:70.2/89.7 | d6_top3 +0.1 same5_top3 +0.2 min_bench_top3 +0.0
+vote_m50_T0.01: pooled6 72.1/88.3/92.5 same5_top3 88.1 | guia:56.6/76.7 campo_ext2:78.2/92.1 ext3:78.0/92.0 web_ext4:77.6/93.2 museo_ext5:77.9/92.8 vecinos_ext6:72.8/89.7 | d6_top3 +0.3 same5_top3 +0.4 min_bench_top3 +0.2
+csls_k5: pooled6 72.2/88.2/92.3 same5_top3 88.0 | guia:56.9/77.0 campo_ext2:78.8/92.2 ext3:77.6/91.6 web_ext4:76.2/92.2 museo_ext5:78.3/92.6 vecinos_ext6:73.3/89.7 | d6_top3 +0.2 same5_top3 +0.3 min_bench_top3 -0.7
+csls_k10: pooled6 72.3/88.3/92.3 same5_top3 88.0 | guia:57.0/77.0 campo_ext2:78.7/92.2 ext3:77.9/91.7 web_ext4:76.6/92.5 museo_ext5:78.3/92.7 vecinos_ext6:73.2/89.7 | d6_top3 +0.3 same5_top3 +0.3 min_bench_top3 -0.4
+center: pooled6 71.4/87.9/92.3 same5_top3 87.7 | guia:55.7/76.3 campo_ext2:78.1/91.8 ext3:77.8/91.5 web_ext4:76.2/92.7 museo_ext5:77.0/92.5 vecinos_ext6:72.3/89.3 | d6_top3 -0.1 same5_top3 +0.0 min_bench_top3 -0.2
+center_top1: pooled6 71.4/87.9/92.2 same5_top3 87.7 | guia:55.8/76.4 campo_ext2:78.0/91.8 ext3:77.9/91.5 web_ext4:76.2/92.6 museo_ext5:76.8/92.4 vecinos_ext6:72.3/89.2 | d6_top3 -0.1 same5_top3 +0.0 min_bench_top3 -0.3
+center_top3: pooled6 71.3/88.0/92.1 same5_top3 87.8 | guia:55.8/76.3 campo_ext2:78.0/91.9 ext3:77.9/91.7 web_ext4:75.6/92.7 museo_ext5:76.7/92.5 vecinos_ext6:72.3/89.4 | d6_top3 +0.0 same5_top3 +0.1 min_bench_top3 -0.2
+whiten_0.1: pooled6 71.2/87.4/91.7 same5_top3 87.2 | guia:54.2/75.0 campo_ext2:78.6/92.2 ext3:77.8/91.9 web_ext4:76.1/91.7 museo_ext5:76.9/91.6 vecinos_ext6:73.0/88.8 | d6_top3 -0.6 same5_top3 -0.5 min_bench_top3 -1.2
+whiten_1.0: pooled6 71.4/87.9/92.2 same5_top3 87.7 | guia:55.1/76.4 campo_ext2:78.4/92.3 ext3:78.1/91.9 web_ext4:76.0/91.7 museo_ext5:77.0/92.0 vecinos_ext6:72.6/89.2 | d6_top3 -0.1 same5_top3 +0.0 min_bench_top3 -1.2
+pca256: pooled6 71.4/87.9/92.2 same5_top3 87.6 | guia:55.9/76.2 campo_ext2:78.1/91.7 ext3:77.7/91.4 web_ext4:76.1/92.7 museo_ext5:76.9/92.4 vecinos_ext6:72.1/89.3 | d6_top3 -0.1 same5_top3 -0.1 min_bench_top3 -0.2
+qe_k3: pooled6 68.6/87.5/91.2 same5_top3 87.2 | guia:52.3/75.5 campo_ext2:76.0/91.4 ext3:74.7/91.3 web_ext4:74.6/92.7 museo_ext5:73.9/91.9 vecinos_ext6:68.9/89.0 | d6_top3 -0.5 same5_top3 -0.5 min_bench_top3 -0.7
+qe_k5: pooled6 65.2/86.3/91.1 same5_top3 85.9 | guia:48.2/73.0 campo_ext2:72.5/90.9 ext3:72.2/90.6 web_ext4:73.2/92.0 museo_ext5:70.4/90.7 vecinos_ext6:64.8/88.3 | d6_top3 -1.7 same5_top3 -1.8 min_bench_top3 -3.2
+qe_k10: pooled6 59.9/83.2/89.6 same5_top3 82.9 | guia:42.9/67.8 campo_ext2:66.6/88.7 ext3:66.9/89.0 web_ext4:69.0/90.8 museo_ext5:64.6/87.8 vecinos_ext6:59.8/85.1 | d6_top3 -4.8 same5_top3 -4.8 min_bench_top3 -8.4
+qe_pure_k5: pooled6 61.5/85.2/90.6 same5_top3 84.9 | guia:44.6/71.3 campo_ext2:68.3/90.2 ext3:68.4/90.0 web_ext4:71.0/91.3 museo_ext5:66.6/89.8 vecinos_ext6:60.9/87.1 | d6_top3 -2.8 same5_top3 -2.8 min_bench_top3 -4.9
+dba_k3: pooled6 70.3/87.7/92.0 same5_top3 87.4 | guia:53.8/75.5 campo_ext2:77.6/92.0 ext3:76.1/91.6 web_ext4:74.9/92.1 museo_ext5:76.5/92.2 vecinos_ext6:71.2/89.6 | d6_top3 -0.3 same5_top3 -0.3 min_bench_top3 -0.8
+dba_k5: pooled6 69.7/87.5/91.8 same5_top3 87.1 | guia:52.8/75.5 campo_ext2:77.2/91.6 ext3:75.8/91.0 web_ext4:74.3/92.1 museo_ext5:76.2/91.9 vecinos_ext6:70.6/89.4 | d6_top3 -0.5 same5_top3 -0.6 min_bench_top3 -0.8
+(458.9s)

@@ -4,7 +4,7 @@ Agente identificador de mariposas de Colombia para RedABC (redabc.org). Requisit
 del cliente: **"clasifica e identifica especies de mariposas colombianas: mediante fotos y
 descripciones"** — salida: familia, tipo (subfamilia/tribu) y especie, con fuente citada.
 
-## Estado medido (protocolo y fecha por métrica — corte 2026-12-20)
+## Estado medido (protocolo y fecha por métrica — corte 2026-12-21)
 
 Índice en producción **v17**: BioCLIP2 ViT-L/14 congelado (bioclip2.onnx) + k-NN de
 **48.904 referencias / 4.093 taxones** (12.132 png guía + 936 ext_ + 8.961 ext2_ campo +
@@ -14,18 +14,19 @@ canónicas** al deduplicar candidatos de foto. Fecha de despliegue: 2026-12-20.
 
 ### Candidatos de foto (protocolo de producción, leave-one-out)
 
-`responder_foto` recupera k=20 vecinos, canonicaliza con `_nombre_checklist` + binomio de
-especie y muestra hasta 3 especies únicas. Top-1/3/5 de candidatos canónicos y cobertura de
-familia/género de esos candidatos:
+`responder_foto` recupera k=50 vecinos crudos, canonicaliza con `_nombre_checklist` +
+binomio de especie, suma votos ponderados `exp((s-s0)/0,01)` por especie (T5) y muestra
+hasta 3 especies únicas. Top-1/3 de producción por voto; top-5 es el ranking de voto de
+referencia (el agente muestra máximo 3) y la cobertura de familia/género de esos candidatos:
 
-| Benchmark | n | top-1 | top-3 | top-5 | familia top-1/3 | género top-1/3 |
+| Benchmark | n | top-1 | top-3 | top-5 voto (ref.) | familia top-1/3 | género top-1/3 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Guía fija | 11.332 | 55,5% | 76,2% | 82,7% | 95,5 / 99,5 | 81,7 / 92,1 |
-| Campo ext2 | 8.961 | 78,1% | 91,9% | 94,9% | 97,4 / 99,8 | 92,5 / 97,1 |
-| Campo ext3 | 5.773 | 77,8% | 91,6% | 95,3% | 97,3 / 99,7 | 92,5 / 97,7 |
-| GBIF ext4 | 5.032 | 76,4% | 92,9% | 95,9% | 97,9 / 99,8 | 92,3 / 97,9 |
-| GBIF3 ext5 | 9.446 | 77,1% | 92,5% | 95,8% | 97,9 / 99,8 | 91,2 / 97,4 |
-| Vecinos ext6 | 6.624 | 72,6% | 89,4% | 94,1% | 97,1 / 99,7 | 90,5 / 97,4 |
+| Guía fija | 11.332 | 56,6% | 76,7% | 83,4% | 95,8 / 99,6 | 82,4 / 92,0 |
+| Campo ext2 | 8.961 | 78,2% | 92,1% | 94,9% | 97,6 / 99,7 | 92,5 / 97,2 |
+| Campo ext3 | 5.773 | 78,0% | 92,0% | 95,8% | 97,6 / 99,7 | 93,1 / 97,6 |
+| GBIF ext4 | 5.032 | 77,6% | 93,2% | 96,0% | 97,9 / 99,8 | 92,5 / 97,9 |
+| GBIF3 ext5 | 9.446 | 77,9% | 92,8% | 96,1% | 98,2 / 99,7 | 91,4 / 97,4 |
+| Vecinos ext6 | 6.624 | 72,8% | 89,7% | 94,3% | 97,5 / 99,7 | 90,9 / 97,4 |
 
 Tasa declarada al usuario: **60,2%** top-1 crudo LOO del índice completo ("6 de cada 10";
 60,1-60,2% según desempate float32/float64 en 1.893 filas casi empatadas).
@@ -34,11 +35,11 @@ Etiqueta cruda top-1/3 en los mismos benchmarks: guía 49,3/67,2 · campo 57,0/8
 
 ### Flujo completo (candidatos + confirmación)
 
-El 90-95% que interesa es el flujo completo, no top-1 especie. **Techo medido de candidatos**:
-si la especie correcta está entre los 3 candidatos que devuelve producción y una confirmación
-ideal la elige, acierta 91,5-92,9% en campo/ext3/ext4/ext5 (top-3 canónico 91,6-92,9%);
-vecinos ext6 queda en 89,4%; guía fija en 76,2%; ponderado total 87,9% (47.168 consultas) y
-ponderado sin guía 91,6% (35.836). **No existe todavía un conjunto independiente de
+El 90-95% que interesa es el flujo completo, no top-1 especie. **Techo medido de candidatos**
+(voto T5): si la especie correcta está entre los 3 candidatos que devuelve producción y una
+confirmación ideal la elige, acierta 92,0-93,2% en campo/ext3/ext4/ext5; vecinos ext6 queda
+en 89,7%; guía fija en 76,7%; ponderado total 88,3% (47.168 consultas) y ponderado sin guía
+92,0% (35.836). **No existe todavía un conjunto independiente de
 confirmaciones etiquetadas**, y la evidencia de confirmación en el corpus es escasa (planta
 hospedera 0,3% de las clases verdaderas del banco histórico; fila regional 18,2%; caracteres
 regionales 8,2%). Por eso **no se declara 90-95% como acierto confirmado por usuario**: es
@@ -48,13 +49,19 @@ reproducible en `modelos/eval_flujo_confirmacion.json`.
 | Métrica | Benchmark | Consultas | Protocolo | Resultado | Fecha |
 | --- | --- | --- | --- | --- | --- |
 | Foto top-1 declarada ("6 de cada 10") | leave-one-out índice completo | 48.904 | etiqueta cruda | 60,2% | 2026-12-20 |
-| Foto top-1/3/5 candidatos producción | seis benchmarks LOO | 47.168 | k=20 → especie única → máx 3 | tabla superior; ponderado 71,5 / 87,9 / 92,2 | 2026-12-20 |
-| Flujo completo (techo de candidatos) | campo/ext3/ext4/ext5 | 29.212 | top-3 canónico | 92,2%; guía 76,2%; vecinos 89,4%; total 87,9% | 2026-12-20 |
-| Flujo completo con confirmación de usuario | — | — | sin conjunto etiquetado | NO MEDIBLE aún | 2026-12-20 |
+| Foto top-1/3/5 candidatos producción | seis benchmarks LOO | 47.168 | k=50 → voto ponderado por especie → máx 3 | tabla superior; ponderado 72,1 / 88,3 / 92,5 | 2026-12-21 |
+| Flujo completo (techo de candidatos) | campo/ext3/ext4/ext5 | 29.212 | top-3 producción (voto T5) | 92,5%; guía 76,7%; vecinos 89,7%; total 88,3% | 2026-12-21 |
+| Barrido T5 de retrieval (17 variantes + baseline raw) | seis benchmarks LOO | 47.168 | baseline v17 exacto + transforms | voto top-50 T=0,01: +0,3 pooled top-3, +0,4 same-5, +0,6 top-1, sin regresiones; centering/whitening/PCA/QE/DBA pierden | 2026-12-20 |
+| Flujo completo con confirmación de usuario | — | — | sin conjunto etiquetado | NO MEDIBLE aún | 2026-12-21 |
 | Banco histórico re-puntuado | 9.620 filas (imágenes ya no locales) | 9.619 | top-3 almacenado + canon actual | 62,9 / 71,3% (sin Commons 72,6 / 81,9%) | 2026-12-18 |
 | Clave guiada | banco de casos | 9 | respuestas exactas | 9/9 | 2026-12-08 |
 | Banco F-01..F-15 (conducta esperada) | casos con foto+pista reales | 13 ejecutables | POST real al server | 9/13 (3 limitación, 1 parcial) | 2026-12-20 |
 | Confusión en grupos parecidos registrados | fotos de campo nunca vistas | 58 | top-3 canónico | 0% dirigida | 2026-12-14 |
+
+Barrido T5 (`modelos/eval_mejoras_recuperacion.json`, 17 variantes + baseline raw, 3 hilos): centering, remoción
+de PCs, whitening, PCA-256, query expansion y DBA no mejoran (pierden 0,1-4,8 pt top-3);
+CSLS suma +0,3 pooled pero cae 0,4 en web top-3; el voto ponderado sobre top-50 con T=0,01
+sube en los 6 benchmarks sin caídas y se desplegó (k=50, `especies_por_voto`).
 
 Referentes externos para calibrar expectativas (fotos verificadas): mejor app comercial 61%
 top-1 a nivel especie (Royal Entomological Society, Antenna 50(1), 2026). El 90-95% alcanzable

@@ -161,6 +161,32 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   field-like 91.6 (35,836); confirmation set still absent, evidence coverage unchanged;
   banco F re-run real 9/13; declared top-1 60.2%. 90-95% remains a candidate ceiling, not
   user-confirmed accuracy. `metrica.json`, README, notas and this doc closed.
+- [x] **T5 — Retrieval-side improvement sweep on v17 embeddings** — route: inline
+  experiment script + measurement; production write delegated to a bounded writer (failed
+  on provider free usage limit before completion), finished inline with explicit user
+  continuation ("sigue"). Write `scripts/eval_mejoras_recuperacion.py`
+  measuring under the exact v17 canonical protocol (LOO, `_nombre_checklist` + species
+  binomial, unique canon top-1/3/5, production k=20 cap-3) cheap embedding/ranking
+  transforms on the frozen index: mean-centering, top-PC removal (1, 3), regularized PCA
+  whitening (eps 0.1, 1.0), PCA-256 reduction, CSLS hubness correction (k=5,10), alpha-query
+  expansion (k=3,5,10; query-included and pure), database-side augmentation (k=3,5) and
+  similarity-weighted species voting (top-20/50, temperatures). Output per-benchmark +
+  pooled canon top-1/3/5 (6-bench and same-5) vs the raw v17 baseline; raw baseline must
+  reproduce `modelos/eval_flujo_completo.json` within float32 tie tolerance. Deploy a
+  variant only if pooled top-3 (and field-like) gains materially without honest
+  per-benchmark regressions; otherwise record the closed evidence. Checks: protocol
+  reproducibility vs committed evaluator; shape/finite asserts; job runs <=3 threads + nice.
+  Result (2026-12-20 sweep / 2026-12-21 deploy): sweep run on 48,904x768 index, baseline
+  reproduced exact (`max_abs_diff=0.0`), 17 transforms + raw. Negative: centering/top-PC/
+  whitening/PCA-256/QE/DBA lose 0.1-4.8 pooled top-3; CSLS k10 +0.3 pooled but web top-3
+  -0.4 (k5 min bench -0.7). Deployed `vote_m50_T0.01`: weighted species vote
+  exp((s-s0)/0.01) over raw top-50, canonical species, max 3 shown. Pooled6 72.1/88.3/92.5
+  (raw 71.5/88.0/92.2), same5 top-3 88.1, deltas +0.3 top-3 / +0.4 same5 / +0.6 top-1,
+  min bench top-3 +0.2, all 6 benchmarks up top-1 and top-3 (guia 56.6/76.7, campo
+  78.2/92.1, ext3 78.0/92.0, web 77.6/93.2, museo 77.9/92.8, vecinos 72.8/89.7). Fresh
+  evaluators match sweep exactly; field-like 77.0/92.0 (35,836); declared raw top-1
+  unchanged 60.2%; 90-95% still NOT user-confirmed (candidate ceiling only; guia/vecinos
+  below target and next lever is data/domain, not ranking transforms).
 
 ## Progress log
 
@@ -239,3 +265,21 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   flat tail could hide transient failures. If a ronda 14 revisits it, first distinguish
   no-data from API errors, then re-embed new rows (cache resumes by route), re-filter and
   re-fuse; current deployed v17 remains valid for the 7,051 manifest photos fused.
+- L13 (T5 complete, 2026-12-21): `scripts/eval_mejoras_recuperacion.py` sweep finished
+  (458.9 s, 3 threads + nice; 17 transforms + raw; baseline exact max_abs_diff=0.0) and
+  evidence committed (`modelos/eval_mejoras_recuperacion.json/.log`). Decision: deploy
+  `vote_m50_T0.01` (weighted species vote exp((s-s0)/0.01) over raw top-50, canonical
+  species, max 3) because it improved every benchmark non-regressively, though gains are
+  modest (+0.3 pooled top-3, +0.4 same-5, +0.6 top-1). Production changes: `nucleo.py`
+  `K_RECUPERACION_FOTO=50`, `TEMPERATURA_VOTO_FOTO=0.01`, shared `especies_por_voto`;
+  `eval_flujo_completo.py` agent_actual uses the same helper (fresh numbers match sweep
+  exactly: guia 56.6/76.7, campo 78.2/92.1, ext3 78.0/92.0, web 77.6/93.2, museo
+  77.9/92.8, vecinos 72.8/89.7; pooled 72.1/88.3, field-like 77.0/92.0); levels updated
+  (familia 95.8-98.2 top1, genero 82.4-93.1 top1); `eval_flujo_confirmacion.json/.log`
+  refreshed; `eval_mejoras_recuperacion.py` keeps its historical k=20 actual baseline and
+  cross-checks only canon_distinct after deployment. Tests: `votofoto` 6/6, test_nucleo
+  13/13, test_clave 9/9, focalizados de foto verdes. Docs: metrica.json, README, notas-foto
+  updated. Remaining gap: candidate ceiling 92.0-93.2 field benches but guia 76.7,
+  vecinos 89.7, pooled 88.3; confirmation set still absent; next lever ronda 14 data
+  coverage (guide classes with <=5 refs = 1,296 queries) and/or user-labelled confirmation
+  set.
