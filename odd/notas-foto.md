@@ -737,3 +737,56 @@ que las transformaciones baratas de retrieval estan agotadas. El siguiente salto
 de datos/dominio (mas referencias para clases con pocas fotos, p. ej. guia con 1.296
 consultas en clases con <=5 refs totales) y/o de un conjunto independiente de confirmaciones
 etiquetadas, que sigue sin existir: 90-95% no se declara como acierto confirmado.
+
+## Ronda 14: arreglo de ingesta + lote priorizado — indice revertido a v17 (2026-12-21)
+
+Diagnostico (L12 + sondeo): la cola plana de `vecinos13.log` no era solo falta de datos:
+`consultar()` devolvia `[]` ante cualquier excepcion (probable HTTP 429) y no habia pausa
+por request. Ademas iNat devuelve 0 al consultar trinomios/subespecies de la guia pero si
+observaciones al consultar el **binomio de especie del checklist** (`Adelpha irmina tumida`
+crudo 0 vs `Adelpha irmina` 30 nuevas; `Ancyluris mira furia` 0 vs 13).
+
+Cambios de codigo (ronda 14): `scripts/ingestar_vecinos.py` consulta por
+`nombre_busqueda(clase)` (binomio canonico), lanza `ErrorAPI` explicito con reintentos y
+backoff en 429/5xx/timeout, aplica throttle de 0,7 s por request, aborta tras 3 errores
+consecutivos y registra contadores; anade `--prioridad guia-pobres` (690 etiquetas con
+>=2 png de guia y <=5 refs totales) y `--max-clases`; deduplica `obs_id` entre etiquetas.
+`scripts/ronda13_pipeline.py`: re-ejecucion segura sobre indice con `ext6_` ya fusionados
+(excluye auto-match, conserva filas fusionadas, reconstruye todo `ext6_` desde cache).
+Nuevo `tests/test_ronda14.py` (7/7, TDD RED->GREEN): binomio, prioridad, 429 con
+reintento, error persistente != lista vacia. Backup `modelos/backup_v17/`.
+
+Ingesta real priorizada (nice, I/O bound): 690 clases, 2.508 fotos nuevas licenciadas
+(6 del smoke + 2.502 del lote), 0 errores API, 1.923 respuestas sin datos. Pipeline con 3
+hilos + nice: 2.508 embebidas en 2.015 s (~1,24 img/s), filtro 8.996 guardadas / 563
+descartadas (2.372 nuevas), indice temporal 51.276 refs. Las fotos nuevas son consistentes
+con el centroide de produccion de su clase (p10/p50/p90 = 0,805/0,869/0,921; sin evidencia
+de ruido de etiqueta).
+
+Medicion exacta mismo protocolo sobre los 40.544 queries fijos (guia/campo/ext3/web/museo,
+T5 v17 vs temporal 51.276):
+
+| Benchmark | v17 top1/3 | ronda14 top1/3 | top1 +/- | top3 +/- |
+| --- | --- | --- | --- | --- |
+| Guia fija (11.332) | 56,57 / 76,68 | 56,71 / 77,00 | +16 / -0 | +41 / -4 |
+| Campo ext2 (8.961) | 78,17 / 92,08 | 78,17 / 92,14 | +35 / -35 | +40 / -34 |
+| Ext3 (5.773) | 78,00 / 92,00 | 77,98 / 91,79 | +12 / -13 | +9 / -21 |
+| Web ext4 (5.032) | 77,56 / 93,20 | 77,29 / 93,12 | +1 / -15 | +5 / -9 |
+| Museo ext5 (9.446) | 77,95 / 92,81 | 77,64 / 92,66 | +27 / -56 | +14 / -28 |
+| Total fijo (40.544) | 71,98 / 88,07 | 71,91 / 88,10 | -28 neto | +13 neto |
+
+Subconjunto objetivo (690 etiquetas con <=5 refs): guia 41,0/60,7 -> 41,6/62,6 (n=1.852),
+campo 46,5/62,0 -> 58,0/75,5 (n=200), museo 38,5/50,0 -> 53,8/73,1 (n=26): las clases
+pobres mejoran claro en fotos de campo, pero el efecto neto global es plano/tirando a
+negativo en top-1 (-28 de 40.544, McNemar ~p=0,05) y no cumple la vara "sin regresiones o
+claramente positivo".
+
+Decision: **no desplegar; indice restaurado a v17** (`modelos/backup_v17/`, 48.904
+archivos alineados con labels, hashes iguales a HEAD, copias `ext6_` nuevas retiradas de
+`tiles/`, artefactos de evaluacion revertidos). Se conservan: correcciones de
+`ingestar_vecinos.py` y `ronda13_pipeline.py`, `tests/test_ronda14.py`, fotos descargadas y
+filas 7.052-9.559 del manifiesto + caches en `agente-datos` (no versionado), y
+`modelos/backup_v17/`. Aviso: el manifiesto actual incluye las filas de ronda 14; re-ejecutar
+`ronda13_pipeline.py` las re-fusionaria salvo que se recorte el manifiesto o se filtre.
+Conclusion honesta: anadir referencias a clases pobres no mueve el techo global; el cuello
+sigue en confirmacion/cobertura y 90-95% sigue sin ser acierto confirmado por usuario.

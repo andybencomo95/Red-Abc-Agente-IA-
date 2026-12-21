@@ -136,6 +136,19 @@ def main():
     Mb = np.load(RAIZ / "modelos" / "tiles_embeds.npy")
     M3, rutas3 = cargar_g3()
     assert len(M3) == len(rutas3), "cache vecinos desalineado"
+    # Orden actual de tiles (debe alinear con tiles_labels.json): identifica filas ext6_
+    # ya fusionadas en produccion (v17+) para no compararlas contra si mismas al re-ejecutar.
+    orden_tiles = []
+    for carpeta in sorted(TILES.iterdir()):
+        if carpeta.is_dir():
+            for a in sorted(carpeta.iterdir()):
+                if a.suffix.lower() in (".png", ".jpg", ".jpeg"):
+                    orden_tiles.append(a)
+    assert len(orden_tiles) == len(etiquetas), (len(orden_tiles), len(etiquetas))
+    prod_por_archivo = {}
+    for j, a in enumerate(orden_tiles):
+        if a.name.startswith("ext6_"):
+            prod_por_archivo[(a.parent.name.replace("_", " "), a.name)] = j
     por_clase_prod = defaultdict(list)
     for j, e in enumerate(etiquetas):
         por_clase_prod[e].append(j)
@@ -148,7 +161,9 @@ def main():
         clase = r.split("/")[0]
         carpeta = clase.replace(" ", "_")
         cands = [c for c in por_carpeta.get(carpeta, []) if c != i]
-        propios = por_clase_prod.get(clase, [])
+        idx_ext6 = prod_por_archivo.get((clase, f"ext6_{Path(r).name}"))
+        ya_fusionada = idx_ext6 is not None
+        propios = [j for j in por_clase_prod.get(clase, []) if j != idx_ext6]
         sims_nuevos = (M3[cands] @ M3[i]) if cands else np.array([0.0])
         sims_prod = (Mb[propios] @ M3[i]) if propios else np.array([0.0])
         dup = max(float(sims_nuevos.max()) if len(cands) else 0.0,
@@ -163,7 +178,9 @@ def main():
             consistente = sc >= max(mediana - MARGEN, PISO)
         else:
             sc, consistente = -1.0, True
-        decision = "descartada" if (dup or not consistente) else "guardada"
+        # una ruta ya fusionada se conserva (no se expulsa del indice en re-ejecuciones)
+        decision = ("guardada" if ya_fusionada or not (dup or not consistente)
+                    else "descartada")
         filas_csv.append({"clase": clase, "archivo": Path(r).name, "sim": round(sc, 4),
                           "decision": decision})
         if decision == "guardada":
@@ -202,10 +219,14 @@ def main():
     rutas_g3 = json.loads((RAIZ / "modelos" / "g3_rutas.json").read_text(encoding="utf-8"))
     pos5 = {(r.split("/")[0].replace(" ", "_"), f"ext5_{Path(r).name}"): i
             for i, r in enumerate(rutas_g3)}
+    # reconstruccion: todo ext6_ presente en tiles debe tener su ruta en el manifiesto
+    # (v17 + nuevas aprobadas); no depender solo de 'aprobadas' en re-ejecuciones.
     pos6 = {}
-    for i in aprobadas:
-        r = rutas3[i]
-        pos6[(r.split("/")[0].replace(" ", "_"), f"ext6_{Path(r).name}")] = i
+    for i, r in enumerate(rutas3):
+        clase = r.split("/")[0]
+        clave = (clase.replace(" ", "_"), f"ext6_{Path(r).name}")
+        if (TILES / clave[0] / clave[1]).exists():
+            pos6[clave] = i
     # las 9 copias del curador son PNG dentro de class folders: su vector sale de
     # curador_vecs.json, NO del consumo secuencial de bio (si no, desalinean).
     curador = json.loads((RAIZ / "modelos" / "curador_vecs.json").read_text(encoding="utf-8"))

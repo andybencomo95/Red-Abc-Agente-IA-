@@ -188,6 +188,52 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   unchanged 60.2%; 90-95% still NOT user-confirmed (candidate ceiling only; guia/vecinos
   below target and next lever is data/domain, not ranking transforms).
 
+- [x] **T6 — Ronda 14: unlock low-coverage neighbor refs (ingest fix + prioritized batch)** —
+  route: inline (script fix + bounded real ingest; subagent unavailable: provider free
+  usage limit). Evidence from L12/probe (2026-12-21): `ingestar_vecinos.py` flat tail was
+  ambiguous; iNat returns valid licensed new observations for tail classes (e.g. `Siseme
+  neurodes`: 40 results / 29 licensed-new across probed countries), while trinomial /
+  subspecies labels return 0 when queried raw but abundant species-level results when
+  queried by checklist species binomial (`Adelpha irmina tumida` raw 0 vs `Adelpha irmina`
+  30 new in 3 countries; `Ancyluris mira furia` raw 0 vs `Ancyluris mira` 13; `Batesia
+  hypochlora hypoxantha` raw 0 vs `Batesia hypochlora` 43). Fix `consultar()` to separate
+  API errors from empty data (explicit `ErrorAPI`, retry+backoff on 429/5xx/timeouts,
+  per-request throttle ~0.7 s, abort after 3 consecutive failed classes, counters/log);
+  query by `nombre_busqueda(clase)` = checklist species binomial; add accepted `obs_id` to
+  `vistas` to avoid cross-label duplicates. Add `--prioridad guia-pobres` (guide PNG-
+  eligible labels with total production refs <=5: 690 labels / 1,852 queries; 312 are
+  trinomials) and `--max-clases` for bounded batches. Harden `ronda13_pipeline.py` rerun
+  (exclude self-match from dup check, keep already-fused ext6 rows, map all existing ext6
+  files from cache) because v17 index now contains ext6 rows. Tests: new
+  `tests/test_ronda14.py` (canonical query binomial + mocked 429 retry / ErrorAPI vs empty
+  distinction) TDD RED->GREEN. Run prioritized ingest with nice (I/O bound), then
+  `ronda13_pipeline.py` with <=3 threads + nice (embed/filter/fuse); re-run fresh
+  `eval_flujo_completo.py` / `eval_flujo_confirmacion.py`; deploy only if non-regressive
+  or clearly positive; update metrica/README/notas/task doc; record RDD assessment.
+  Honesty: added refs are species-level iNat photos from neighbor countries stored in the
+  original label folder; subspecies distinction is not claimed; 90-95% still not
+  user-confirmed. Checks: test_ronda14, test_nucleo, test_clave; manifest consistency;
+  per-benchmark deltas; rollback backup v17.
+  **Result (2026-12-21): index NOT deployed, reverted to v17.** Ingest wrote 2,508 new
+  licensed photos (+6 smoke) into 690 target classes (0 API errors, 1,923 empty-country
+  responses); pipeline embedded 2,508 new in 2,015 s and kept 2,372 (8,996 total ext6 /
+  51,276 refs). Exact same-protocol comparison on the 40,544 fixed-benchmark queries
+  (guia/campo/ext3/web/museo): top-1 71.98→71.91 (-28 net), top-3 88.07→88.10 (+13 net).
+  Per benchmark: guia 56.57/76.68→56.71/77.00 (top1 +16/-0, top3 +41/-4); campo
+  78.17/92.08→78.17/92.14; ext3 78.00/92.00→77.98/91.79; web 77.56/93.20→77.29/93.12;
+  museo 77.95/92.81→77.64/92.66. Targeted subset (690 labels): guia 41.0/60.7→41.6/62.6
+  (n=1,852), campo 46.5/62.0→58.0/75.5 (n=200), museo 38.5/50.0→53.8/73.1 (n=26). New
+  refs are consistent with their class production centroid (p10/p50/p90 = 0.805/0.869/
+  0.921), so no label-noise evidence. Since the net effect is flat/slightly negative on
+  top-1 and fails the "non-regressive or clearly positive" bar, tiles were restored to
+  v17 (new 2,372 ext6 copies removed; 48,904 files align with backup_v17 labels;
+  `tiles_embeds.npy`/`tiles_labels.json` match HEAD) and eval artifacts reverted. Kept:
+  `scripts/ingestar_vecinos.py` fixes, `ronda13_pipeline.py` rerun hardening,
+  `tests/test_ronda14.py` (7/7), downloaded photos + manifest rows 7,052-9,559 and
+  vecinos/vec_raw caches in `agente-datos` (untracked), `modelos/backup_v17/`. Caveat:
+  the manifest now includes ronda 14 rows, so re-running `ronda13_pipeline.py` re-fuses
+  them unless trimmed or filtered; reproducing v17 requires `modelos/backup_v17/`.
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.
