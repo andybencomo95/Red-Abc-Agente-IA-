@@ -343,3 +343,21 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   receipt review); RDD left enabled, no disable. Independent 4R verification via
   subagent unavailable (free usage limit), so verification is parent-run tests +
   evaluator cross-check against the sweep (exact match).
+- L15 (T6 complete, 2026-12-21): ronda 14 ingest fix + prioritized batch committed in
+  `2439105` (`fix(vecinos): query checklist binomial with API retry/priority batch; ronda 14
+  evaluated, v17 kept`), including scripts, tests, task doc and notas. Real batch: 690
+  target classes, 2,508 new licensed photos (+6 smoke), 0 API errors; pipeline embedded
+  2,508 in 2,015 s at ~1.24 img/s, filter kept 2,372 (8,996 total ext6), temporary index
+  51,276 refs. Exact fixed-benchmark comparison (40,544 queries): old 71.98/88.07 vs
+  71.91/88.10 top1/top3 (top1 net -28, top3 net +13); guia 56.57/76.68 -> 56.71/77.00;
+  targeted 690 labels improved on field photos (campo 46.5/62.0 -> 58.0/75.5 n=200;
+  museo 38.5/50.0 -> 53.8/73.1 n=26; guia 41.0/60.7 -> 41.6/62.6 n=1,852). New refs match
+  class production centroids (p10/p50/p90 = 0.805/0.869/0.921). Decision: not non-regressive
+  overall, so index reverted to v17 (backup_v17; 2,372 new ext6 copies removed; 48,904
+  tiles aligned with backup labels; tests/test_ronda14 7/7, test_nucleo 13/13, test_clave
+  9/9). RDD mode remains `on`; `gentle-ai review assess --agent opencode --base-ref 619bace
+  --committed-only --json` returns `risk=high` / `unassessable` (OpenCode runtime not
+  eligible for immutable receipt review); no disable. Ronda 14 data/caches retained in
+  `agente-datos` (ignored); manifest rows 7,052-9,559 must be trimmed or filtered before
+  any rerun of `ronda13_pipeline.py` if v17 reproduction is wanted. 90-95% still NOT
+  user-confirmed; candidate ceiling remains v17 (pooled 88.3 top-3, field-like 92.0).
