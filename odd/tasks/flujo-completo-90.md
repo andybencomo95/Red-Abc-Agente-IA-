@@ -283,3 +283,17 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   vecinos 89.7, pooled 88.3; confirmation set still absent; next lever ronda 14 data
   coverage (guide classes with <=5 refs = 1,296 queries) and/or user-labelled confirmation
   set.
+- L14 (T5 commit + RDD assessment, 2026-12-21): T5 deployed in commit `7485515`
+  (`feat(foto): rank candidates by weighted species vote over k=50 neighbors (T5)`),
+  staging only the 14 intended paths; `modelos/backup_v16/`, `ronda13_run.log`,
+  `vec_rutas.json`, `vecinos13.log` kept untracked. Banco F re-run real against the
+  server after T5: 9/13 pass (F-01,02,04,05,06,07,08,14,15; 3 limitacion F-09/10/11,
+  1 parcial F-13, 1 no ejecutable F-12) — unchanged behavior. Final tests: test_nucleo
+  13/13, test_clave 9/9, votofoto 6/6, fotodedup/fototres/lookalikecola/fotosubespecie/
+  nomariposa/fotosinonimos/integracion/equiv green; `refina` 1/3 is a pre-existing
+  text-handler failure unrelated to T5 (unchanged code paths). RDD mode `on` (global);
+  `gentle-ai review assess --agent opencode --base-ref de67d78 --committed-only --json`
+  returns `risk=high` / `unassessable` (OpenCode runtime not eligible for immutable
+  receipt review); RDD left enabled, no disable. Independent 4R verification via
+  subagent unavailable (free usage limit), so verification is parent-run tests +
+  evaluator cross-check against the sweep (exact match).
