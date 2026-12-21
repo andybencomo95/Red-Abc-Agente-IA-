@@ -387,3 +387,18 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   `agente-datos` (ignored); manifest rows 7,052-9,559 must be trimmed or filtered before
   any rerun of `ronda13_pipeline.py` if v17 reproduction is wanted. 90-95% still NOT
   user-confirmed; candidate ceiling remains v17 (pooled 88.3 top-3, field-like 92.0).
+- L16 (T7 complete, 2026-12-21): cap 3 -> 5 deployed in commit `9b43a7e`
+  (`feat(foto): show up to 5 candidates and fix lookalike genus lookup (T7)`).
+  Fresh v17 LOO eval (48,904 refs): top-1/top-3 unchanged (additive); top-5 per benchmark
+  guia 83.4 / campo 94.9 / ext3 95.8 / web 96.0 / museo 96.1 / vecinos 94.3; pooled 47,168
+  top-1/3/5 = 72.1/88.3/92.5; field-like 35,836 = 77.0/92.0/95.4. Banco F real against the
+  server exposed a pre-existing KeyError in the lookalike lookup (unregistered genus member
+  ranked first, e.g. `Caligo telamonius`) -> HTTP 500; fixed to use the first registered
+  group member, test `lookalikegenero` added TDD (RED KeyError -> GREEN), banco F re-run
+  9/13 with no crash (F-10 now responds genus Caligo; F-11 candidates). Tests: test_nucleo
+  13/13, test_clave 9/9, votofoto 6/6, focalizados green, test_ronda14 OK. RDD mode stays
+  `on`; `gentle-ai review assess --agent opencode --base-ref 4f3b9af --committed-only
+  --json` returns `risk=high` / `unassessable` (OpenCode runtime not eligible for immutable
+  receipt review; review_due=true); no disable. Honesty unchanged: top-5 is candidate
+  ceiling with ideal confirmation, not a user-confirmed rate; 90-95% still NOT
+  user-confirmed (no independent labelled confirmation set).
