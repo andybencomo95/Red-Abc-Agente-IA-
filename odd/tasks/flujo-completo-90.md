@@ -453,4 +453,8 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   labelled confirmation set, so 90-95% is still NOT user-confirmed. Fresh
   `eval_flujo_completo.py` rerun matched T7 numbers and refreshed its protocol string.
   Tests: test_confirmacion 13/13, test_nucleo 13/13, test_clave 9/9, test_ronda14 OK. RDD
-  mode stays `on`; assessment run after commit.
+  mode stays `on`; `gentle-ai review assess --agent opencode --base-ref a7eb367
+  --committed-only --json` returns `risk=high` / `unassessable` (OpenCode runtime not
+  eligible for immutable receipt review; review_due=true); no disable. Deployed in commit
+  `71daa8a` (`feat(confirmacion): simulate corpus regional/plant confirmation and fix
+  word-boundary region hints (T8)`).
