@@ -48,11 +48,25 @@ regionales 8,2%). Por eso **no se declara 90-95% como acierto confirmado por usu
 techo de candidatos con confirmación ideal, no una tasa de confirmación medida. Detalle
 reproducible en `modelos/eval_flujo_confirmacion.json`.
 
+**Confirmación simulada con evidencia de corpus (T8, `modelos/eval_confirmacion_flujo.json`)**:
+sobre las consultas LOO cuya especie verdadera tiene fila regional en el corpus (25,0% de
+47.168; sin guía 25,7%), la foto sola acierta top-1 79,7% y el techo ideal top-5 es 95,9%;
+aplicando la regla combinada de producción (intersección con las especies votadas por la
+foto, orden de foto, fallback top-1) la confirmación regional simulada acierta 93,9% de los
+ensayos de pista (sin guía 94,9%) y retiene la especie verdadera en 99,3%. La evidencia de
+planta hospedera cubre solo 0,6% de las consultas. La pista se deriva del corpus para la
+especie verdadera, así que es una **cota superior optimista** para un usuario que acierta la
+pista, no una tasa de confirmación medida; el 75% restante no tiene evidencia regional y
+sigue dependiendo del techo de candidatos. También se corrigió `region_de_texto` para que
+los alias de región coincidan solo como palabra completa (antes "calidad" -> Cali,
+"procesar" -> Cesar).
+
 | Métrica | Benchmark | Consultas | Protocolo | Resultado | Fecha |
 | --- | --- | --- | --- | --- | --- |
 | Foto top-1 declarada ("6 de cada 10") | leave-one-out índice completo | 48.904 | etiqueta cruda | 60,2% | 2026-12-20 |
 | Foto top-1/3/5 candidatos producción | seis benchmarks LOO | 47.168 | k=50 → voto ponderado por especie → máx 5 | tabla superior; ponderado 72,1 / 88,3 / 92,5 | 2026-12-21 |
 | Flujo completo (techo de candidatos) | campo/ext3/ext4/ext5/vecinos | 35.836 | top-5 producción (voto T5, T7) | 94,3-96,1%; guía 83,4%; total 92,5% | 2026-12-21 |
+| Confirmación simulada (región de corpus) | consultas con fila regional (25,0% de 47.168) | 18.495 ensayos de pista | pista derivada del corpus para la especie verdadera; regla combinada de producción | foto top-1 79,7% -> 93,9% top-1; techo top-5 95,9% (cota superior optimista) | 2026-12-21 |
 | Barrido T5 de retrieval (17 variantes + baseline raw) | seis benchmarks LOO | 47.168 | baseline v17 exacto + transforms | voto top-50 T=0,01: +0,3 pooled top-3, +0,4 same-5, +0,6 top-1, sin regresiones; centering/whitening/PCA/QE/DBA pierden | 2026-12-20 |
 | Flujo completo con confirmación de usuario | — | — | sin conjunto etiquetado | NO MEDIBLE aún | 2026-12-21 |
 | Banco histórico re-puntuado | 9.620 filas (imágenes ya no locales) | 9.619 | top-3 almacenado + canon actual | 62,9 / 71,3% (sin Commons 72,6 / 81,9%) | 2026-12-18 |

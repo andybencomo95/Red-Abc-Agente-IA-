@@ -7,7 +7,7 @@
   "K": 256,
   "embedding_dim": 768
  },
- "protocol": "leave-one-out; self similarity=-10; _nombre_checklist then species binomial (first two tokens); canon_distinct=first neighbour appearance; agent_actual k=50 -> weighted species vote exp((s-s0)/0.01) -> max 3; levels via checklist",
+ "protocol": "leave-one-out; self similarity=-10; _nombre_checklist then species binomial (first two tokens); canon_distinct=first neighbour appearance; agent_actual k=50 -> weighted species vote exp((s-s0)/0.01) -> max 5; levels via checklist",
  "benchmarks": {
   "guia": {
    "n": 11332,
@@ -460,5 +460,5 @@
    }
   }
  },
- "elapsed_s": 29.4
+ "elapsed_s": 32.6
 }

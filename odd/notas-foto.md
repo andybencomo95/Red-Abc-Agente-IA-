@@ -827,3 +827,34 @@ en la foto de polilla), lanzaba `KeyError` -> HTTP 500 en `/api/foto`. Corregido
 elegir el primer miembro registrado del grupo (fallback `miembros[0]`); test TDD nuevo
 `test_foto_lookalike_genero_no_registrado` (`lookalikegenero`) y banco F re-ejecutado:
 9/13 pasan, sin caida (F-10 ahora responde genero Caligo; F-11 candidatos Danaus).
+
+## T8: confirmación simulada con evidencia de corpus y detección de región (2026-12-21)
+
+Objetivo: medir el paso de confirmación (región/planta) con la evidencia que el corpus
+realmente tiene, y corregir la detección de región en texto libre. `region_de_texto`
+(en `agente/regiones.py`) coincidía aliases como subcadenas: "calidad" -> Cali/Valle del
+Cauca, "procesar" -> Cesar, "bugambilia" -> Buga. Ahora usa límites de palabra
+(`(?<![a-z0-9])alias(?![a-z0-9])` sobre texto normalizado); TDD
+`tests/test_confirmacion.py`: 13/13 (RED 10/13 -> GREEN), `test_clave` 9/9 intacto.
+
+Evaluador nuevo `scripts/eval_confirmacion_flujo.py` (v17 LOO, 47.168 consultas, 27 s):
+- Foto de producción (voto k=50, T=0,01, top-5): pooled top-1/top-5 72,1/92,5; sin guía
+  77,0/95,4 (idéntico a T7).
+- Evidencia regional (`caracteres_regionales.csv`, región distinta de "Colombia"): cubre
+  11.794 consultas pooled = 25,0% (sin guía 25,7%); 18.495 ensayos pista (varias regiones
+  por especie).
+- Sobre consultas cubiertas: foto top-1 79,7%; techo ideal top-5 95,9% (sin guía 97,1%);
+  la confirmación regional simulada con la regla de producción (intersección con las
+  especies votadas por la foto, orden de foto, fallback top-1) acierta 93,9% de los
+  ensayos (variante solo top-5: 92,7%; sin guía 94,9/94,2); retiene la especie verdadera
+  en 99,3% de ensayos (top-5: 96,5%); 2,52 especies retenidas por ensayo.
+- Planta hospedera (`hospederas.py`): cubre solo 0,6% de consultas (284; sin guía 225);
+  demasiado escasa para mover nada (top-1 condicional 100% con 1,0 especie retenida).
+
+Honestidad: la pista simulada se deriva de la evidencia del corpus PARA LA ESPECIE
+VERDADERA, así que es una cota superior optimista para un usuario que da la pista correcta,
+no una tasa de confirmación medida; 75% de las consultas no tiene evidencia regional; no
+existe conjunto independiente de confirmaciones etiquetadas. 90-95% sigue SIN ser acierto
+confirmado por usuario. `eval_flujo_completo.py` actualizó su cadena de protocolo (decía
+max 3) para leer K/T/MAX; re-ejecución fresca reprodujo los números T7. Salida:
+`modelos/eval_confirmacion_flujo.json` y `.log`.

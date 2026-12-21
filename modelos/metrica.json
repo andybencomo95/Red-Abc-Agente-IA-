@@ -147,7 +147,7 @@
    },
    "confirmacion_usuario": {
     "medible": false,
-    "motivo": "no existe conjunto independiente de confirmaciones etiquetadas; evidencia en corpus escasa",
+    "motivo": "no existe conjunto independiente de confirmaciones etiquetadas; evidencia en corpus escasa (region 25% de consultas LOO, planta 0,6%); la simulacion T8 es cota superior optimista, no tasa medida",
     "cobertura_clases_verdaderas_banco_historico": {
      "clases": 2285,
      "con_planta_hospedera": 7,
@@ -166,7 +166,9 @@
    "fuentes": [
     "modelos/eval_flujo_completo.json",
     "modelos/eval_flujo_confirmacion.json",
-    "modelos/eval_mejoras_recuperacion.json"
+    "modelos/eval_mejoras_recuperacion.json",
+    "modelos/eval_confirmacion_flujo.json",
+    "modelos/eval_confirmacion_flujo.log"
    ],
    "conclusion": "techo de candidatos (agent_actual max 5, voto T5/T7): top-5 94,3-96,1% en campo/ext3/web/museo/vecinos; guia 83,4%; ponderado 92,5% (sin guia 95,4%). Con el tope anterior de 3: 92,0-93,2% en campo/ext3/web/museo, vecinos 89,7%, guia 76,7%, ponderado 88,3% (sin guia 92,0%). No se declara 90-95% como acierto confirmado por usuario.",
    "t5_vs_v17": {
@@ -203,6 +205,48 @@
      "modelos/eval_flujo_confirmacion.json"
     ],
     "honestidad": "techo de candidatos con confirmacion ideal, no tasa de confirmacion de usuario; 90-95% sigue sin conjunto independiente etiquetado"
+   },
+   "confirmacion_simulada": {
+    "fecha": "2026-12-21",
+    "protocolo": "LOO v17; voto ponderado k=50 T=0,01; pista regional derivada de caracteres_regionales.csv (region distinta de Colombia) para la especie verdadera; regla combinada de produccion (interseccion con las especies votadas por la foto, orden de foto, fallback top-1); variante restringida a top-5; cota superior optimista, NO tasa de confirmacion de usuario",
+    "pooled": {
+     "n": 47168,
+     "photo_top1": 72.1,
+     "photo_top5": 92.5,
+     "regional_queries_covered": 11794,
+     "regional_coverage_pct": 25.0,
+     "regional_hint_trials": 18495,
+     "covered_photo_top1": 79.7,
+     "covered_ceiling_top5": 95.9,
+     "prod_full_top1_pct_of_trials": 93.9,
+     "cons_top5_top1_pct_of_trials": 92.7,
+     "true_retained_full_pct_of_trials": 99.3,
+     "avg_retained_species_per_trial": 2.52,
+     "host_plant_coverage_pct": 0.6,
+     "host_plant_queries_covered": 284
+    },
+    "pooled_sin_guia": {
+     "n": 35836,
+     "photo_top1": 77.0,
+     "photo_top5": 95.4,
+     "regional_queries_covered": 9226,
+     "regional_coverage_pct": 25.7,
+     "regional_hint_trials": 14501,
+     "covered_photo_top1": 82.7,
+     "covered_ceiling_top5": 97.1,
+     "prod_full_top1_pct_of_trials": 94.9,
+     "cons_top5_top1_pct_of_trials": 94.2,
+     "true_retained_full_pct_of_trials": 99.5,
+     "avg_retained_species_per_trial": 2.35,
+     "host_plant_coverage_pct": 0.6,
+     "host_plant_queries_covered": 225
+    },
+    "region_de_texto_fix": "limites de palabra; corrige falsos positivos calidad->Cali, procesar->Cesar, bugambilia->Buga",
+    "evidencia": [
+     "modelos/eval_confirmacion_flujo.json",
+     "modelos/eval_confirmacion_flujo.log"
+    ],
+    "honestidad": "cota superior optimista: la pista se deriva del corpus para la especie verdadera; 75% de consultas sin evidencia regional; sin conjunto independiente etiquetado; 90-95% NO es acierto confirmado por usuario"
    }
   }
  },

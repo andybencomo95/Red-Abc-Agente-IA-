@@ -256,7 +256,8 @@ def main():
                   "K": K, "embedding_dim": int(matriz.shape[1])},
         "protocol": ("leave-one-out; self similarity=-10; _nombre_checklist then species "
                      "binomial (first two tokens); canon_distinct=first neighbour appearance; "
-                     "agent_actual k=50 -> weighted species vote exp((s-s0)/0.01) -> max 3; "
+                     f"agent_actual k={K_RECUPERACION_FOTO} -> weighted species vote "
+                     f"exp((s-s0)/{TEMPERATURA_VOTO_FOTO}) -> max {MAX_CANDIDATOS_FOTO}; "
                      "levels via checklist"),
         "benchmarks": {},
     }

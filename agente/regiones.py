@@ -4,6 +4,7 @@ Only taxa present in the 2021 checklist are kept, so the agent never answers wit
 not registered; regional rows for unregistered names are dropped here, not at answer time.
 """
 import csv
+import re
 import unicodedata
 from pathlib import Path
 
@@ -30,9 +31,14 @@ def norm(texto):
 
 
 def region_de_texto(texto):
+    """Department/region named in free text, if any.
+
+    T8: aliases match as whole words only, so "calidad" no longer resolves to Cali,
+    "procesar" to Cesar, or "bugambilia" to Buga.
+    """
     t = norm(texto)
     for alias, region in sorted(ALIAS.items(), key=lambda kv: -len(kv[0])):
-        if alias in t:
+        if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", t):
             return region
     return None
 

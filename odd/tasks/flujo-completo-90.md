@@ -260,6 +260,42 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   13/13, test_clave 9/9, votofoto 6/6, idea/focalizados verdes, test_ronda14 OK. RDD:
   `high`/`unassessable` (OpenCode not eligible), no disable.
 
+- [x] **T8 — Medir confirmación real (región/planta) y endurecer detección de región** —
+  route: inline (new confirmation-simulation evaluator + small `regiones.py` bugfix +
+  test; bounded scope, no research needed beyond evidence already mapped). Rationale:
+  T7 measured the candidate ceiling (top-5 pooled 92.5% / field-like 95.4%) with ideal
+  confirmation, but there is no measured confirmation step. Existing corpus confirmation
+  evidence is sparse (`eval_flujo_confirmacion.json`: host plant 0.3%, regional row 18.2%,
+  regional characters 8.2% of 2,285 true classes). `region_de_texto` also matches aliases
+  as substrings ("calidad" -> Valle del Cauca, "procesar" -> Cesar, "bugambilia" -> Valle),
+  which can misfire confirmation. Changes: new `scripts/eval_confirmacion_flujo.py`
+  (LOO simulation using production weighted vote + Regional/hospederas evidence: coverage
+  and top-1 of production-style combined answer over 50 voted species intersected with
+  evidence, a conservative top-5-filtered variant with fallback to photo top-1, plant
+  hint similarly; pooled and field-like; honest upper-bound caveat); fix `agente/regiones.py`
+  word-boundary alias matching; `tests/test_confirmacion.py`; refresh
+  `eval_flujo_completo.json` protocol string (still said max 3); README, metrica.json,
+  notas, task doc. Checks: test_confirmacion, test_nucleo (13), test_clave (9),
+  eval_confirmacion_flujo, eval_flujo_completo, RDD assessment, commit. Honesty: no
+  independent labelled user-confirmation set; simulated hint is corpus-derived for the
+  true species and measures a corpus confirmation upper bound, not confirmed accuracy.
+  Result: `region_de_texto` now matches aliases as whole words; TDD `tests/test_confirmacion.py`
+  13/13 (RED 10/13: "calidad", "procesar", "bugambilia" falsely resolved; GREEN after fix);
+  `test_clave` 9/9 unaffected. `scripts/eval_confirmacion_flujo.py` (27 s, 3 threads, v17
+  LOO 47,168 queries): photo top-1/top-5 pooled 72.1/92.5, field-like 77.0/95.4 (same as
+  T7). Regional evidence covers 11,794 pooled queries (25.0%; field-like 25.7%) with
+  18,495 hint trials. On covered queries: ideal top-5 ceiling 95.9% (field-like 97.1%)
+  vs photo top-1 79.7% (82.7%); simulated regional confirmation reaches 93.9% of trials
+  with the production rule (top-5-only 92.7%; field-like 94.9/94.2), retains the true
+  species in 99.3% of trials (top-5: 96.5%), average 2.52 retained species per trial.
+  Host-plant evidence covers only 0.6% of queries (284; field-like 225), too sparse to
+  matter (conditional top-1 100% with 1.0 retained species). Honest caveat: the hint is
+  derived from corpus evidence for the true species (optimistic upper bound for a correct
+  user hint), 75% of queries have no regional evidence, and there is no independent
+  labelled user-confirmation set; 90-95% remains NOT user-confirmed. Fresh
+  `eval_flujo_completo.py` rerun reproduced T7 numbers with the refreshed protocol string
+  (now reads K/T/MAX constants).
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.
@@ -402,3 +438,19 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   receipt review; review_due=true); no disable. Honesty unchanged: top-5 is candidate
   ceiling with ideal confirmation, not a user-confirmed rate; 90-95% still NOT
   user-confirmed (no independent labelled confirmation set).
+- L17 (T8 complete, 2026-12-21): regional-hint detection hardened and confirmation simulated.
+  `agente/regiones.py` `region_de_texto` now matches aliases with word boundaries (fixes
+  "calidad"->Cali, "procesar"->Cesar, "bugambilia"->Buga false positives); TDD
+  `tests/test_confirmacion.py` 13/13 (RED 10/13 -> GREEN). New
+  `scripts/eval_confirmacion_flujo.py` (27 s, 3 threads, v17 LOO 47,168) simulates the
+  confirmation step with corpus-derived hints: photo pooled top-1/top-5 72.1/92.5
+  (field-like 77.0/95.4); regional evidence covers 25.0% of queries (18,495 hint trials);
+  on covered queries photo top-1 79.7% vs ideal top-5 ceiling 95.9%, simulated regional
+  confirmation (production intersection rule) 93.9% of trials (top-5-only 92.7%;
+  field-like 94.9/94.2), true species retained 99.3%; host-plant evidence covers 0.6%.
+  Honest limits: hints are derived from corpus evidence for the true species (upper bound,
+  not a measured confirmation rate); 75% of queries lack regional evidence; no independent
+  labelled confirmation set, so 90-95% is still NOT user-confirmed. Fresh
+  `eval_flujo_completo.py` rerun matched T7 numbers and refreshed its protocol string.
+  Tests: test_confirmacion 13/13, test_nucleo 13/13, test_clave 9/9, test_ronda14 OK. RDD
+  mode stays `on`; assessment run after commit.
