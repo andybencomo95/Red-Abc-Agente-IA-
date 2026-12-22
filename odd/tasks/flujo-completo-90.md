@@ -528,3 +528,29 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   test_ronda14 OK. RDD mode stays `on`; `gentle-ai review assess --agent opencode --base-ref
   1c649c8 --committed-only --json` returns `risk=high` / `unassessable` (OpenCode runtime
   not eligible for immutable receipt review; review_due=true); no disable.
+- L19 (T10 investigation closed, 2026-12-22): no corpus-confirmed equivalence or additional
+  regional hint supports opening T10. (1) Nomenclature: of the 263 non-checklist guide
+  classes / 2,301 uncovered queries, 190 classes / 1,752 queries have no same-epithet
+  checklist species; 62 classes / 469 queries have a unique same-family epithet candidate
+  (57/415 `samefam_epithet/uniq` + 5/54 `prev_genus_match+samefam_epithet/uniq`), plus
+  5/27 ambiguous, 6/53 other-family. `equivalencias_nomenclatura.csv` has 265 confirmed
+  usable pairs and 3 `sin_correspondencia_checklist`; `fotoguia_indice.csv` has 349
+  `sin_match` and 11 `revisar_nomenclatura`. `notas/lectura-deriva.md` explicitly forbids
+  mapping by name similarity and leaves pending cases to a curator; no corpus evidence
+  confirms labels such as `Abaeis albula`, `Archonias sisamnus`, `Actinote ozomene`,
+  `Caligo teucer` or `Argyrogrammana holosticta`. At most 83 classes / 832 queries have
+  guide department evidence under unresolved printed names (5.3% of uncovered queries;
+  ~1.8% of all 47,168), and only 469 queries even have a unique same-family epithet match,
+  so a curator pass cannot close the gap. (2) Altitude/month: parsing CO-only records
+  (including `CO-ND`) from the national guides yields alt keys 1,628, month keys 1,479,
+  pairs 1,208; on the 15,683 regionally uncovered queries it covers alt 1,522 (9.7%),
+  month 1,969 (12.6%), pair 1,019 (6.5%), union 2,384 (15.2%). Simulated confirmation on
+  those harder queries is lower than T9 (month 84.6%, altitude ±100 m 80.4%, pair 86.0%),
+  so adding those trials would raise regional coverage only 66.8%→~71.8% while lowering
+  the global trial rate to ~89.3% (65,315/73,158 crude sum). All-country altitude/month
+  numbers looked larger but include foreign records and are not a valid local hint.
+  Decision: do not open T10; current corpus ceiling stands (candidate top-5 92.5% pooled /
+  95.4% field-like; simulated regional confirmation 89.8% / 92.2%; coverage 66.8%; 33.2%
+  without regional evidence). Further progress requires user authorization for a new
+  regional source, a human-confirmed nomenclature pass, or an independent labelled
+  confirmation set; RDD stays `on`, no push/PR/merge.
