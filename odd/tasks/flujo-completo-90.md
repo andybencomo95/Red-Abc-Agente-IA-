@@ -505,3 +505,26 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   eligible for immutable receipt review; review_due=true); no disable. Deployed in commit
   `71daa8a` (`feat(confirmacion): simulate corpus regional/plant confirmation and fix
   word-boundary region hints (T8)`).
+- L18 (T9 complete, 2026-12-22): regional evidence expanded from the three national guides.
+  `agente-datos` commit `e043b97` (`Datos: evidencia regional por departamento desde guias
+  nacionales (T9)`) updates `scripts/parse_regionales.py` and regenerates
+  `data/caracteres_regionales.csv` (1,472 → 3,847 rows: +2,375 new species-department pairs,
+  1,624 species, 22 departments; legacy prefix byte-identical; 6,747 extracted records from
+  fotoguia/hesp/lyca). Deployed in commit `0ee8f97` (`feat(regionales): extract department
+  evidence from national guides and expand aliases (T9)`): 16 department aliases in
+  `agente/regiones.py`, TDD `tests/test_regionales.py` 76/76, refreshed
+  `eval_confirmacion_flujo.json/.log` and `eval_flujo_confirmacion.json/.log` (historical
+  bank regional row 18.2%→56.1%, regional chars 8.2%→47.3%, corpus regional taxa 488→1,743),
+  README, metrica.json, notas-foto and task doc. Fresh evaluator (28.7 s, 3 threads, v17 LOO
+  47,168): photo pooled top-1/top-5 72.1/92.5 (field-like 77.0/95.4) unchanged; regional
+  coverage 66.8% pooled queries (31,485; 67,135 hint trials; field-like 66.3%/50,547) vs
+  25.0% in T8; on covered queries photo top-1 75.5%, ideal top-5 ceiling 94.0%, simulated
+  confirmation 89.8% of trials (top-5-only 88.8%; field-like 92.2/91.5), true retained 98.9%
+  (top-5 95.1%); host plant 0.6% unchanged. Conditional rate fell vs T8 (93.9→89.8) because
+  coverage added harder queries while confirmed trials rose ≈17,366→≈60,287. Honesty
+  unchanged: corpus-derived hint is an optimistic upper bound, 33.2% of queries remain
+  uncovered, no independent labelled confirmation set, 90-95% is NOT user-confirmed. Tests:
+  test_regionales 76/76, test_confirmacion 13/13, test_nucleo 13/13, test_clave 9/9,
+  test_ronda14 OK. RDD mode stays `on`; `gentle-ai review assess --agent opencode --base-ref
+  1c649c8 --committed-only --json` returns `risk=high` / `unassessable` (OpenCode runtime
+  not eligible for immutable receipt review; review_due=true); no disable.
