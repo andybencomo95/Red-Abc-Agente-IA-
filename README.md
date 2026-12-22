@@ -4,7 +4,7 @@ Agente identificador de mariposas de Colombia para RedABC (redabc.org). Requisit
 del cliente: **"clasifica e identifica especies de mariposas colombianas: mediante fotos y
 descripciones"** — salida: familia, tipo (subfamilia/tribu) y especie, con fuente citada.
 
-## Estado medido (protocolo y fecha por métrica — corte 2026-12-21)
+## Estado medido (protocolo y fecha por métrica — corte 2026-12-22)
 
 Índice en producción **v17**: BioCLIP2 ViT-L/14 congelado (bioclip2.onnx) + k-NN de
 **48.904 referencias / 4.093 taxones** (12.132 png guía + 936 ext_ + 8.961 ext2_ campo +
@@ -42,31 +42,39 @@ campo/ext3/ext4/ext5/vecinos; guía fija queda en 83,4%; ponderado total 92,5% (
 consultas) y ponderado sin guía 95,4% (35.836). Con el tope anterior de 3 candidatos era
 92,0-93,2% en campo/ext3/ext4/ext5 (vecinos 89,7%, guía 76,7%, total 88,3% y sin guía
 92,0%); el cambio T7 es aditivo: top-1 y top-3 no cambiaron. **No existe todavía un conjunto independiente de
-confirmaciones etiquetadas**, y la evidencia de confirmación en el corpus es escasa (planta
-hospedera 0,3% de las clases verdaderas del banco histórico; fila regional 18,2%; caracteres
-regionales 8,2%). Por eso **no se declara 90-95% como acierto confirmado por usuario**: es
+confirmaciones etiquetadas**, y la evidencia de confirmación en el corpus es limitada (planta
+hospedera 0,3% de las clases verdaderas del banco histórico; fila regional 56,1%; caracteres
+regionales 47,3%, tras T9). Por eso **no se declara 90-95% como acierto confirmado por usuario**: es
 techo de candidatos con confirmación ideal, no una tasa de confirmación medida. Detalle
 reproducible en `modelos/eval_flujo_confirmacion.json`.
 
-**Confirmación simulada con evidencia de corpus (T8, `modelos/eval_confirmacion_flujo.json`)**:
-sobre las consultas LOO cuya especie verdadera tiene fila regional en el corpus (25,0% de
-47.168; sin guía 25,7%), la foto sola acierta top-1 79,7% y el techo ideal top-5 es 95,9%;
-aplicando la regla combinada de producción (intersección con las especies votadas por la
-foto, orden de foto, fallback top-1) la confirmación regional simulada acierta 93,9% de los
-ensayos de pista (sin guía 94,9%) y retiene la especie verdadera en 99,3%. La evidencia de
-planta hospedera cubre solo 0,6% de las consultas. La pista se deriva del corpus para la
-especie verdadera, así que es una **cota superior optimista** para un usuario que acierta la
-pista, no una tasa de confirmación medida; el 75% restante no tiene evidencia regional y
-sigue dependiendo del techo de candidatos. También se corrigió `region_de_texto` para que
-los alias de región coincidan solo como palabra completa (antes "calidad" -> Cali,
-"procesar" -> Cesar).
+**Confirmación simulada con evidencia de corpus (T9, `modelos/eval_confirmacion_flujo.json`)**:
+la evidencia regional se amplió extrayendo de las tres guías nacionales (`fotoguia_2024.txt`,
+`guia_hesp.txt`, `guia_lyca.txt`) la info `CO-código, altitud mes` de cada foto y la tabla
+código→departamento de cada guía (sin fusionar tablas entre guías, código ambiguo `Rmo`
+excluido, códigos con mayúsculas/minúsculas exactas). `agente-datos/data/caracteres_regionales.csv`
+pasa de 1.472 a 3.847 filas (1.624 especies, 22 departamentos; las 1.472 filas legacy se
+conservan idénticas) y `agente/regiones.py` añade los aliases de los departamentos nuevos.
+Sobre las consultas LOO cuya especie verdadera tiene fila regional en el corpus (66,8% de
+47.168; sin guía 66,3%; 67.135 ensayos de pista), la foto sola acierta top-1 75,5% (sin guía
+80,1%) y el techo ideal top-5 es 94,0% (96,2%); la confirmación regional simulada con la regla
+combinada de producción (intersección con las especies votadas por la foto, orden de foto,
+fallback top-1) acierta 89,8% de los ensayos (variante solo top-5: 88,8%; sin guía 92,2/91,5%)
+y retiene la especie verdadera en 98,9% (top-5: 95,1%). Frente a T8 la cobertura casi se
+triplica (25,0% → 66,8%; 18.495 → 67.135 ensayos) y la tasa condicional baja de 93,9% a 89,8%
+porque entran consultas más difíciles; la planta hospedera sigue cubriendo 0,6%. La pista se
+deriva del corpus para la especie verdadera, así que es una **cota superior optimista** para un
+usuario que acierta la pista, no una tasa de confirmación medida; el tercio restante de
+consultas no tiene evidencia regional y sigue dependiendo del techo de candidatos. También se
+corrigió `region_de_texto` para que los alias de región coincidan solo como palabra completa
+(antes "calidad" -> Cali, "procesar" -> Cesar).
 
 | Métrica | Benchmark | Consultas | Protocolo | Resultado | Fecha |
 | --- | --- | --- | --- | --- | --- |
 | Foto top-1 declarada ("6 de cada 10") | leave-one-out índice completo | 48.904 | etiqueta cruda | 60,2% | 2026-12-20 |
 | Foto top-1/3/5 candidatos producción | seis benchmarks LOO | 47.168 | k=50 → voto ponderado por especie → máx 5 | tabla superior; ponderado 72,1 / 88,3 / 92,5 | 2026-12-21 |
 | Flujo completo (techo de candidatos) | campo/ext3/ext4/ext5/vecinos | 35.836 | top-5 producción (voto T5, T7) | 94,3-96,1%; guía 83,4%; total 92,5% | 2026-12-21 |
-| Confirmación simulada (región de corpus) | consultas con fila regional (25,0% de 47.168) | 18.495 ensayos de pista | pista derivada del corpus para la especie verdadera; regla combinada de producción | foto top-1 79,7% -> 93,9% top-1; techo top-5 95,9% (cota superior optimista) | 2026-12-21 |
+| Confirmación simulada (región de corpus) | consultas con fila regional (66,8% de 47.168) | 67.135 ensayos de pista | pista derivada del corpus para la especie verdadera; regla combinada de producción | foto top-1 75,5% -> 89,8% top-1; techo top-5 94,0% (cota superior optimista; T8 con 25,0%: 93,9%) | 2026-12-22 |
 | Barrido T5 de retrieval (17 variantes + baseline raw) | seis benchmarks LOO | 47.168 | baseline v17 exacto + transforms | voto top-50 T=0,01: +0,3 pooled top-3, +0,4 same-5, +0,6 top-1, sin regresiones; centering/whitening/PCA/QE/DBA pierden | 2026-12-20 |
 | Flujo completo con confirmación de usuario | — | — | sin conjunto etiquetado | NO MEDIBLE aún | 2026-12-21 |
 | Banco histórico re-puntuado | 9.620 filas (imágenes ya no locales) | 9.619 | top-3 almacenado + canon actual | 62,9 / 71,3% (sin Commons 72,6 / 81,9%) | 2026-12-18 |

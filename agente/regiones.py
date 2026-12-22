@@ -22,6 +22,13 @@ ALIAS = {
     "valle del cauca": "Valle del Cauca",
     "tunja": "Boyacá", "duitama": "Boyacá", "sogamoso": "Boyacá", "boyaca": "Boyacá",
     "cordillera central": "Cordillera Central", "eje cafetero": "Cordillera Central",
+    # T9: departamentos con evidencia extraida de las guias nacionales
+    "amazonas": "Amazonas", "caldas": "Caldas", "caqueta": "Caquetá",
+    "cauca": "Cauca", "choco": "Chocó", "cundinamarca": "Cundinamarca",
+    "guainia": "Guainía", "guaviare": "Guaviare", "huila": "Huila",
+    "magdalena": "Magdalena", "meta": "Meta", "putumayo": "Putumayo",
+    "quindio": "Quindío", "risaralda": "Risaralda", "vaupes": "Vaupés",
+    "vichada": "Vichada",
 }
 
 

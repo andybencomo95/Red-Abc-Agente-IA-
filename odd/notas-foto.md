@@ -858,3 +858,42 @@ existe conjunto independiente de confirmaciones etiquetadas. 90-95% sigue SIN se
 confirmado por usuario. `eval_flujo_completo.py` actualizó su cadena de protocolo (decía
 max 3) para leer K/T/MAX; re-ejecución fresca reprodujo los números T7. Salida:
 `modelos/eval_confirmacion_flujo.json` y `.log`.
+
+## T9: cobertura regional desde guías nacionales (2026-12-22)
+
+Objetivo: T8 midió solo 25,0% de cobertura regional (18.495 ensayos, 93,9% confirmación
+simulada sobre cubiertas); el corpus tiene tres guías nacionales con info `CO-código, altitud
+mes` por foto y tabla código→departamento (`fotoguia_2024.txt` 2 columnas; `guia_hesp.txt` /
+`guia_lyca.txt` 1 columna). `agente-datos/scripts/parse_regionales.py` se extendió: parser
+estructural por guía, `leer_info` (rechaza rangos de país, `ND` excluido, altitudes 1-4
+dígitos, mes `Ene24` o `-`), tablas 2col/1col con límite en el siguiente país y continuación
+de líneas, `SNc`≠`SnC`, `Rmo` ambiguo excluido en fotoguia y hesp, taxón por checklist +
+equivalencias confirmadas, nombre impreso por `dx`/línea anterior. `data/caracteres_regionales.csv`
+pasa de 1.472 a 3.847 filas (+2.375 pares taxón-departamento nuevos; 1.624 especies; 22
+departamentos: Antioquia 888, Risaralda 559, Putumayo 203, Boyacá 107, Vaupés 102, Chocó 95,
+Meta 93, Magdalena 59, Guaviare 50, Sucre 47, Caquetá 41, Cundinamarca 27, Amazonas 25,
+Caldas 23, Guainía 17, Vichada 10, Quindío 9, Valle del Cauca 9, Cauca 6, Santander 2,
+Atlántico 2, Huila 1; las 1.472 filas legacy se conservan idénticas). Registros extraídos
+6.747 (fotoguia 4.786 de 5.091 info; hesp 1.500 de 1.677; lyca 461 de 499). Commit en
+`agente-datos`: `e043b97`. `agente/regiones.py` añade 16 aliases departamentales (mantiene
+límites de palabra); TDD `tests/test_regionales.py` 76/76 (fixtures sintéticos de parser
+1col/2col, límite de país, `Rmo`, `SNc`/`SnC`, `leer_info` y round-trip de aliases;
+`test_confirmacion` 13/13, `test_nucleo` 13/13, `test_clave` 9/9, `test_ronda14` OK).
+
+Evaluador fresco `scripts/eval_confirmacion_flujo.py` (28,7 s, 3 hilos, v17 LOO 47.168):
+- Foto de producción: pooled top-1/top-5 72,1/92,5; sin guía 77,0/95,4 (sin cambios).
+- Cobertura regional: 31.485 consultas pooled = 66,8% (antes 25,0%); sin guía 23.742 = 66,3%;
+  67.135 ensayos de pista (antes 18.495).
+- Sobre cubiertas: foto top-1 75,5% (sin guía 80,1%; antes 79,7/82,7), techo ideal top-5
+  94,0% (96,2%; antes 95,9/97,1); confirmación simulada 89,8% de ensayos (top-5-only 88,8%;
+  sin guía 92,2/91,5%), retiene verdadera 98,9% (top-5 95,1%); 3,69 especies retenidas/ensayo.
+  La tasa condicional baja respecto a T8 (93,9%) porque entran consultas más difíciles, pero
+  los ensayos confirmados pasan de ≈17.366 a ≈60.287.
+- Planta hospedera: 0,6% de cobertura, sin cambios.
+- Evidencia de confirmación en banco histórico (2.285 clases): fila regional 18,2% → 56,1%
+  (1.281), caracteres regionales 8,2% → 47,3% (1.081), taxa regionales en corpus 488 → 1.743.
+
+Honestidad: la pista se deriva del corpus para la especie verdadera → cota superior optimista
+para un usuario que acierta la pista, no una tasa medida; 33,2% de consultas sigue sin
+evidencia regional; no existe conjunto independiente etiquetado; 90-95% sigue SIN ser acierto
+confirmado por usuario. `eval_flujo_completo.py` sin cambios (pooled 72,1/88,3/92,5).

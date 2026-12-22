@@ -296,6 +296,53 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   `eval_flujo_completo.py` rerun reproduced T7 numbers with the refreshed protocol string
   (now reads K/T/MAX constants).
 
+- [x] **T9 — Expand regional evidence coverage from national guides** — route: bounded
+  writer (delegated; fallback inline only if subagent runtime unavailable). Rationale: T8
+  measured only 25.0% pooled query coverage from regional evidence (18,495 hint trials;
+  93.9% simulated confirmation on covered) while photo top-5 ceiling is 92.5% pooled /
+  95.4% field-like; regional evidence is the binding coverage gap. The corpus has three
+  national guides with per-photo `CO-<loccode>, [alt] [month]` info and locality-code →
+  department tables (`fotoguia_2024.txt`, `guia_hesp.txt`, `guia_lyca.txt`). Changes:
+  extend `agente-datos/scripts/parse_regionales.py` with structural extraction (per-guide
+  locality tables, multi-page headers, Unicode codes, x-position name attribution,
+  checklist + confirmed `equivalencias_nomenclatura.csv` mapping, exclude placeholder
+  `ND` and ambiguous codes such as `Rmo`, preserve legacy 1,472 rows), regenerate
+  `agente-datos/data/caracteres_regionales.csv` (commit in agente-datos), expand
+  `agente/regiones.py` ALIAS for departments actually present, add TDD
+  `tests/test_regionales.py`. Checks: RED→GREEN tests, data integrity (only checklist
+  taxa/known departments; no `ND`; source file/page evidence), photo-only benchmark
+  unchanged, fresh `eval_confirmacion_flujo.py` under the same T8 protocol, honest
+  coverage/precision tradeoff; revert the data change if corrupt or net evidence
+  regresses. Honesty unchanged: corpus-derived hint is an optimistic upper bound, there
+  is no independent labelled confirmation set, and 90-95% is NOT user-confirmed.
+  Result: route inline (subagent runtime returned free usage limit; changes bounded and
+  fully covered by TDD). `scripts/parse_regionales.py` now has `leer_info`/`codigos_usados`,
+  `parsear_tabla_1col`/`parsear_tabla_2col` (country-header limit, repeated `Colombia CO`
+  headers, continuation lines, case-sensitive codes `SNc`≠`SnC`, `Rmo` excluded in both
+  fotoguia and hesp as Antioquia/Putumayo conflict), `cargar_checklist`/
+  `cargar_equivalencias`, `extraer_guias` (name attribution within 6 lines and `|dx|<=6`,
+  only checklist taxa via confirmed equivalences) and `construir_filas_guias` (new pairs
+  only; one row per species+department with sources/files/pages). CSV grows 1,472 →
+  3,847 rows (+2,375 pairs, 1,624 species, 22 departments; 1,472 legacy rows identical,
+  verified prefix). 6,747 extracted records (fotoguia 4,786/5,091 info; hesp 1,500/1,677;
+  lyca 461/499). `agente/regiones.py` adds 16 department aliases (word boundaries kept).
+  `tests/test_regionales.py` 76/76 (legacy integrity, aliases, synthetic parser fixtures,
+  checklist membership, unique pairs, seasons/altitudes/pages/source evidence); heavy
+  regressions test_confirmacion 13/13, test_nucleo 13/13, test_clave 9/9, test_ronda14 OK.
+  Fresh `eval_confirmacion_flujo.py` (28.7 s, 3 threads, v17 LOO 47,168): photo pooled
+  72.1/92.5 and field-like 77.0/95.4 unchanged; regional coverage 66.8% pooled (31,485
+  queries; 67,135 hint trials; field-like 66.3%/50,547) vs 25.0% in T8; on covered
+  queries photo top-1 75.5%; ideal top-5 ceiling 94.0%; simulated regional confirmation
+  89.8% of trials (top-5-only 88.8%; field-like 92.2/91.5), true species retained 98.9%
+  (top-5 95.1%), 3.69 species/trial; host plant 0.6%. Historical bank evidence (2,285
+  classes) refreshed: regional row 18.2%→56.1% (1,281), regional characters
+  8.2%→47.3% (1,081), regional taxa in corpus 488→1,743; `eval_flujo_confirmacion.json/.log`
+  updated. Conditional rate fell vs T8 (93.9→89.8) because coverage added harder queries,
+  while confirmed trials rose ≈17,366→≈60,287. Honest limits unchanged: hint derived
+  from corpus for true species (optimistic upper bound), 33.2% of queries still uncovered,
+  no independent labelled confirmation set, 90-95% NOT user-confirmed. Agente-datos
+  commit `e043b97`; docs updated (README, metrica.json, notas-foto).
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.

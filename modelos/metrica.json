@@ -147,12 +147,12 @@
    },
    "confirmacion_usuario": {
     "medible": false,
-    "motivo": "no existe conjunto independiente de confirmaciones etiquetadas; evidencia en corpus escasa (region 25% de consultas LOO, planta 0,6%); la simulacion T8 es cota superior optimista, no tasa medida",
+    "motivo": "no existe conjunto independiente de confirmaciones etiquetadas; evidencia en corpus limitada (region 66,8% de consultas LOO tras T9, planta 0,6%); las simulaciones T8/T9 son cota superior optimista, no tasa medida",
     "cobertura_clases_verdaderas_banco_historico": {
      "clases": 2285,
      "con_planta_hospedera": 7,
-     "con_fila_regional": 415,
-     "con_caracteres_regionales": 187
+     "con_fila_regional": 1281,
+     "con_caracteres_regionales": 1081
     }
    },
    "banco_f": {
@@ -207,21 +207,22 @@
     "honestidad": "techo de candidatos con confirmacion ideal, no tasa de confirmacion de usuario; 90-95% sigue sin conjunto independiente etiquetado"
    },
    "confirmacion_simulada": {
-    "fecha": "2026-12-21",
-    "protocolo": "LOO v17; voto ponderado k=50 T=0,01; pista regional derivada de caracteres_regionales.csv (region distinta de Colombia) para la especie verdadera; regla combinada de produccion (interseccion con las especies votadas por la foto, orden de foto, fallback top-1); variante restringida a top-5; cota superior optimista, NO tasa de confirmacion de usuario",
+    "fecha": "2026-12-22",
+    "protocolo": "LOO v17; voto ponderado k=50 T=0,01; pista regional derivada de caracteres_regionales.csv ampliado en T9 desde guias nacionales (region distinta de Colombia) para la especie verdadera; regla combinada de produccion (interseccion con las especies votadas por la foto, orden de foto, fallback top-1); variante restringida a top-5; cota superior optimista, NO tasa de confirmacion de usuario",
     "pooled": {
      "n": 47168,
      "photo_top1": 72.1,
      "photo_top5": 92.5,
-     "regional_queries_covered": 11794,
-     "regional_coverage_pct": 25.0,
-     "regional_hint_trials": 18495,
-     "covered_photo_top1": 79.7,
-     "covered_ceiling_top5": 95.9,
-     "prod_full_top1_pct_of_trials": 93.9,
-     "cons_top5_top1_pct_of_trials": 92.7,
-     "true_retained_full_pct_of_trials": 99.3,
-     "avg_retained_species_per_trial": 2.52,
+     "regional_queries_covered": 31485,
+     "regional_coverage_pct": 66.8,
+     "regional_hint_trials": 67135,
+     "covered_photo_top1": 75.5,
+     "covered_ceiling_top5": 94.0,
+     "prod_full_top1_pct_of_trials": 89.8,
+     "cons_top5_top1_pct_of_trials": 88.8,
+     "true_retained_full_pct_of_trials": 98.9,
+     "true_retained_top5_pct_of_trials": 95.1,
+     "avg_retained_species_per_trial": 3.69,
      "host_plant_coverage_pct": 0.6,
      "host_plant_queries_covered": 284
     },
@@ -229,15 +230,16 @@
      "n": 35836,
      "photo_top1": 77.0,
      "photo_top5": 95.4,
-     "regional_queries_covered": 9226,
-     "regional_coverage_pct": 25.7,
-     "regional_hint_trials": 14501,
-     "covered_photo_top1": 82.7,
-     "covered_ceiling_top5": 97.1,
-     "prod_full_top1_pct_of_trials": 94.9,
-     "cons_top5_top1_pct_of_trials": 94.2,
-     "true_retained_full_pct_of_trials": 99.5,
-     "avg_retained_species_per_trial": 2.35,
+     "regional_queries_covered": 23742,
+     "regional_coverage_pct": 66.3,
+     "regional_hint_trials": 50547,
+     "covered_photo_top1": 80.1,
+     "covered_ceiling_top5": 96.2,
+     "prod_full_top1_pct_of_trials": 92.2,
+     "cons_top5_top1_pct_of_trials": 91.5,
+     "true_retained_full_pct_of_trials": 99.2,
+     "true_retained_top5_pct_of_trials": 96.8,
+     "avg_retained_species_per_trial": 3.25,
      "host_plant_coverage_pct": 0.6,
      "host_plant_queries_covered": 225
     },
@@ -246,7 +248,29 @@
      "modelos/eval_confirmacion_flujo.json",
      "modelos/eval_confirmacion_flujo.log"
     ],
-    "honestidad": "cota superior optimista: la pista se deriva del corpus para la especie verdadera; 75% de consultas sin evidencia regional; sin conjunto independiente etiquetado; 90-95% NO es acierto confirmado por usuario"
+    "honestidad": "cota superior optimista: la pista se deriva del corpus para la especie verdadera; 66,8% de consultas con evidencia regional (33,2% sin ella); sin conjunto independiente etiquetado; 90-95% NO es acierto confirmado por usuario",
+    "datos_regionales": {
+     "filas": 3847,
+     "legacy": 1472,
+     "nuevas": 2375,
+     "taxones": 1624,
+     "departamentos": 22,
+     "guias": [
+      "fotoguia_2024.txt",
+      "guia_hesp.txt",
+      "guia_lyca.txt"
+     ],
+     "reglas": "tabla codigo->departamento por guia sin fusionar; Rmo excluido por ambiguo (Antioquia/Putumayo); codigos con mayusculas/minusculas exactas; 1.472 filas legacy preservadas",
+     "commit_agente_datos": "e043b97"
+    },
+    "t8_previo": {
+     "regional_coverage_pct": 25.0,
+     "regional_hint_trials": 18495,
+     "covered_photo_top1": 79.7,
+     "covered_ceiling_top5": 95.9,
+     "prod_full_top1_pct_of_trials": 93.9
+    },
+    "aliases_t9": "16 departamentos nuevos en ALIAS: amazonas, caldas, caqueta, cauca, choco, cundinamarca, guainia, guaviare, huila, magdalena, meta, putumayo, quindio, risaralda, vaupes, vichada (region_de_texto mantiene limites de palabra)"
    }
   }
  },

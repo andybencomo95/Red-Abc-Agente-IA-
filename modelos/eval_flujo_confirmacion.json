@@ -141,12 +141,12 @@
   "unique_true_classes": 2285,
   "with_host_plant_record": 7,
   "with_host_plant_pct": 0.3,
-  "with_regional_row": 415,
-  "with_regional_row_pct": 18.2,
-  "with_regional_characters": 187,
-  "with_regional_characters_pct": 8.2,
+  "with_regional_row": 1281,
+  "with_regional_row_pct": 56.1,
+  "with_regional_characters": 1081,
+  "with_regional_characters_pct": 47.3,
   "host_plant_species_in_corpus": 8,
-  "regional_taxa_in_corpus": 488
+  "regional_taxa_in_corpus": 1743
  },
  "banco_f": {
   "available": true,
@@ -183,6 +183,6 @@
   "pooled_field_like_top5": 95.4,
   "independent_user_confirmation_set": false,
   "can_claim_90_95_user_confirmed": false,
-  "summary": "Candidate ceiling with production top-5: reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5, vecinos_ext6 (top-5 94.3-96.1); guia below 90; pooled top-5 92.5 (field-like pooled 95.4). With the old top-3 cap: reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5 (top-3 92.0-93.2); guia, vecinos_ext6 below 90; pooled top-3 88.3 (field-like pooled 92.0). No independent labelled confirmation set exists; confirmation evidence in corpus is sparse (host plant 0.3%, regional rows 18.2%, regional characters 8.2% of true classes). 90-95% full-flow cannot be claimed as user-confirmed accuracy."
+  "summary": "Candidate ceiling with production top-5: reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5, vecinos_ext6 (top-5 94.3-96.1); guia below 90; pooled top-5 92.5 (field-like pooled 95.4). With the old top-3 cap: reaches 90-95% in campo_ext2, ext3, web_ext4, museo_ext5 (top-3 92.0-93.2); guia, vecinos_ext6 below 90; pooled top-3 88.3 (field-like pooled 92.0). No independent labelled confirmation set exists; confirmation evidence in corpus is sparse (host plant 0.3%, regional rows 56.1%, regional characters 47.3% of true classes). 90-95% full-flow cannot be claimed as user-confirmed accuracy."
  }
 }
