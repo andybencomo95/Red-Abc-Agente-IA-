@@ -367,6 +367,19 @@ still cannot be claimed as user-confirmed without real labelled confirmations.
   If the new evidence fails an integrity check or does not improve honest coverage, keep
   it unshipped or document the negative result.
 
+- [ ] **T12 — Banco de confirmaciones reales (usuario etiqueta)** — route: inline writer,
+  TDD. Rationale: the T8/T9/T11 confirmation numbers are simulated upper bounds; only real
+  human confirmations can establish the 90-95% full-flow rate (user choice 2026-12-23).
+  Deliverable: `scripts/banco_confirmaciones.py` samples seeded LOO cases (truth among the
+  5 production candidates + one plausible user hint), presents image + hint + numbered
+  candidates without the truth, stores answers append-only in
+  `modelos/confirmaciones/respuestas.jsonl`, and reports the measured human rate next to
+  the production rule on the same cases. TDD `tests/test_banco_confirmaciones.py`
+  (presentation never leaks the truth, closed answer domain, durable resume, report
+  arithmetic, seeded sampling). Checks: test green; `reporte.json` regenerated from real
+  answers. Status: harness + 40-case bank delivered (seed 42); the measured rate is
+  PENDING user answers - never fill answers on the user's behalf.
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.
