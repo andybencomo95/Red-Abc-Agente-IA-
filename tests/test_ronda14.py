@@ -119,10 +119,27 @@ def test_consultar_errores():
     return fallos
 
 
+def test_clases_lista():
+    fallos = 0
+    fn = getattr(iv, "clases_lista", None)
+    if fn is None:
+        print("[FAIL] ingestar_vecinos no expone clases_lista")
+        return 1
+    obtenido = fn(["Caligo oedipus", "", "  Caligo oedipus ", "Phocides pigmalion"])
+    esperado = ["Caligo oedipus", "Phocides pigmalion"]
+    if obtenido != esperado:
+        fallos += 1
+        print(f"[FAIL] clases_lista -> {obtenido!r} != {esperado!r}")
+    else:
+        print("[PASS] clases_lista limpia, deduplica y preserva orden")
+    return fallos
+
+
 def main():
     fallos = 0
     fallos += test_nombre_busqueda()
     fallos += test_clases_guia_pobres()
+    fallos += test_clases_lista()
     fallos += test_consultar_errores()
     print(f"R14: {'OK' if fallos == 0 else f'{fallos} fallos'}")
     return 1 if fallos else 0

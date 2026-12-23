@@ -57,6 +57,16 @@ def clases_guia_pobres(etiquetas, total_refs, png_counts, umbral=5):
             if png_counts.get(e, 0) >= 2 and total_refs.get(e, 0) <= umbral]
 
 
+def clases_lista(lineas):
+    """Lista explicita de especies (una por linea): limpia, deduplica y preserva orden."""
+    salida = []
+    for linea in lineas:
+        nombre = " ".join(str(linea or "").split())
+        if nombre and nombre not in salida:
+            salida.append(nombre)
+    return salida
+
+
 def contar_pngs_guia():
     png = Counter()
     for carpeta in sorted(TILES.iterdir()):
@@ -157,6 +167,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Ronda 14: ingest iNat de paises vecinos")
     parser.add_argument("--prioridad", choices=("todas", "guia-pobres"), default="todas",
                         help="guia-pobres: solo etiquetas con >=2 pngs de guia y <= umbral refs")
+    parser.add_argument("--lista", type=str, default="",
+                        help="archivo con una especie (binomio) por linea: prioriza esas clases")
     parser.add_argument("--umbral-refs", type=int, default=5)
     parser.add_argument("--max-clases", type=int, default=0,
                         help="limita el lote a las primeras N clases objetivo (0 = todas)")
@@ -176,6 +188,10 @@ def main(argv=None):
                                        args.umbral_refs)
         print(f"prioridad guia-pobres: {len(etiquetas)} clases "
               f"(pngs guia >=2, refs totales <= {args.umbral_refs})", flush=True)
+    if args.lista:
+        with open(args.lista, encoding="utf-8") as fh:
+            etiquetas = clases_lista(fh.read().splitlines())
+        print(f"prioridad lista: {len(etiquetas)} clases de {args.lista}", flush=True)
     if args.max_clases > 0:
         etiquetas = etiquetas[:args.max_clases]
     print(f"clases objetivo: {len(etiquetas)} | obs ya vistas: {len(vistas)}", flush=True)
