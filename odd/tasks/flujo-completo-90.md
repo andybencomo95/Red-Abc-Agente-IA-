@@ -403,6 +403,18 @@ still cannot be claimed as user-confirmed without real labelled confirmations.
   es alcanzable con este modelo+corpus en este PC; lo honestamente alcanzable es top-5
   92.5/95.4, genero ~91.5 y familia ~98, mas el flujo con confirmacion.
 
+- [x] **T15 - Ronda 15: ingesta dirigida a especies confundidas + fusion medida** - route:
+  background ingestion + background fusion pipeline (reused ronda 14 pipeline) + fresh LOO
+  evaluation. Targets: 183 species that lose asymmetrically in the top-1 error analysis
+  with <=12 index refs (`modelos/especies_ronda15.txt`); `ingestar_vecinos.py --lista`
+  (TDD `clases_lista` in test_ronda14) downloaded 691 new iNat photos in ~25 min with 0 API
+  errors. Fusion: 691 accepted, index 48,904 -> 51,890 refs / 4,171 taxa. Fresh LOO
+  (`.venv/bin/python scripts/eval_flujo_completo.py`): pooled 72.3/88.5/92.6 vs 72.1/88.3/92.5,
+  but the query set grew (vecinos 6,624 -> 9,610); on the five unchanged benchmarks the
+  weighted top-1 delta is ~-0.04 (noise, mixed sign). NEGATIVE: no evidence of gain, so the
+  index was reverted to v17 (md5 verified against backup_v17) per the no-regression rule;
+  the 691 photos and manifest rows stay in agente-datos for future use.
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.
