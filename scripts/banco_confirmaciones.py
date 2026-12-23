@@ -20,7 +20,11 @@ Files (default `modelos/confirmaciones/`):
 Usage:
     python3 scripts/banco_confirmaciones.py --muestrear 40 [--semilla 42] [--forzar]
     python3 scripts/banco_confirmaciones.py --presentar
+    python3 scripts/banco_confirmaciones.py --probar FOTO|carpeta [--pista "..."]
     python3 scripts/banco_confirmaciones.py --reporte
+
+`--probar` runs the production photo route, so it needs the project venv where
+onnxruntime lives: `.venv/bin/python scripts/banco_confirmaciones.py --probar foto.jpg`.
 """
 import argparse
 import csv
@@ -40,6 +44,7 @@ sys.path.insert(0, str(RAIZ))
 SALIDA = RAIZ / "modelos" / "confirmaciones"
 CASOS = SALIDA / "casos.jsonl"
 RESPUESTAS = SALIDA / "respuestas.jsonl"
+MIS_FOTOS = SALIDA / "mis_fotos.jsonl"
 REPORTE = SALIDA / "reporte.json"
 MAX_CANDIDATOS = 5
 
@@ -211,6 +216,128 @@ def cargar_casos(path=CASOS):
     return casos
 
 
+# --- own-photo trials: the user brings a real photo of a butterfly they know ------
+
+VEREDICTOS = {"1": "top1", "2": "lista", "3": "fuera", "4": "nose",
+              "s": "saltar", "salir": "salir", "q": "salir"}
+
+
+def validar_veredicto(texto):
+    """Closed domain: was the true species first, elsewhere in the list, absent, or unknown?"""
+    t = norm(texto)
+    return VEREDICTOS.get(t)
+
+
+def cargar_fotos(path=MIS_FOTOS):
+    """Latest record per image md5 (an image can be re-judged over time)."""
+    salida = {}
+    if not Path(path).exists():
+        return salida
+    for linea in Path(path).read_text(encoding="utf-8").splitlines():
+        linea = linea.strip()
+        if not linea:
+            continue
+        try:
+            r = json.loads(linea)
+        except json.JSONDecodeError:
+            continue
+        if r.get("md5"):
+            salida[r["md5"]] = r
+    return salida
+
+
+def registrar_foto(path, archivo, md5, candidatos, veredicto, pista="", ts=None):
+    """Append one own-photo verdict; refuses an image already judged."""
+    if md5 in cargar_fotos(path):
+        return False
+    if veredicto not in ("top1", "lista", "fuera", "nose", "saltar"):
+        return False
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    registro = {"archivo": str(archivo), "md5": md5, "candidatos": candidatos,
+                "veredicto": veredicto, "pista": pista,
+                "ts": ts or datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    with Path(path).open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    return True
+
+
+def resumir_fotos(fotos):
+    """Own-photo summary; the sample is self-selected, so it never claims 90-95."""
+    regs = list(fotos.values()) if isinstance(fotos, dict) else list(fotos)
+    cuenta = defaultdict(int)
+    for r in regs:
+        cuenta[r.get("veredicto")] += 1
+    juzgadas = cuenta["top1"] + cuenta["lista"] + cuenta["fuera"]
+    pct = lambda a, b: round(100.0 * a / b, 1) if b else 0.0
+    return {
+        "n": len(regs),
+        "top1": cuenta["top1"],
+        "lista": cuenta["lista"],
+        "fuera": cuenta["fuera"],
+        "nose": cuenta["nose"],
+        "saltar": cuenta["saltar"],
+        "juzgadas": juzgadas,
+        "tasa_top1_pct": pct(cuenta["top1"], juzgadas),
+        "tasa_en_lista_pct": pct(cuenta["top1"] + cuenta["lista"], juzgadas),
+        "can_claim_90_95_user_confirmed": False,
+        "nota": ("Fotos elegidas por el propio usuario: muestra autoseleccionada y pequena; "
+                 "no autoriza declarar 90-95% como acierto confirmado."),
+    }
+
+
+def probar_una_foto(ruta, pista=""):
+    """Run the production photo route on a real image and record the user's verdict."""
+    import hashlib
+    from agente.nucleo import responder_foto
+
+    md5 = hashlib.md5(Path(ruta).read_bytes()).hexdigest()
+    if md5 in cargar_fotos():
+        print(f"(ya juzgada: {ruta})")
+        return True
+    r = responder_foto(str(ruta), pista=pista)
+    print()
+    print(f"Foto: {ruta}")
+    if pista:
+        print(f"Pista: {pista}")
+    print(r.get("texto", ""))
+    for f in r.get("fuentes") or []:
+        print(f"  fuente: {f}")
+    print("¿Qué pasó con la especie correcta?")
+    print("  1) era la primera opción   2) estaba en la lista pero no primera")
+    print("  3) no estaba en la lista  4) no sé    s) saltar    q) salir")
+    while True:
+        try:
+            texto = input("> ")
+        except (EOFError, KeyboardInterrupt):
+            print("\nGuardado parcial; reanuda con --probar.")
+            return False
+        v = validar_veredicto(texto)
+        if v is None:
+            print("Respuesta no válida. Use 1-4, s o q.")
+            continue
+        if v == "salir":
+            return False
+        registrar_foto(MIS_FOTOS, ruta, md5, r.get("texto", ""), v, pista)
+        return True
+
+
+def probar(ruta, pista=""):
+    p = Path(ruta)
+    if p.is_dir():
+        fotos = sorted(a for a in p.iterdir()
+                       if a.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+        print(f"{len(fotos)} fotos en {p}")
+        for a in fotos:
+            if not probar_una_foto(a, pista):
+                break
+        return 0
+    if not p.exists():
+        print(f"No existe {p}")
+        return 1
+    probar_una_foto(p, pista)
+    return 0
+
+
 def resumir(casos, respuestas):
     por_id = {c["id"]: c for c in casos}
     respondidos = [por_id[i] for i in respuestas if i in por_id
@@ -330,6 +457,8 @@ def reporte():
     casos = cargar_casos()
     respuestas = cargar_respuestas()
     r = resumir(casos, respuestas)
+    if MIS_FOTOS.exists():
+        r["fotos_propias"] = resumir_fotos(cargar_fotos())
     SALIDA.mkdir(parents=True, exist_ok=True)
     REPORTE.write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(r, ensure_ascii=False, indent=1))
@@ -344,15 +473,20 @@ def main():
     ap.add_argument("--forzar", action="store_true")
     ap.add_argument("--presentar", action="store_true")
     ap.add_argument("--reporte", action="store_true")
+    ap.add_argument("--probar", metavar="FOTO|carpeta",
+                    help="ruta de produccion sobre una foto propia (o carpeta) y registra el veredicto")
+    ap.add_argument("--pista", default="", help="pista opcional para --probar")
     args = ap.parse_args()
-    if not (args.muestrear or args.presentar or args.reporte):
-        ap.error("indica --muestrear N, --presentar o --reporte")
+    if not (args.muestrear or args.presentar or args.reporte or args.probar):
+        ap.error("indica --muestrear N, --presentar, --probar o --reporte")
     if args.muestrear:
         rc = guardar_casos(muestrear_real(args.muestrear, args.semilla), forzar=args.forzar)
         if rc:
             return rc
     if args.presentar:
         return presentar_interactivo()
+    if args.probar:
+        return probar(args.probar, pista=args.pista)
     if args.reporte:
         return reporte()
     return 0

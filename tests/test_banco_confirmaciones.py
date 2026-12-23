@@ -146,6 +146,34 @@ def main():
     check("muestreo guarda la regla simulada del caso",
           all("simulado" in x for x in c1))
 
+    # --- own-photo trial: verdict domain, durable record, summary ---
+    check("veredicto top1 se reconoce", B.validar_veredicto("1") == "top1", B.validar_veredicto("1"))
+    check("veredicto lista se reconoce", B.validar_veredicto("2") == "lista", B.validar_veredicto("2"))
+    check("veredicto fuera se reconoce", B.validar_veredicto("3") == "fuera", B.validar_veredicto("3"))
+    check("veredicto no se reconoce", B.validar_veredicto("4") == "nose", B.validar_veredicto("4"))
+    check("veredicto saltar se reconoce", B.validar_veredicto("s") == "saltar")
+    check("veredicto salir se reconoce", B.validar_veredicto("q") == "salir")
+    check("veredicto invalido", B.validar_veredicto("xyz") is None)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "mis_fotos.jsonl"
+        check("registrar_foto escribe",
+              B.registrar_foto(path, "a.jpg", "md5a", "Dione moneta", "top1", "",
+                               ts="2026-12-23T00:00:00"))
+        check("registrar_foto acepta otra foto",
+              B.registrar_foto(path, "b.jpg", "md5b", "Dione moneta, Dryas iulia", "lista",
+                               "la vi en Boyacá", ts="2026-12-23T00:00:01"))
+        check("registrar_foto rechaza md5 repetido",
+              B.registrar_foto(path, "a.jpg", "md5a", "Dione moneta", "fuera", "",
+                               ts="2026-12-23T00:00:02") is False)
+        fotos = B.cargar_fotos(path)
+        check("cargar_fotos por md5", set(fotos) == {"md5a", "md5b"}, fotos.keys())
+        rf = B.resumir_fotos(fotos)
+        check("resumen de fotos cuenta", rf["n"] == 2 and rf["top1"] == 1 and rf["lista"] == 1, rf)
+        check("resumen de fotos tasa top-1", rf["tasa_top1_pct"] == 50.0, rf)
+        check("resumen de fotos tasa en lista", rf["tasa_en_lista_pct"] == 100.0, rf)
+        check("resumen de fotos nunca declara 90-95 confirmado",
+              rf["can_claim_90_95_user_confirmed"] is False, rf)
+
     print(f"\nRESULTADO: {total - fallos}/{total} pasan")
     return 1 if fallos else 0
 
