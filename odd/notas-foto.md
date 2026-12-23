@@ -955,3 +955,17 @@ real y medible, pero el objetivo de flujo completo (90-95%) NO mejora con esta f
 pista sigue siendo cota superior optimista (se deriva de datos de la especie verdadera, y
 las ocurrencias de GBIF pueden solaparse con las fuentes de las fotos del corpus); no existe
 conjunto independiente etiquetado; 90-95% sigue SIN ser acierto confirmado por usuario.
+
+## T13: auditoría de fuga por duplicados exactos (2026-12-23)
+
+Pregunta: el protocolo LOO excluye solo la fila de la consulta; si hay una copia exacta
+de la imagen en otra ruta, sería un vecino con similitud 1,0 e inflaría el top-1. Con los
+md5 de las 48.904 imágenes del índice v17 se repitió el voto de producción excluyendo
+TODAS las filas con el mismo md5 de la consulta (LOO honesto por contenido) y se comparó
+con el protocolo publicado. El script `scripts/auditar_fuga_duplicados.py` reproduce
+exactamente lo publicado (assert 72,1/88,3/92,5) y luego mide el otro protocolo.
+
+Resultado: 2.394 grupos md5 / 5.009 filas; pooled top-1 72,1 → 72,3, top-3 88,3 → 88,1,
+top-5 92,5 → 92,4 (por benchmark signo mixto, máximo ±2,4: web +2,4 top-1, ext3 −1,2).
+Conclusión NEGATIVA: no hay fuga material; los números publicados no están inflados por
+duplicados y deduplicar el índice no es una palanca de top-1.

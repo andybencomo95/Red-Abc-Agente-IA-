@@ -380,6 +380,16 @@ still cannot be claimed as user-confirmed without real labelled confirmations.
   answers. Status: harness + 40-case bank delivered (seed 42); the measured rate is
   PENDING user answers - never fill answers on the user's behalf.
 
+- [x] **T13 - Auditoria de fuga por duplicados exactos en el banco LOO** - route: inline
+  experiment, new read-only script. Rationale: the LOO protocol excludes only the query
+  row, so an exact copy of the query at another path could inflate top-1. `scripts/auditar_fuga_duplicados.py`
+  recomputes the production vote under both protocols (exclude by index vs exclude every
+  same-md5 row) and asserts the baseline reproduces the published numbers (72.1/88.3/92.5).
+  Observed on v17: 2,394 md5 groups / 5,009 rows; pooled top-1 72.1 -> 72.3, top-3
+  88.3 -> 88.1, top-5 92.5 -> 92.4 (per benchmark mixed sign, max +-2.4). NEGATIVE result:
+  no material leakage; the published numbers are not inflated and index dedupe is not a
+  top-1 lever.
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.
