@@ -43,8 +43,8 @@ consultas) y ponderado sin guía 95,4% (35.836). Con el tope anterior de 3 candi
 92,0-93,2% en campo/ext3/ext4/ext5 (vecinos 89,7%, guía 76,7%, total 88,3% y sin guía
 92,0%); el cambio T7 es aditivo: top-1 y top-3 no cambiaron. **No existe todavía un conjunto independiente de
 confirmaciones etiquetadas**, y la evidencia de confirmación en el corpus es limitada (planta
-hospedera 0,3% de las clases verdaderas del banco histórico; fila regional 56,1%; caracteres
-regionales 47,3%, tras T9). Por eso **no se declara 90-95% como acierto confirmado por usuario**: es
+hospedera 0,3% de las clases verdaderas del banco histórico; fila regional 84,0%; caracteres
+regionales 47,3%, tras T9/T11). Por eso **no se declara 90-95% como acierto confirmado por usuario**: es
 techo de candidatos con confirmación ideal, no una tasa de confirmación medida. Detalle
 reproducible en `modelos/eval_flujo_confirmacion.json`.
 
@@ -69,12 +69,31 @@ consultas no tiene evidencia regional y sigue dependiendo del techo de candidato
 corrigió `region_de_texto` para que los alias de región coincidan solo como palabra completa
 (antes "calidad" -> Cali, "procesar" -> Cesar).
 
+**Cobertura regional desde GBIF Colombia (T11, `modelos/eval_confirmacion_flujo.json`)**: se
+consultaron las ocurrencias de GBIF.org para las 3.642 especies del checklist con match
+estricto (EXACT, rango especie, mismo binomio; se rechazan matches a género o difusos) y
+faceta por departamento (`country=CO&facet=stateProvince`). Respuestas crudas en
+`agente-datos/raw/gbif_regional/` (excluidas de git; reproducibles con
+`scripts/importar_gbif_regional.py`) y `agente-datos/data/regionales_gbif.csv` con 15.909
+filas taxón-departamento (2.250 taxones, 33 departamentos; solo departamentos reconocidos,
+incluidas grafías documentadas como `Boyaca` o `Bogota, District Capital`; provincias
+extranjeras o desconocidas se descartan, no se adivinan). La cobertura regional sube de
+66,8% a 88,0% de las consultas (392.642 ensayos, 9,46 por consulta), pero la confirmación
+condicional BAJA: 84,7% de ensayos (84,3 top-5-only; 82,7%/82,1% por consulta con peso
+igual) frente a 89,8%/88,2% de T9, y 5,12 especies retenidas por ensayo (antes 3,69). Un
+proxy combinado (confirmación por consulta en cubiertas + foto top-1 en no cubiertas) queda
+plano: 79,8% vs 80,6% de T9. La razón es honesta: una especie presente en muchos
+departamentos da una pista menos discriminante en cualquiera de ellos. GBIF mejora el
+filtro por región de la clave (todos los departamentos) y la evidencia regional del banco
+histórico (fila regional 56,1% -> 84,0%; 2.663 taxones), pero NO mueve el objetivo de flujo
+completo: es presencia de ocurrencias, no una señal de confirmación.
+
 | Métrica | Benchmark | Consultas | Protocolo | Resultado | Fecha |
 | --- | --- | --- | --- | --- | --- |
 | Foto top-1 declarada ("6 de cada 10") | leave-one-out índice completo | 48.904 | etiqueta cruda | 60,2% | 2026-12-20 |
 | Foto top-1/3/5 candidatos producción | seis benchmarks LOO | 47.168 | k=50 → voto ponderado por especie → máx 5 | tabla superior; ponderado 72,1 / 88,3 / 92,5 | 2026-12-21 |
 | Flujo completo (techo de candidatos) | campo/ext3/ext4/ext5/vecinos | 35.836 | top-5 producción (voto T5, T7) | 94,3-96,1%; guía 83,4%; total 92,5% | 2026-12-21 |
-| Confirmación simulada (región de corpus) | consultas con fila regional (66,8% de 47.168) | 67.135 ensayos de pista | pista derivada del corpus para la especie verdadera; regla combinada de producción | foto top-1 75,5% -> 89,8% top-1; techo top-5 94,0% (cota superior optimista; T8 con 25,0%: 93,9%) | 2026-12-22 |
+| Confirmación simulada (región de corpus + GBIF) | consultas con región conocida (88,0% de 47.168) | 392.642 ensayos de pista | pista derivada para la especie verdadera; regla combinada de producción | foto top-1 73,9% -> 84,7% top-1 por ensayo / 82,7% por consulta; techo top-5 93,4% (cota superior optimista; T9 con 66,8%: 89,8%/88,2%) | 2026-12-23 |
 | Barrido T5 de retrieval (17 variantes + baseline raw) | seis benchmarks LOO | 47.168 | baseline v17 exacto + transforms | voto top-50 T=0,01: +0,3 pooled top-3, +0,4 same-5, +0,6 top-1, sin regresiones; centering/whitening/PCA/QE/DBA pierden | 2026-12-20 |
 | Flujo completo con confirmación de usuario | — | — | sin conjunto etiquetado | NO MEDIBLE aún | 2026-12-21 |
 | Banco histórico re-puntuado | 9.620 filas (imágenes ya no locales) | 9.619 | top-3 almacenado + canon actual | 62,9 / 71,3% (sin Commons 72,6 / 81,9%) | 2026-12-18 |

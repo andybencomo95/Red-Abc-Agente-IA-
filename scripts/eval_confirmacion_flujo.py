@@ -112,16 +112,31 @@ def main():
                     c["reg_queries"] += 1
                     c["reg_ceiling5"] += bool(tc in up[:5])
                     c["reg_photo_top1"] += bool(up and up[0] == tc)
+                    q_trials = q_prod = q_cons = q_true = q_true5 = 0
                     for rg in regs:
                         rset = reg_sets.get(rg, set())
                         inter = [x for x, b in zip(up, binomios_up) if b in rset]
                         inter5 = [x for x in inter if x in up[:5]]
+                        cand_full = (inter[0] if inter else (up[0] if up else -1)) == tc
+                        cand_cons = (inter5[0] if inter5 else (up[0] if up else -1)) == tc
+                        true_full = tc in inter
+                        true_top5 = tc in inter5
                         c["reg_trials"] += 1
                         c["reg_retained"] += len(inter)
-                        c["reg_prod_full"] += bool((inter[0] if inter else (up[0] if up else -1)) == tc)
-                        c["reg_cons_top5"] += bool((inter5[0] if inter5 else (up[0] if up else -1)) == tc)
-                        c["reg_retiene_true_full"] += bool(tc in inter)
-                        c["reg_retiene_true_top5"] += bool(tc in inter5)
+                        c["reg_prod_full"] += bool(cand_full)
+                        c["reg_cons_top5"] += bool(cand_cons)
+                        c["reg_retiene_true_full"] += bool(true_full)
+                        c["reg_retiene_true_top5"] += bool(true_top5)
+                        q_trials += 1
+                        q_prod += int(cand_full)
+                        q_cons += int(cand_cons)
+                        q_true += int(true_full)
+                        q_true5 += int(true_top5)
+                    # Equal weight per covered query (each query averaged over its regions)
+                    c["reg_query_macro_prod"] += q_prod / q_trials
+                    c["reg_query_macro_cons5"] += q_cons / q_trials
+                    c["reg_query_macro_true"] += q_true / q_trials
+                    c["reg_query_macro_true5"] += q_true5 / q_trials
                 # --- host-plant hint simulation ---
                 h = hosp.get(norm(true_name))
                 if h:
@@ -159,6 +174,9 @@ def main():
                 "cons_top5_top1_pct_of_trials": E.pct(total["reg_cons_top5"], nt),
                 "true_retained_full_pct_of_trials": E.pct(total["reg_retiene_true_full"], nt),
                 "true_retained_top5_pct_of_trials": E.pct(total["reg_retiene_true_top5"], nt),
+                "prod_full_top1_query_macro_pct": E.pct(total["reg_query_macro_prod"], nq),
+                "cons_top5_top1_query_macro_pct": E.pct(total["reg_query_macro_cons5"], nq),
+                "true_retained_full_query_macro_pct": E.pct(total["reg_query_macro_true"], nq),
             },
             "host_plant": {
                 "queries_covered": total["host_queries"],
@@ -185,7 +203,10 @@ def main():
         f"ceiling is {reg_pool['ceiling_top5_on_covered_pct']}% vs photo top-1 "
         f"{reg_pool['photo_top1_on_covered_pct']}%, and the simulated regional confirmation "
         f"reaches {reg_pool['prod_full_top1_pct_of_trials']}% of trials (production rule) / "
-        f"{reg_pool['cons_top5_top1_pct_of_trials']}% (top-5-only filter); true species kept "
+        f"{reg_pool['cons_top5_top1_pct_of_trials']}% (top-5-only filter), or "
+        f"{reg_pool['prod_full_top1_query_macro_pct']}% / "
+        f"{reg_pool['cons_top5_top1_query_macro_pct']}% with equal weight per covered query "
+        f"(mean over each query's regions); true species kept "
         f"in {reg_pool['true_retained_full_pct_of_trials']}% of trials. Host-plant evidence "
         f"covers {pooled['host_plant']['coverage_pct_of_queries']}% of pooled queries. "
         "No independent labelled confirmation set exists; 90-95% full-flow cannot be claimed "

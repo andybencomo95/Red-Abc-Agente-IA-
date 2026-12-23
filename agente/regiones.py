@@ -10,6 +10,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "agente-datos" / "data"
 REGIONES = DATA / "caracteres_regionales.csv"
+REGIONES_GBIF = DATA / "regionales_gbif.csv"
 CHECKLIST = DATA / "checklist_2021.csv"
 
 ALIAS = {
@@ -29,6 +30,14 @@ ALIAS = {
     "magdalena": "Magdalena", "meta": "Meta", "putumayo": "Putumayo",
     "quindio": "Quindío", "risaralda": "Risaralda", "vaupes": "Vaupés",
     "vichada": "Vichada",
+    # T11: departamentos restantes (ocurrencias GBIF, y variantes de texto)
+    "arauca": "Arauca", "bolivar": "Bolívar", "casanare": "Casanare",
+    "cordoba": "Córdoba", "la guajira": "La Guajira", "guajira": "La Guajira",
+    "narino": "Nariño", "norte de santander": "Norte de Santander",
+    "tolima": "Tolima", "bogota": "Bogotá",
+    "san andres y providencia": "San Andrés y Providencia",
+    "archipielago de san andres": "San Andrés y Providencia",
+    "san andres, providencia y santa catalina": "San Andrés y Providencia",
 }
 
 
@@ -64,11 +73,33 @@ class Regional:
         if REGIONES.exists():
             with open(REGIONES, encoding="utf-8") as fh:
                 for r in csv.DictReader(fh):
-                    clave = norm(" ".join(r["taxon"].split()[:2]))
-                    if clave not in self.claves:
-                        continue
-                    self.por_taxon.setdefault(clave, []).append(r)
-                    self.por_region.setdefault(r["region"], set()).add(clave)
+                    self._registrar(r)
+        # T11: GBIF occurrence evidence (department presence + count) loaded as a second
+        # regional source; checklist filter is identical, rows never answer out of checklist.
+        if REGIONES_GBIF.exists():
+            with open(REGIONES_GBIF, encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    self._registrar({
+                        "taxon": r.get("taxon", ""),
+                        "region": r.get("region", ""),
+                        "familia": "",
+                        "hospedera": "",
+                        "habitat": "",
+                        "altitud_m": "",
+                        "temporada": "",
+                        "descripcion": "",
+                        "fuente": r.get("fuente", ""),
+                        "archivo": r.get("archivo", ""),
+                        "pagina_pdf": "",
+                        "registros": r.get("registros", ""),
+                    })
+
+    def _registrar(self, r):
+        clave = norm(" ".join((r.get("taxon") or "").split()[:2]))
+        if clave not in self.claves:
+            return
+        self.por_taxon.setdefault(clave, []).append(r)
+        self.por_region.setdefault(r["region"], set()).add(clave)
 
     def taxones_de_region(self, region):
         """Taxa recorded in that region, plus nationally recorded ones (they are not excluded)."""

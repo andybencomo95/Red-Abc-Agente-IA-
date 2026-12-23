@@ -97,7 +97,8 @@ def _lookalike():
 COMBINADO_FOTO = ("Combinando su foto con lo que me contó, el candidato más fuerte es "
                   "{taxon}: {razon}. Para confirmarlo del todo, dígame en qué región estaba y si "
                   "reconoce la planta. Las referencias son la foto-guía de mariposas de Colombia "
-                  "(2024), los catálogos regionales del corpus y las fichas de RedABC.")
+                  "(2024), los catálogos regionales del corpus, las ocurrencias de GBIF.org en "
+                  "Colombia y las fichas de RedABC.")
 
 SIN_FOTO = ("Con esa foto no puedo darle candidatos confiables. Si me describe el color, el "
             "tamaño, la región y la planta que había cerca, puedo darle los candidatos del "
@@ -224,7 +225,8 @@ def responder_foto(ruta_o_bytes, sesion: str = "default", pista: str = "") -> di
             return {"texto": COMBINADO_FOTO.format(taxon=taxon.capitalize(),
                                                   razon="coinciden " + ", ".join(senales)),
                     "fuentes": ["Foto-guía de Mariposas de Colombia (Garwood & Jaramillo, 2024)",
-                                "catálogos regionales del corpus y fichas de RedABC"],
+                                "catálogos regionales del corpus, ocurrencias de GBIF.org en "
+                                "Colombia y fichas de RedABC"],
                     "tipo": "informativa"}
     # especies_por_voto already returns canonical unique species (no repeat subspecies
     # or two guide names mapping to the same checklist binomial), ordered by vote

@@ -147,11 +147,11 @@
    },
    "confirmacion_usuario": {
     "medible": false,
-    "motivo": "no existe conjunto independiente de confirmaciones etiquetadas; evidencia en corpus limitada (region 66,8% de consultas LOO tras T9, planta 0,6%); las simulaciones T8/T9 son cota superior optimista, no tasa medida",
+    "motivo": "no existe conjunto independiente de confirmaciones etiquetadas; evidencia en corpus limitada (region 88,0% de consultas LOO tras T11, planta 0,6%); las simulaciones T8/T9/T11 son cota superior optimista, no tasa medida",
     "cobertura_clases_verdaderas_banco_historico": {
      "clases": 2285,
      "con_planta_hospedera": 7,
-     "con_fila_regional": 1281,
+     "con_fila_regional": 1919,
      "con_caracteres_regionales": 1081
     }
    },
@@ -207,22 +207,25 @@
     "honestidad": "techo de candidatos con confirmacion ideal, no tasa de confirmacion de usuario; 90-95% sigue sin conjunto independiente etiquetado"
    },
    "confirmacion_simulada": {
-    "fecha": "2026-12-22",
-    "protocolo": "LOO v17; voto ponderado k=50 T=0,01; pista regional derivada de caracteres_regionales.csv ampliado en T9 desde guias nacionales (region distinta de Colombia) para la especie verdadera; regla combinada de produccion (interseccion con las especies votadas por la foto, orden de foto, fallback top-1); variante restringida a top-5; cota superior optimista, NO tasa de confirmacion de usuario",
+    "fecha": "2026-12-23",
+    "protocolo": "LOO v17; voto ponderado k=50 T=0,01; pista regional derivada de caracteres_regionales.csv (guias nacionales, T9) + regionales_gbif.csv (ocurrencias GBIF.org Colombia, T11), region distinta de Colombia, para la especie verdadera; regla combinada de produccion (interseccion con las especies votadas por la foto, orden de foto, fallback top-1); variante restringida a top-5; un ensayo por region de evidencia y promedio macro por consulta; cota superior optimista, NO tasa de confirmacion de usuario",
     "pooled": {
      "n": 47168,
      "photo_top1": 72.1,
      "photo_top5": 92.5,
-     "regional_queries_covered": 31485,
-     "regional_coverage_pct": 66.8,
-     "regional_hint_trials": 67135,
-     "covered_photo_top1": 75.5,
-     "covered_ceiling_top5": 94.0,
-     "prod_full_top1_pct_of_trials": 89.8,
-     "cons_top5_top1_pct_of_trials": 88.8,
-     "true_retained_full_pct_of_trials": 98.9,
-     "true_retained_top5_pct_of_trials": 95.1,
-     "avg_retained_species_per_trial": 3.69,
+     "regional_queries_covered": 41500,
+     "regional_coverage_pct": 88.0,
+     "regional_hint_trials": 392642,
+     "regional_trials_per_query": 9.46,
+     "covered_photo_top1": 73.9,
+     "covered_ceiling_top5": 93.4,
+     "prod_full_top1_pct_of_trials": 84.7,
+     "cons_top5_top1_pct_of_trials": 84.3,
+     "prod_full_top1_query_macro_pct": 82.7,
+     "cons_top5_top1_query_macro_pct": 82.1,
+     "true_retained_full_pct_of_trials": 99.0,
+     "true_retained_top5_pct_of_trials": 95.4,
+     "avg_retained_species_per_trial": 5.12,
      "host_plant_coverage_pct": 0.6,
      "host_plant_queries_covered": 284
     },
@@ -230,25 +233,28 @@
      "n": 35836,
      "photo_top1": 77.0,
      "photo_top5": 95.4,
-     "regional_queries_covered": 23742,
-     "regional_coverage_pct": 66.3,
-     "regional_hint_trials": 50547,
-     "covered_photo_top1": 80.1,
-     "covered_ceiling_top5": 96.2,
-     "prod_full_top1_pct_of_trials": 92.2,
-     "cons_top5_top1_pct_of_trials": 91.5,
-     "true_retained_full_pct_of_trials": 99.2,
-     "true_retained_top5_pct_of_trials": 96.8,
-     "avg_retained_species_per_trial": 3.25,
+     "regional_queries_covered": 32068,
+     "regional_coverage_pct": 89.5,
+     "regional_hint_trials": 309342,
+     "covered_photo_top1": 78.4,
+     "covered_ceiling_top5": 95.8,
+     "prod_full_top1_pct_of_trials": 86.7,
+     "cons_top5_top1_pct_of_trials": 86.4,
+     "prod_full_top1_query_macro_pct": 85.8,
+     "cons_top5_top1_query_macro_pct": 85.4,
+     "true_retained_full_pct_of_trials": 99.3,
+     "true_retained_top5_pct_of_trials": 96.7,
+     "avg_retained_species_per_trial": 4.68,
      "host_plant_coverage_pct": 0.6,
      "host_plant_queries_covered": 225
     },
+    "veredicto": "la cobertura sube (66,8% -> 88,0%) pero la confirmacion condicional baja (ensayos 89,8 -> 84,7; macro por consulta 88,2 -> 82,7; especies retenidas 3,69 -> 5,12); proxy combinado plano (80,6% T9 vs 79,8% T11). GBIF mejora el filtro regional de la clave y la evidencia del banco historico, NO el objetivo de flujo completo",
     "region_de_texto_fix": "limites de palabra; corrige falsos positivos calidad->Cali, procesar->Cesar, bugambilia->Buga",
     "evidencia": [
      "modelos/eval_confirmacion_flujo.json",
      "modelos/eval_confirmacion_flujo.log"
     ],
-    "honestidad": "cota superior optimista: la pista se deriva del corpus para la especie verdadera; 66,8% de consultas con evidencia regional (33,2% sin ella); sin conjunto independiente etiquetado; 90-95% NO es acierto confirmado por usuario",
+    "honestidad": "cota superior optimista: la pista se deriva de datos de la especie verdadera (corpus + ocurrencias GBIF que pueden solaparse con las fuentes de las fotos del corpus); 88,0% de consultas con evidencia regional (12,0% sin ella); sin conjunto independiente etiquetado; 90-95% NO es acierto confirmado por usuario",
     "datos_regionales": {
      "filas": 3847,
      "legacy": 1472,
@@ -263,6 +269,25 @@
      "reglas": "tabla codigo->departamento por guia sin fusionar; Rmo excluido por ambiguo (Antioquia/Putumayo); codigos con mayusculas/minusculas exactas; 1.472 filas legacy preservadas",
      "commit_agente_datos": "e043b97"
     },
+    "datos_regionales_gbif": {
+     "filas": 15909,
+     "taxones": 2250,
+     "departamentos": 33,
+     "consultado": "2026-12-23",
+     "especies_consultadas": 3642,
+     "match_estricto": 2809,
+     "con_registros_co": 2253,
+     "reglas": "match EXACT rango especie con el mismo binomio (rechaza genero/difuso); speciesKey aceptada (captura sinonimos); solo departamentos colombianos reconocidos con grafias documentadas; provincias extranjeras o desconocidas descartadas",
+     "crudo": "agente-datos/raw/gbif_regional/especies.jsonl (excluido de git; reproducible con scripts/importar_gbif_regional.py)"
+    },
+    "t9_previo": {
+     "regional_coverage_pct": 66.8,
+     "regional_hint_trials": 67135,
+     "covered_photo_top1": 75.5,
+     "covered_ceiling_top5": 94.0,
+     "prod_full_top1_pct_of_trials": 89.8,
+     "prod_full_top1_query_macro_pct": 88.2
+    },
     "t8_previo": {
      "regional_coverage_pct": 25.0,
      "regional_hint_trials": 18495,
@@ -270,7 +295,8 @@
      "covered_ceiling_top5": 95.9,
      "prod_full_top1_pct_of_trials": 93.9
     },
-    "aliases_t9": "16 departamentos nuevos en ALIAS: amazonas, caldas, caqueta, cauca, choco, cundinamarca, guainia, guaviare, huila, magdalena, meta, putumayo, quindio, risaralda, vaupes, vichada (region_de_texto mantiene limites de palabra)"
+    "aliases_t9": "16 departamentos nuevos en ALIAS: amazonas, caldas, caqueta, cauca, choco, cundinamarca, guainia, guaviare, huila, magdalena, meta, putumayo, quindio, risaralda, vaupes, vichada (region_de_texto mantiene limites de palabra)",
+    "aliases_t11": "ALIAS cubre los 33 departamentos (anade arauca, bolivar, casanare, cordoba, la guajira, narino, norte de santander, tolima, bogota, San Andres y Providencia)"
    }
   }
  },

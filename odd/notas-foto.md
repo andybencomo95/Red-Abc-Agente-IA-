@@ -897,3 +897,61 @@ Honestidad: la pista se deriva del corpus para la especie verdadera → cota sup
 para un usuario que acierta la pista, no una tasa medida; 33,2% de consultas sigue sin
 evidencia regional; no existe conjunto independiente etiquetado; 90-95% sigue SIN ser acierto
 confirmado por usuario. `eval_flujo_completo.py` sin cambios (pooled 72,1/88,3/92,5).
+
+## T11: ocurrencias GBIF Colombia como evidencia regional (2026-12-23)
+
+Objetivo: tras T9, 33,2% de las consultas LOO (15.683) seguían sin ningún departamento
+para su especie verdadera. Se añadió una fuente externa nueva autorizada por el usuario:
+ocurrencias de GBIF.org en Colombia.
+
+Ingesta (`agente-datos/scripts/importar_gbif_regional.py`): por cada uno de los 3.642
+binomiales del checklist se consulta `species/match` y solo se acepta un match EXACT de
+rango especie cuyo nombre canónico sea el mismo binomio (un match a género, difuso o de otro
+nombre se rechaza: p. ej. `Actinote ozomene` cae a género `Actinote`). Con la `speciesKey`
+aceptada (captura sinónimos) se consulta
+`occurrence/search?country=CO&facet=stateProvince&facetLimit=100&limit=0`. Sesión HTTP
+keep-alive y backoff ante 429 (con `Retry-After`); reanudable por el JSONL crudo
+(`raw/gbif_regional/especies.jsonl`, excluido de git igual que el resto de `raw/`). Resultado
+del fetch: 3.642 consultadas, 0 errores, 2.809 matches estrictos, 2.253 con registros en
+Colombia. El build escribe `data/regionales_gbif.csv` (taxon, region, registros, fuente,
+archivo): 15.909 filas, 2.250 taxones, 33 departamentos. Solo se mapean departamentos
+colombianos reconocidos, con grafías documentadas de GBIF (`Boyaca`, `Chocó Department`,
+`Bogota, District Capital`, `Santiago de Cali`, `Distrito Capital`...); provincias
+extranjeras o desconocidas (`Other`, `[Not Stated]`, `North Dakota`, `Loreto`, `Iquitos`...)
+se descartan, no se adivinan. Solo 3 especies con match estricto y facetas quedaron sin
+ningún departamento mapeado.
+
+Consumo (`agente/regiones.py`): el loader carga ambos CSV con el mismo `_registrar`
+(filtro de checklist intacto: nunca se responde un nombre fuera del checklist 2021) y
+`ALIAS` cubre los 33 departamentos; la clave guiada (S3b) puede filtrar por cualquier
+departamento. TDD nuevo `tests/test_gbif_regional.py` 56/56 (match estricto, mapeo y
+rechazos de departamento, agregación del builder, invariantes del CSV real, loader);
+`test_regionales` 86/86 (más round-trips de alias), `test_confirmacion` 13/13,
+`test_nucleo` 13/13, `test_clave` 9/9, `test_ronda14` OK. En `test_clave` la aserción
+regional pasó de un conteo fijo pre-GBIF (<400) a un estrechamiento relativo (<50% del total
+de Nymphalidae), porque los registros reales de GBIF amplían legítimamente Boyacá a 422 de
+1.122.
+
+Evaluador fresco `scripts/eval_confirmacion_flujo.py` (31,2 s, 3 hilos, v17 LOO 47.168;
+antes se repitió el baseline T9 con el mismo script: 66,8% cobertura, 89,8% ensayos,
+88,2% macro, idéntico a lo documentado):
+- Foto de producción: pooled top-1/top-5 72,1/92,5; sin guía 77,0/95,4 (sin cambios).
+- Cobertura regional: 41.500 consultas = 88,0% (antes 66,8%); sin guía 32.068 = 89,5%;
+  392.642 ensayos (antes 67.135; 9,46 por consulta vs 2,13).
+- Sobre cubiertas: foto top-1 73,9% (antes 75,5), techo ideal top-5 93,4% (94,0),
+  confirmación simulada 84,7% de ensayos (top-5-only 84,3; sin guía 86,7/86,4), 82,7%
+  promedio macro por consulta (82,1 top-5; antes 88,2/87,1), retiene la verdadera 99,0%,
+  5,12 especies retenidas por ensayo (antes 3,69).
+- Proxy combinado (macro en cubiertas + foto top-1 en no cubiertas): 79,8% vs 80,6% en T9
+  → plano: se gana en las consultas nuevas pero se pierde en las ya cubiertas.
+- Banco histórico (2.285 clases): fila regional 56,1% → 84,0% (1.919), taxa regionales en
+  corpus 1.743 → 2.663; caracteres regionales 47,3% sin cambios; planta hospedera 0,3%.
+
+Lectura honesta: GBIF es presencia de ocurrencias, no una señal de confirmación. Una especie
+citada en muchos departamentos hace que cualquier departamento aislado sea poco
+discriminante (más regiones por especie → más ensayos, muchos en departamentos grandes, y
+más especies retenidas). La cobertura y el filtro por región de la clave mejoran de forma
+real y medible, pero el objetivo de flujo completo (90-95%) NO mejora con esta fuente. La
+pista sigue siendo cota superior optimista (se deriva de datos de la especie verdadera, y
+las ocurrencias de GBIF pueden solaparse con las fuentes de las fotos del corpus); no existe
+conjunto independiente etiquetado; 90-95% sigue SIN ser acierto confirmado por usuario.

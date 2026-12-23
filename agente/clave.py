@@ -18,7 +18,7 @@ PREGUNTAS = {
 }
 # Nota: el rango del checklist usa tramos ("HN-PE", "MX-AR") y no confirma presencia por
 # departamento; la region se pregunta con la evidencia de los catalogos regionales del corpus
-# (Boyaca, Santander, Atlantico, Cesar, Sucre, Valle del Cauca, Antioquia, Cordillera Central).
+# y, desde T11, de las ocurrencias de GBIF.org en Colombia (cualquier departamento en ALIAS).
 
 
 class ClaveGuiada:
@@ -111,10 +111,14 @@ class ClaveGuiada:
         extra = f" y {len(cands) - plazo} candidatos más" if len(cands) > plazo else ""
         confianza = ("alta" if len(cands) <= 2 else
                      "media" if len(cands) <= 10 else "baja, hay demasiados parecidos")
+        regional = ""
+        if self.estado["region"] and self.estado["region"] != "desconocida":
+            regional = (" Evidencia regional: catálogos regionales del corpus y ocurrencias "
+                        "de GBIF.org en Colombia.")
         return {"texto": (f"Con lo que me contó, los candidatos del catálogo son: {lista}{extra}. "
                           f"Mi confianza es {confianza}. Para confirmar, la mejor evidencia es una "
                           f"foto clara de las alas abiertas, de día y con algo que dé escala. "
-                          f"(Fuente: Lista de chequeo de Mariposas de Colombia (2021).)"),
+                          f"(Fuente: Lista de chequeo de Mariposas de Colombia (2021).){regional}"),
                 "tipo": "clave_candidatos", "candidatos": [d["taxon"] for d in cands]}
 
     def iniciar(self):

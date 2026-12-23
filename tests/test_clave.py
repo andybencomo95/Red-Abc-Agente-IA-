@@ -71,17 +71,23 @@ def main():
     check("determinismo", [x["taxon"] for x in a.candidatos()] == [x["taxon"] for x in b.candidatos()], "")
 
     # filtro regional con catalogos departamentales del corpus
+    # (T11: GBIF adds real department records, so assert relative narrowing rather than a
+    # fixed pre-GBIF count threshold)
+    ctot = ClaveGuiada(); ctot.iniciar()
+    ctot.responder("Nymphalidae"); ctot.responder("no sé el género")
+    total_ninf = len(ctot.candidatos())
     c5 = ClaveGuiada(); c5.iniciar()
     c5.responder("Nymphalidae")
     c5.responder("no sé el género")
     c5.responder("la vi en Boyacá")
     cands5 = [x["taxon"] for x in c5.candidatos()]
     check("region acota con catalogos departamentales",
-          0 < len(cands5) < 400, f"{len(cands5)} candidatos en Boyacá")
+          0 < len(cands5) < total_ninf * 0.5, f"{len(cands5)}/{total_ninf} candidatos en Boyacá")
     c6 = ClaveGuiada(); c6.iniciar()
     c6.responder("Nymphalidae"); c6.responder("no sé"); c6.responder("Sucre")
     cands6 = [x["taxon"] for x in c6.candidatos()]
-    check("region Sucre acota", 0 < len(cands6) < 400, f"{len(cands6)} candidatos en Sucre")
+    check("region Sucre acota", 0 < len(cands6) < total_ninf * 0.5,
+          f"{len(cands6)}/{total_ninf} candidatos en Sucre")
 
     print(f"\nRESULTADO: {9 - fallos}/9 pasan")
     return 1 if fallos else 0

@@ -90,6 +90,11 @@ Authorized: implement/measure the tasks below in `Projecto-AGENTE-IA-REDABC` on 
 `feature/flujo-completo-90`, heavy embedding in background with capped threads, update
 metrica/docs/tests only with observed evidence. Not authorized: push/merge/PR, changing
 the 3,642 species figure (S11), external taxonomy outside the corpus, disabling RDD.
+Update 2026-12-23 (user): explicitly authorized everything needed to reach the 90-95%
+full-flow target, including new regional sources, a nomenclature curator pass and/or an
+independent labelled confirmation set. New external evidence must be recorded under
+`agente-datos/` with provenance (S6) and never fabricated or silently merged; 90-95%
+still cannot be claimed as user-confirmed without real labelled confirmations.
 
 ## Acceptance criteria
 
@@ -343,6 +348,25 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   no independent labelled confirmation set, 90-95% NOT user-confirmed. Agente-datos
   commit `e043b97`; docs updated (README, metrica.json, notas-foto).
 
+- [x] **T11 — Ampliar cobertura regional con ocurrencias GBIF Colombia** — route:
+  bounded data fetch/background (new source under `agente-datos`) + inline parser/loader
+  changes covered by TDD. Rationale: T9 leaves 33.2% of pooled queries (15,683; 1,237
+  checklist classes) without department evidence; user explicitly authorized new sources
+  on 2026-12-23 to pursue the 90-95% full-flow target. Source: GBIF occurrence API
+  (`species/match` strict EXACT species match; `occurrence/search` with
+  `country=CO&facet=stateProvince&speciesKey=...`), saved verbatim under
+  `agente-datos/raw/gbif_regional/` with query date and per-species keys. Build only
+  known Colombian departments (reject unknown/foreign/empty, no guessing), write
+  `agente-datos/data/regionales_gbif.csv` (taxon,region,registros,fuente,archivo), load
+  both regional CSVs in `agente/regiones.py` (checklist filter preserved), expand
+  `ALIAS` to every department present. TDD `tests/test_gbif_regional.py` first (RED),
+  then implement/build. Checks: tests green + existing regressions
+  (`test_regionales`, `test_confirmacion`, `test_nucleo`, `test_clave`); fresh
+  `eval_confirmacion_flujo.py` under the same protocol; report per-query and per-trial
+  confirmation honestly; keep S6 provenance and the "no user-confirmed 90-95%" caveat.
+  If the new evidence fails an integrity check or does not improve honest coverage, keep
+  it unshipped or document the negative result.
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.
@@ -554,3 +578,36 @@ the 3,642 species figure (S11), external taxonomy outside the corpus, disabling 
   without regional evidence). Further progress requires user authorization for a new
   regional source, a human-confirmed nomenclature pass, or an independent labelled
   confirmation set; RDD stays `on`, no push/PR/merge.
+- L20 (T11 complete, 2026-12-23): GBIF Colombia occurrence evidence added. `agente-datos`
+  `scripts/importar_gbif_regional.py` fetches all 3,642 checklist binomials
+  (`species/match` strict EXACT species + same binomial, else rejected; `occurrence/search`
+  `country=CO&facet=stateProvince` on `speciesKey`, keep-alive session, 429 backoff with
+  Retry-After; resumable `raw/gbif_regional/especies.jsonl`, raw git-ignored) and builds
+  `data/regionales_gbif.csv` (15,909 rows, 2,250 taxa, 33 departments; only recognized
+  departments incl. documented GBIF spellings, unknown/foreign province names rejected -
+  3 strict species with facets had no mapped department). Fetch: 3,642 consulted, 0 errors,
+  2,809 strict matches, 2,253 with CO records. `agente/regiones.py` loads both regional
+  CSVs through one `_registrar` (checklist filter preserved) and ALIAS covers all 33
+  departments. TDD `tests/test_gbif_regional.py` 56/56 (strict match, department mapping,
+  rejections, builder aggregation, real CSV invariants, loader); `test_regionales` 86/86,
+  `test_confirmacion` 13/13, `test_nucleo` 13/13, `test_clave` 9/9, `test_ronda14` OK.
+  `test_clave` regional assertion changed from a fixed pre-GBIF count (<400) to relative
+  narrowing (<50% of the Nymphalidae total), since real GBIF records legitimately widen
+  Boyacá to 422 of 1,122.
+  Fresh evaluator (31.2 s, 3 threads, v17 LOO 47,168; T9 baseline re-run with the same
+  script reproduced 66.8%/89.8%): regional coverage 66.8% -> 88.0% (41,500 queries;
+  392,642 trials, 9.46/query vs 2.13), but the conditional confirmation rate FALLS:
+  per trial 89.8% -> 84.7% (top-5-only 88.8 -> 84.3), per query macro 88.2% -> 82.7%
+  (87.1 -> 82.1), avg retained species 3.69 -> 5.12. True species retained 99.0%. Photo
+  top-1 unchanged (72.1/92.5 pooled). Field-like: coverage 89.5%, 86.7% per trial / 85.8%
+  macro. A combined proxy (macro confirmation on covered + photo top-1 on uncovered) is
+  flat: 80.6% (T9) vs 79.8% (T11), i.e. the gain on newly covered queries is offset by
+  weaker hints on the already covered ones (a species present in many departments makes
+  any single department hint less discriminative). Honest verdict: coverage and key
+  filtering improve (S3b can now use every department; historical bank regional-row
+  evidence 56.1% -> 84.0%, regional taxa 1,743 -> 2,663), but this does NOT move the
+  full-flow target - GBIF is occurrence presence, not a confirmation signal, and its
+  hint is partly derived from sources that overlap the photo corpus. 90-95% remains NOT
+  user-confirmed; no independent labelled set exists. RDD stays `on`;
+  `gentle-ai review assess --agent opencode` returns `high`/`unassessable`; no
+  push/PR/merge.
