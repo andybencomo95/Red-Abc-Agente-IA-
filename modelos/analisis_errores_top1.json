@@ -1,0 +1,400 @@
+{
+ "pooled": {
+  "n": 47168,
+  "top1_pct": 72.1,
+  "fallos": 13163,
+  "fallos_con_verdad_en_top5": 9637,
+  "fallos_con_verdad_en_top5_pct": 73.2,
+  "fallos_sin_verdad_en_top5": 3526,
+  "fallos_mismo_genero_pct": 64.9,
+  "fallos_misma_familia_pct": 83.5,
+  "rango_verdad_mediana": 2.0
+ },
+ "por_benchmark": {
+  "campo_ext2": {
+   "n": 8961,
+   "top1_pct": 78.2,
+   "fallos": 1956,
+   "fallos_con_verdad_en_top5": 1501,
+   "fallos_con_verdad_en_top5_pct": 76.7,
+   "fallos_sin_verdad_en_top5": 455,
+   "fallos_mismo_genero_pct": 65.2,
+   "fallos_misma_familia_pct": 80.1,
+   "rango_verdad_mediana": 2.0
+  },
+  "ext3": {
+   "n": 5773,
+   "top1_pct": 78.0,
+   "fallos": 1270,
+   "fallos_con_verdad_en_top5": 1025,
+   "fallos_con_verdad_en_top5_pct": 80.7,
+   "fallos_sin_verdad_en_top5": 245,
+   "fallos_mismo_genero_pct": 69.6,
+   "fallos_misma_familia_pct": 81.4,
+   "rango_verdad_mediana": 2.0
+  },
+  "guia": {
+   "n": 11332,
+   "top1_pct": 56.6,
+   "fallos": 4922,
+   "fallos_con_verdad_en_top5": 3039,
+   "fallos_con_verdad_en_top5_pct": 61.7,
+   "fallos_sin_verdad_en_top5": 1883,
+   "fallos_mismo_genero_pct": 60.6,
+   "fallos_misma_familia_pct": 84.3,
+   "rango_verdad_mediana": 2.0
+  },
+  "museo_ext5": {
+   "n": 9446,
+   "top1_pct": 77.9,
+   "fallos": 2083,
+   "fallos_con_verdad_en_top5": 1715,
+   "fallos_con_verdad_en_top5_pct": 82.3,
+   "fallos_sin_verdad_en_top5": 368,
+   "fallos_mismo_genero_pct": 65.1,
+   "fallos_misma_familia_pct": 86.4,
+   "rango_verdad_mediana": 2.0
+  },
+  "vecinos_ext6": {
+   "n": 6624,
+   "top1_pct": 72.8,
+   "fallos": 1803,
+   "fallos_con_verdad_en_top5": 1428,
+   "fallos_con_verdad_en_top5_pct": 79.2,
+   "fallos_sin_verdad_en_top5": 375,
+   "fallos_mismo_genero_pct": 68.3,
+   "fallos_misma_familia_pct": 81.6,
+   "rango_verdad_mediana": 2.0
+  },
+  "web_ext4": {
+   "n": 5032,
+   "top1_pct": 77.6,
+   "fallos": 1129,
+   "fallos_con_verdad_en_top5": 929,
+   "fallos_con_verdad_en_top5_pct": 82.3,
+   "fallos_sin_verdad_en_top5": 200,
+   "fallos_mismo_genero_pct": 72.0,
+   "fallos_misma_familia_pct": 86.3,
+   "rango_verdad_mediana": 2.0
+  }
+ },
+ "top_confusiones_especie": [
+  [
+   [
+    "Dryas alcionea",
+    "Dryas iulia"
+   ],
+   24
+  ],
+  [
+   [
+    "Heliconius erato",
+    "Heliconius melpomene"
+   ],
+   23
+  ],
+  [
+   [
+    "Mechanitis polymnia",
+    "Mechanitis menapis"
+   ],
+   22
+  ],
+  [
+   [
+    "Phellinodes interrupta",
+    "Phellinodes nigrimacula"
+   ],
+   22
+  ],
+  [
+   [
+    "Phellinodes nigrimacula",
+    "Phellinodes interrupta"
+   ],
+   22
+  ],
+  [
+   [
+    "Heliconius melpomene",
+    "Heliconius erato"
+   ],
+   21
+  ],
+  [
+   [
+    "Eunica phasis",
+    "Eunica macris"
+   ],
+   20
+  ],
+  [
+   [
+    "Eunica macris",
+    "Eunica phasis"
+   ],
+   20
+  ],
+  [
+   [
+    "Actinote pellenea",
+    "Actinote anteas"
+   ],
+   18
+  ],
+  [
+   [
+    "Chloreuptychia agatha",
+    "Chloreuptychia chlorimene"
+   ],
+   18
+  ],
+  [
+   [
+    "Corades dymantis",
+    "Corades cistene"
+   ],
+   18
+  ],
+  [
+   [
+    "Dryas iulia",
+    "Dryas alcionea"
+   ],
+   18
+  ],
+  [
+   [
+    "Abaeis albula",
+    "Eurema albula"
+   ],
+   17
+  ],
+  [
+   [
+    "Corades cistene",
+    "Corades dymantis"
+   ],
+   16
+  ],
+  [
+   [
+    "Emesis tenedia",
+    "Emesis lupina"
+   ],
+   16
+  ],
+  [
+   [
+    "Hypanartia kefersteini",
+    "Hypanartia cinderella"
+   ],
+   15
+  ],
+  [
+   [
+    "Mechanitis menapis",
+    "Mechanitis polymnia"
+   ],
+   15
+  ],
+  [
+   [
+    "Eurema albula",
+    "Abaeis albula"
+   ],
+   15
+  ],
+  [
+   [
+    "Taygetis virgilia",
+    "Taygetis rufomarginata"
+   ],
+   15
+  ],
+  [
+   [
+    "Electrostrymon hugon",
+    "Electrostrymon endymion"
+   ],
+   15
+  ],
+  [
+   [
+    "Taygetis thamyra",
+    "Taygetis laches"
+   ],
+   15
+  ],
+  [
+   [
+    "Astraptes enotrus",
+    "Telegonus aulus"
+   ],
+   14
+  ],
+  [
+   [
+    "Astraptes janeira",
+    "Astraptes enotrus"
+   ],
+   14
+  ],
+  [
+   [
+    "Dione incarnata",
+    "Agraulis vanillae"
+   ],
+   14
+  ],
+  [
+   [
+    "Taygetis laches",
+    "Taygetis thamyra"
+   ],
+   14
+  ],
+  [
+   [
+    "Taygetis rufomarginata",
+    "Taygetis virgilia"
+   ],
+   14
+  ],
+  [
+   [
+    "Abaeis salome",
+    "Eurema salome"
+   ],
+   14
+  ],
+  [
+   [
+    "Chloreuptychia chlorimene",
+    "Chloreuptychia agatha"
+   ],
+   14
+  ],
+  [
+   [
+    "Cithaerias aurorina",
+    "Cithaerias aurora"
+   ],
+   14
+  ],
+  [
+   [
+    "Epargyreus cruza",
+    "Epargyreus exadeus"
+   ],
+   14
+  ]
+ ],
+ "top_confusiones_genero": [
+  [
+   [
+    "Eurema",
+    "Abaeis"
+   ],
+   41
+  ],
+  [
+   [
+    "Archonias",
+    "Catasticta"
+   ],
+   41
+  ],
+  [
+   [
+    "Catasticta",
+    "Archonias"
+   ],
+   38
+  ],
+  [
+   [
+    "Abaeis",
+    "Eurema"
+   ],
+   36
+  ],
+  [
+   [
+    "Cecropterus",
+    "Autochton"
+   ],
+   24
+  ],
+  [
+   [
+    "Heliconius",
+    "Neruda"
+   ],
+   24
+  ],
+  [
+   [
+    "Staphylus",
+    "Bolla"
+   ],
+   24
+  ],
+  [
+   [
+    "Dione",
+    "Agraulis"
+   ],
+   20
+  ],
+  [
+   [
+    "Colobura",
+    "Eurybia"
+   ],
+   19
+  ],
+  [
+   [
+    "Quadrus",
+    "Zera"
+   ],
+   19
+  ],
+  [
+   [
+    "Heliconius",
+    "Dynamine"
+   ],
+   17
+  ],
+  [
+   [
+    "Dynamine",
+    "Heliconius"
+   ],
+   17
+  ],
+  [
+   [
+    "Actinote",
+    "Altinote"
+   ],
+   16
+  ],
+  [
+   [
+    "Telegonus",
+    "Astraptes"
+   ],
+   15
+  ],
+  [
+   [
+    "Astraptes",
+    "Telegonus"
+   ],
+   14
+  ]
+ ]
+}

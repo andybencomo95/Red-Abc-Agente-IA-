@@ -390,6 +390,19 @@ still cannot be claimed as user-confirmed without real labelled confirmations.
   no material leakage; the published numbers are not inflated and index dedupe is not a
   top-1 lever.
 
+- [x] **T14 - Analisis de errores de top-1 y palancas de higiene** - route: inline experiments,
+  read-only scripts. `scripts/analizar_errores_top1.py` over the v17 LOO benchmark (47,168):
+  27.9% fallos de top-1; 73.2% de ellos tienen la verdad dentro del top-5 (rango mediano 2),
+  56.7% son confusiones RECIPROCAS (A->B y B->A por igual: el corpus no separa esos pares),
+  64.9% mismo genero y 83.5% misma familia. Techo de un reordenador perfecto del top-5:
+  92.5%, pero la simetria de las confusiones significa que un reranker basado en la misma
+  similitud no puede desempatarlas: solo explotaria priores de frecuencia (sobreajuste).
+  Palancas de higiene medidas y descartadas: (a) duplicados exactos (T13): +0.2/-0.2/-0.1;
+  (b) mapeo por `genero_anterior` del checklist + mismo epiteto (17 pares unicos, 56
+  etiquetas): pooled identico 72.1/88.3/92.5. Conclusion: top-1 90-95 con una sola foto NO
+  es alcanzable con este modelo+corpus en este PC; lo honestamente alcanzable es top-5
+  92.5/95.4, genero ~91.5 y familia ~98, mas el flujo con confirmacion.
+
 ## Progress log
 
 - L1 (user): chose "Flujo completo (Recomendado)" as target metric; authorized work.
